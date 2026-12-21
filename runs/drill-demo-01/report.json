@@ -1,0 +1,401 @@
+{
+  "schemaVersion": 1,
+  "mode": "drill",
+  "shift": {
+    "id": "drill-demo-01",
+    "status": "complete",
+    "startedAt": "2026-12-21T15:25:33.064Z",
+    "endedAt": "2026-12-21T15:25:53.928Z",
+    "observedAt": "2026-12-21T15:25:53.928Z",
+    "elapsedSeconds": 20,
+    "operatorInterventions": 0,
+    "qualifying": false
+  },
+  "repo": {
+    "slug": "yashhh-23/Night-Ship",
+    "baseSha": "2b7d826f6c4bfc94394d2e51032cce683cbc991e",
+    "candidateSha": "2b7d826f6c4bfc94394d2e51032cce683cbc991e",
+    "patchSha": null,
+    "rulesVersion": "delivery-v1"
+  },
+  "cases": [
+    {
+      "id": "case-conflict-04",
+      "jobId": "job-23-04",
+      "seed": 23,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-2304",
+        "opId": "OP-2304",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-2304",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-2304",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-2304",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed and local patch passed; awaiting external CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "case-current-02",
+      "jobId": "job-23-02",
+      "seed": 23,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-2302",
+        "opId": "OP-2302",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-2302",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-2302",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "case-legacy-01",
+      "jobId": "job-23-01",
+      "seed": 23,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-2301",
+        "opId": "OP-2301",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-2301",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-2301",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-2301",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed and local patch passed; awaiting external CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "case-retry-03",
+      "jobId": "job-23-03",
+      "seed": 23,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-2303",
+        "opId": "OP-2303",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-2303",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-2303",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    }
+  ],
+  "checks": {
+    "main": {
+      "state": "unknown",
+      "sha": null,
+      "url": null
+    },
+    "sonar": {
+      "state": "pending",
+      "sha": null,
+      "url": null
+    },
+    "ci": {
+      "state": "pending",
+      "sha": null,
+      "url": null
+    },
+    "preview": {
+      "state": "unavailable",
+      "sha": null,
+      "url": null
+    }
+  },
+  "previewRequired": false,
+  "links": {
+    "pr": null,
+    "log": null,
+    "sonarProject": null
+  },
+  "events": [
+    {
+      "seq": 1,
+      "at": "2026-12-21T15:25:33.068Z",
+      "jobId": "shift",
+      "actor": "worker",
+      "kind": "shift.started",
+      "detail": "mode=drill pid=19648 seed=23"
+    },
+    {
+      "seq": 2,
+      "at": "2026-12-21T15:25:33.073Z",
+      "jobId": "job-23-plan",
+      "actor": "planner",
+      "kind": "agent.handoff",
+      "detail": "Planned 4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"
+    },
+    {
+      "seq": 3,
+      "at": "2026-12-21T15:25:37.290Z",
+      "jobId": "job-23-01",
+      "actor": "verifier",
+      "kind": "case.compared",
+      "detail": "scan=legacy finding=regression units=1"
+    },
+    {
+      "seq": 4,
+      "at": "2026-12-21T15:25:37.296Z",
+      "jobId": "job-23-01",
+      "actor": "investigator",
+      "kind": "agent.handoff",
+      "detail": "causeKey=v1-quantity-default-mismatch action=repair state=planned"
+    },
+    {
+      "seq": 5,
+      "at": "2026-12-21T15:25:37.300Z",
+      "jobId": "job-23-01",
+      "actor": "investigator",
+      "kind": "repair.diff_saved",
+      "detail": "Verified local patch candidate for v1-quantity-default-mismatch"
+    },
+    {
+      "seq": 6,
+      "at": "2026-12-21T15:25:37.305Z",
+      "jobId": "job-23-01",
+      "actor": "verifier",
+      "kind": "case.decided",
+      "detail": "decision=hold missing=sonar_patch_gate|ci_patch_check"
+    },
+    {
+      "seq": 7,
+      "at": "2026-12-21T15:25:41.537Z",
+      "jobId": "job-23-02",
+      "actor": "verifier",
+      "kind": "case.compared",
+      "detail": "scan=current finding=clean units=37"
+    },
+    {
+      "seq": 8,
+      "at": "2026-12-21T15:25:41.545Z",
+      "jobId": "job-23-02",
+      "actor": "verifier",
+      "kind": "case.decided",
+      "detail": "decision=clear missing=none"
+    },
+    {
+      "seq": 9,
+      "at": "2026-12-21T15:25:45.715Z",
+      "jobId": "job-23-03",
+      "actor": "verifier",
+      "kind": "case.compared",
+      "detail": "scan=retry finding=clean units=15"
+    },
+    {
+      "seq": 10,
+      "at": "2026-12-21T15:25:45.722Z",
+      "jobId": "job-23-03",
+      "actor": "verifier",
+      "kind": "case.decided",
+      "detail": "decision=clear missing=none"
+    },
+    {
+      "seq": 11,
+      "at": "2026-12-21T15:25:49.952Z",
+      "jobId": "job-23-04",
+      "actor": "verifier",
+      "kind": "case.compared",
+      "detail": "scan=conflict finding=regression units=5"
+    },
+    {
+      "seq": 12,
+      "at": "2026-12-21T15:25:49.958Z",
+      "jobId": "job-23-04",
+      "actor": "investigator",
+      "kind": "agent.handoff",
+      "detail": "causeKey=ambiguous-dual-field-accepted action=defer state=planned"
+    },
+    {
+      "seq": 13,
+      "at": "2026-12-21T15:25:49.964Z",
+      "jobId": "job-23-04",
+      "actor": "investigator",
+      "kind": "repair.diff_saved",
+      "detail": "Verified local patch candidate for ambiguous-dual-field-accepted"
+    },
+    {
+      "seq": 14,
+      "at": "2026-12-21T15:25:49.970Z",
+      "jobId": "job-23-04",
+      "actor": "verifier",
+      "kind": "case.decided",
+      "detail": "decision=hold missing=sonar_patch_gate|ci_patch_check"
+    },
+    {
+      "seq": 15,
+      "at": "2026-12-21T15:25:49.977Z",
+      "jobId": "shift",
+      "actor": "worker",
+      "kind": "shift.ended",
+      "detail": "completed=4 skipped=0 regressions=2"
+    },
+    {
+      "seq": 16,
+      "at": "2026-12-21T15:25:53.910Z",
+      "jobId": "shift",
+      "actor": "worker",
+      "kind": "worker.resumed",
+      "detail": "pid=34584 priorCompleted=4"
+    },
+    {
+      "seq": 17,
+      "at": "2026-12-21T15:25:53.915Z",
+      "jobId": "job-23-plan",
+      "actor": "planner",
+      "kind": "agent.handoff",
+      "detail": "Planned 4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"
+    },
+    {
+      "seq": 18,
+      "at": "2026-12-21T15:25:53.917Z",
+      "jobId": "job-23-01",
+      "actor": "worker",
+      "kind": "worker.resumed",
+      "detail": "Skipped already-completed case case-legacy-01"
+    },
+    {
+      "seq": 19,
+      "at": "2026-12-21T15:25:53.920Z",
+      "jobId": "job-23-02",
+      "actor": "worker",
+      "kind": "worker.resumed",
+      "detail": "Skipped already-completed case case-current-02"
+    },
+    {
+      "seq": 20,
+      "at": "2026-12-21T15:25:53.922Z",
+      "jobId": "job-23-03",
+      "actor": "worker",
+      "kind": "worker.resumed",
+      "detail": "Skipped already-completed case case-retry-03"
+    },
+    {
+      "seq": 21,
+      "at": "2026-12-21T15:25:53.925Z",
+      "jobId": "job-23-04",
+      "actor": "worker",
+      "kind": "worker.resumed",
+      "detail": "Skipped already-completed case case-conflict-04"
+    },
+    {
+      "seq": 22,
+      "at": "2026-12-21T15:25:53.930Z",
+      "jobId": "shift",
+      "actor": "worker",
+      "kind": "shift.ended",
+      "detail": "resumed completed=0 skipped=4 regressions=0"
+    }
+  ],
+  "eventsTruncated": false,
+  "totalEventCount": 22
+}
