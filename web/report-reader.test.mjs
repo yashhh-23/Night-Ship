@@ -188,3 +188,35 @@ test('parser rejects duplicate case IDs and formatMarkdownSummary includes all c
   assert.match(md, /\*\*ci:\*\* `pending`/);
   assert.match(md, /\*\*preview:\*\* `unavailable`/);
 });
+
+test('parser matches contracts/report.ts across invalid shift, repo, trial, check, link, and event fields', () => {
+  const base = JSON.parse(loadJson('contracts/fixtures/example-fixture.json'));
+  const mutations = [
+    (d) => { d.mode = 'bogus'; },
+    (d) => { d.shift.status = 'paused'; },
+    (d) => { d.shift.startedAt = 'not-a-date'; },
+    (d) => { d.shift.endedAt = 'bad'; },
+    (d) => { d.shift.elapsedSeconds = -1; },
+    (d) => { d.repo.patchSha = '1234'; },
+    (d) => { d.cases[0].scan = 'unknown'; },
+    (d) => { d.cases[0].intent.units = -5; },
+    (d) => { d.cases[0].candidate.outcome = 'maybe'; },
+    (d) => { d.cases[0].replay = [123]; },
+    (d) => { d.checks.sonar.state = 'green'; },
+    (d) => { d.previewRequired = 'yes'; },
+    (d) => { d.links.pr = 42; },
+    (d) => { d.events[0].seq = 0; },
+    (d) => { d.events[0].detail = null; },
+  ];
+
+  for (const mutate of mutations) {
+    const sample = clone(base);
+    mutate(sample);
+    const cRes = parseContract(sample);
+    const bRes = parseBrowser(sample);
+    assert.equal(bRes.ok, false);
+    assert.equal(cRes.ok, false);
+    assert.equal(bRes.path, cRes.path);
+    assert.equal(bRes.error, cRes.error);
+  }
+});

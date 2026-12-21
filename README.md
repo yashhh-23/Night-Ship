@@ -58,7 +58,7 @@ npm run doctor
 # 3. Run the core test suite (15/15 passing)
 npm test
 
-# 4. Run Morning Report parser parity & PRD D01–D06/E01 tests (11/11 passing)
+# 4. Run Morning Report parser parity & PRD D01–D06/E01 tests (12/12 passing)
 node --test web/report-reader.test.mjs
 
 # 5. Audit the sanitized crash-resume drill export

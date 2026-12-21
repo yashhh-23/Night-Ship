@@ -557,6 +557,19 @@ function renderCasesTab(report) {
   return wrap;
 }
 
+function renderDataTable(ariaLabel, columns, rows) {
+  return el('div', { className: 'panel' }, [
+    el('div', { className: 'table-wrap' }, [
+      el('table', { 'aria-label': ariaLabel }, [
+        el('thead', {}, [
+          el('tr', {}, columns.map((label) => el('th', { scope: 'col', text: label }))),
+        ]),
+        el('tbody', {}, rows),
+      ]),
+    ]),
+  ]);
+}
+
 function renderCasesBody(report) {
   const host = document.getElementById('cases-body-host');
   const countEl = document.getElementById('cases-filter-count');
@@ -632,22 +645,11 @@ function renderCasesBody(report) {
       );
     });
 
-  const tablePanel = el('div', { className: 'panel' }, [
-    el('div', { className: 'table-wrap' }, [
-      el('table', { 'aria-label': 'Replay cases' }, [
-        el('thead', {}, [
-          el('tr', {}, [
-            el('th', { scope: 'col', text: 'Case' }),
-            el('th', { scope: 'col', text: 'Scan' }),
-            el('th', { scope: 'col', text: 'Candidate' }),
-            el('th', { scope: 'col', text: 'Patch' }),
-            el('th', { scope: 'col', text: 'Finding' }),
-          ]),
-        ]),
-        el('tbody', {}, rows),
-      ]),
-    ]),
-  ]);
+  const tablePanel = renderDataTable(
+    'Replay cases',
+    ['Case', 'Scan', 'Candidate', 'Patch', 'Finding'],
+    rows,
+  );
 
   host.replaceChildren(
     el('div', { className: 'cases-layout' }, [tablePanel, renderCaseInspector(selected)]),
@@ -730,22 +732,11 @@ function renderEventsBody(report) {
     });
 
   host.replaceChildren(
-    el('div', { className: 'panel' }, [
-      el('div', { className: 'table-wrap' }, [
-        el('table', { 'aria-label': 'Shift event timeline' }, [
-          el('thead', {}, [
-            el('tr', {}, [
-              el('th', { scope: 'col', text: 'Seq' }),
-              el('th', { scope: 'col', text: 'Timestamp (IST / UTC)' }),
-              el('th', { scope: 'col', text: 'Actor' }),
-              el('th', { scope: 'col', text: 'Event / Job' }),
-              el('th', { scope: 'col', text: 'Detail' }),
-            ]),
-          ]),
-          el('tbody', {}, rows),
-        ]),
-      ]),
-    ]),
+    renderDataTable(
+      'Shift event timeline',
+      ['Seq', 'Timestamp (IST / UTC)', 'Actor', 'Event / Job', 'Detail'],
+      rows,
+    ),
   );
 }
 
