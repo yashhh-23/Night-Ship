@@ -1,0 +1,15 @@
+{
+  "name": "night-ship",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Release compatibility tester for offline-saved operations replayed after deployment.",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "doctor": "node scripts/doctor.mjs",
+    "typecheck": "tsc --noEmit",
+    "test:contracts": "node --test contracts/report.test.mjs"
+  }
+}

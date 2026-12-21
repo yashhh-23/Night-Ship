@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "mode": "fixture",
+  "shift": {
+    "id": "invalid-01",
+    "status": "running",
+    "startedAt": "2026-12-22T14:30:00Z",
+    "endedAt": null,
+    "observedAt": "2026-12-22T14:32:00Z",
+    "elapsedSeconds": 120,
+    "operatorInterventions": 0,
+    "qualifying": false
+  },
+  "repo": {
+    "slug": "example/delivery",
+    "baseSha": "not-a-sha",
+    "candidateSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "patchSha": null,
+    "rulesVersion": "delivery-v1"
+  },
+  "cases": [],
+  "checks": {
+    "main": { "state": "unknown", "sha": null, "url": null },
+    "sonar": { "state": "pending", "sha": null, "url": null },
+    "ci": { "state": "pending", "sha": null, "url": null },
+    "preview": { "state": "unavailable", "sha": null, "url": null }
+  },
+  "previewRequired": false,
+  "links": { "pr": null, "log": null, "sonarProject": null },
+  "events": []
+}

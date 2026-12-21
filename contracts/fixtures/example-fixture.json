@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "mode": "fixture",
+  "shift": {
+    "id": "example-01",
+    "status": "running",
+    "startedAt": "2026-12-22T14:30:00Z",
+    "endedAt": null,
+    "observedAt": "2026-12-22T14:32:00Z",
+    "elapsedSeconds": 120,
+    "operatorInterventions": 0,
+    "qualifying": false
+  },
+  "repo": {
+    "slug": "example/delivery",
+    "baseSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "candidateSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "patchSha": null,
+    "rulesVersion": "delivery-v1"
+  },
+  "cases": [
+    {
+      "id": "case-01",
+      "jobId": "job-01",
+      "seed": 23,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-783",
+        "opId": "OP-04",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-783",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-783",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": null,
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Confirmed quantity mismatch. Patch pending.",
+      "replay": [
+        "Queue legacy delivery",
+        "Reconnect",
+        "Read committed row"
+      ],
+      "evidence": []
+    }
+  ],
+  "checks": {
+    "main": { "state": "unknown", "sha": null, "url": null },
+    "sonar": { "state": "pending", "sha": null, "url": null },
+    "ci": { "state": "pending", "sha": null, "url": null },
+    "preview": { "state": "unavailable", "sha": null, "url": null }
+  },
+  "previewRequired": false,
+  "links": {
+    "pr": null,
+    "log": null,
+    "sonarProject": null
+  },
+  "events": [
+    {
+      "seq": 1,
+      "at": "2026-12-22T14:31:00Z",
+      "jobId": "job-01",
+      "actor": "verifier",
+      "kind": "case.compared",
+      "detail": "Expected 12, stored 1"
+    }
+  ],
+  "eventsTruncated": false,
+  "totalEventCount": 1
+}
