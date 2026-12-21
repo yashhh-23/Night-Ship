@@ -10,6 +10,17 @@
   "scripts": {
     "doctor": "node scripts/doctor.mjs",
     "typecheck": "tsc --noEmit",
-    "test:contracts": "node --test contracts/report.test.mjs"
+    "replay": "node src/replay/runner.ts replay",
+    "drill": "node src/replay/runner.ts drill",
+    "resume": "node src/replay/runner.ts resume",
+    "report": "node src/replay/runner.ts report",
+    "audit": "node src/replay/runner.ts audit",
+    "test": "node --test sample/domain/delivery.test.mjs sample/server/store.test.mjs src/workflows/ledger.test.mjs",
+    "verify": "npm test"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "^1.9.0",
+    "@future-agi/omega-memory": "^1.9.0",
+    "@future-agi/omega-sdk": "^1.9.0"
   }
 }

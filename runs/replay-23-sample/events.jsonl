@@ -1,0 +1,15 @@
+{"seq":1,"at":"2026-12-21T15:13:44.458Z","jobId":"shift","actor":"worker","kind":"shift.started","detail":"mode=fixture pid=19612 seed=23"}
+{"seq":2,"at":"2026-12-21T15:13:44.462Z","jobId":"job-23-plan","actor":"planner","kind":"agent.handoff","detail":"Planned 4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":3,"at":"2026-12-21T15:13:44.638Z","jobId":"job-23-01","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":4,"at":"2026-12-21T15:13:44.642Z","jobId":"job-23-01","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":5,"at":"2026-12-21T15:13:44.645Z","jobId":"job-23-01","actor":"investigator","kind":"repair.diff_saved","detail":"Verified local patch candidate for v1-quantity-default-mismatch"}
+{"seq":6,"at":"2026-12-21T15:13:44.648Z","jobId":"job-23-01","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":7,"at":"2026-12-21T15:13:44.755Z","jobId":"job-23-02","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":8,"at":"2026-12-21T15:13:44.758Z","jobId":"job-23-02","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":9,"at":"2026-12-21T15:13:44.881Z","jobId":"job-23-03","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":10,"at":"2026-12-21T15:13:44.883Z","jobId":"job-23-03","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":11,"at":"2026-12-21T15:13:45.047Z","jobId":"job-23-04","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":12,"at":"2026-12-21T15:13:45.050Z","jobId":"job-23-04","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer state=planned"}
+{"seq":13,"at":"2026-12-21T15:13:45.052Z","jobId":"job-23-04","actor":"investigator","kind":"repair.diff_saved","detail":"Verified local patch candidate for ambiguous-dual-field-accepted"}
+{"seq":14,"at":"2026-12-21T15:13:45.054Z","jobId":"job-23-04","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":15,"at":"2026-12-21T15:13:45.057Z","jobId":"shift","actor":"worker","kind":"shift.ended","detail":"completed=4 skipped=0 regressions=2"}
