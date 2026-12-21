@@ -104,6 +104,7 @@ export function runVerifier(reportCase: ReportCase): VerifierHandoff {
 
 export interface ExecuteCrewOptions {
   shiftId: string;
+  batchIndex?: number;
   seed?: number;
   includePatch?: boolean;
   delayMsPerCase?: number;
@@ -112,7 +113,9 @@ export interface ExecuteCrewOptions {
 
 /**
  * Runs the full Planner -> Replay -> Investigator -> Verifier pipeline durably.
- * Resuming an interrupted shift skips already-completed cases with zero repeat work.
+ * - Scopes case occurrence IDs by `batchIndex` so consecutive batches do real work.
+ * - Re-running the same `batchIndex` skips already-decided cases (zero duplicates).
+ * - Deferred conflicts emit zero repair/PR actions.
  */
 export async function executeCrewShift(ledger: ShiftLedger, opts: ExecuteCrewOptions): Promise<{
   completed: number;
@@ -120,16 +123,17 @@ export async function executeCrewShift(ledger: ShiftLedger, opts: ExecuteCrewOpt
   regressions: number;
 }> {
   const seed = opts.seed ?? 23;
+  const batchIndex = opts.batchIndex ?? 1;
   const catalog = defaultCatalog(seed);
   const completedIds = ledger.listCompletedCaseIds(opts.shiftId);
 
   const plan = runPlanner(catalog);
   ledger.appendEvent(
     opts.shiftId,
-    `job-${seed}-plan`,
+    `job-${seed}-b${batchIndex}-plan`,
     'planner',
     'agent.handoff',
-    `Planned ${plan.orderedCaseIds.length} cases: ${plan.orderedCaseIds.join(', ')}`,
+    `batch=${batchIndex} seed=${seed} planned=${plan.orderedCaseIds.length} cases: ${plan.orderedCaseIds.join(', ')}`,
   );
 
   let completed = 0;
@@ -137,18 +141,22 @@ export async function executeCrewShift(ledger: ShiftLedger, opts: ExecuteCrewOpt
   let regressions = 0;
 
   for (let i = 0; i < plan.orderedCaseIds.length; i += 1) {
-    const caseId = plan.orderedCaseIds[i];
-    const scenario = catalog.find((c) => c.id === caseId);
+    const baseCaseId = plan.orderedCaseIds[i];
+    const scenario = catalog.find((c) => c.id === baseCaseId);
     if (!scenario) continue;
 
-    if (completedIds.has(caseId)) {
+    const occurrenceId = opts.batchIndex !== undefined ? `b${batchIndex}-${baseCaseId}` : baseCaseId;
+    const jobId = opts.batchIndex !== undefined ? `${scenario.jobId}-b${batchIndex}` : scenario.jobId;
+    const priorCheckpoint = ledger.getCheckpoint(opts.shiftId, jobId);
+
+    if (completedIds.has(occurrenceId) && priorCheckpoint?.nextStep === 'done') {
       skipped += 1;
       ledger.appendEvent(
         opts.shiftId,
-        scenario.jobId,
+        jobId,
         'worker',
         'worker.resumed',
-        `Skipped already-completed case ${caseId}`,
+        `Skipped already-decided case ${occurrenceId}`,
       );
       continue;
     }
@@ -157,12 +165,22 @@ export async function executeCrewShift(ledger: ShiftLedger, opts: ExecuteCrewOpt
       await new Promise((r) => setTimeout(r, opts.delayMsPerCase));
     }
 
-    const evaluated = evaluateScenario(scenario, opts.includePatch ?? true);
-    ledger.saveCase(opts.shiftId, evaluated);
-    ledger.saveCheckpoint(opts.shiftId, scenario.jobId, 'evaluated', 'investigated', { caseId, finding: evaluated.finding });
     ledger.appendEvent(
       opts.shiftId,
-      scenario.jobId,
+      jobId,
+      'worker',
+      'case.started',
+      `batch=${batchIndex} case=${occurrenceId} scan=${scenario.scan}`,
+    );
+
+    const evaluatedRaw = evaluateScenario(scenario, opts.includePatch ?? true);
+    const evaluated: ReportCase = { ...evaluatedRaw, id: occurrenceId, jobId };
+
+    ledger.saveCase(opts.shiftId, evaluated);
+    ledger.saveCheckpoint(opts.shiftId, jobId, 'evaluated', 'investigated', { caseId: occurrenceId, finding: evaluated.finding });
+    ledger.appendEvent(
+      opts.shiftId,
+      jobId,
       'verifier',
       'case.compared',
       `scan=${evaluated.scan} finding=${evaluated.finding} units=${evaluated.candidate?.units ?? 'null'}`,
@@ -171,32 +189,32 @@ export async function executeCrewShift(ledger: ShiftLedger, opts: ExecuteCrewOpt
     const investigation = runInvestigator(evaluated);
     if (investigation) {
       regressions += 1;
-      const actionKey = `${opts.shiftId}:${investigation.causeKey}`;
-      const action = ledger.planAction(opts.shiftId, actionKey, scenario.jobId, 'repair');
-      ledger.appendEvent(
-        opts.shiftId,
-        scenario.jobId,
-        'investigator',
-        'agent.handoff',
-        `causeKey=${investigation.causeKey} action=${investigation.action} state=${action.state}`,
-      );
-      if (action.state === 'planned' && evaluated.patch?.outcome === 'pass') {
-        ledger.completeAction(opts.shiftId, actionKey, `local-patch:${investigation.causeKey}`, null);
+      if (investigation.action === 'repair') {
+        const actionKey = `${opts.shiftId}:${investigation.causeKey}`;
+        const action = ledger.planAction(opts.shiftId, actionKey, jobId, 'repair');
         ledger.appendEvent(
           opts.shiftId,
-          scenario.jobId,
+          jobId,
           'investigator',
-          'repair.diff_saved',
-          `Verified local patch candidate for ${investigation.causeKey}`,
+          'agent.handoff',
+          `causeKey=${investigation.causeKey} action=repair state=${action.state}`,
+        );
+      } else {
+        ledger.appendEvent(
+          opts.shiftId,
+          jobId,
+          'investigator',
+          'agent.handoff',
+          `causeKey=${investigation.causeKey} action=defer (no automated edit permitted)`,
         );
       }
     }
 
     const verdict = runVerifier(evaluated);
-    ledger.saveCheckpoint(opts.shiftId, scenario.jobId, 'decided', 'done', verdict);
+    ledger.saveCheckpoint(opts.shiftId, jobId, 'decided', 'done', verdict);
     ledger.appendEvent(
       opts.shiftId,
-      scenario.jobId,
+      jobId,
       'verifier',
       'case.decided',
       `decision=${verdict.decision} missing=${verdict.missingEvidence.join('|') || 'none'}`,

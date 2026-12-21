@@ -1,0 +1,46 @@
+name: Night-Ship CI
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightship-ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    name: Test and Verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run backend and workflow tests
+        run: npm test
+
+      - name: Run frontend Morning Report tests
+        run: npm run test:web
+
+      - name: Verify strict audit rejects short drill
+        run: |
+          if npm run audit -- --shift drill-demo-01 --require-qualifying; then
+            echo "Expected --require-qualifying to reject drill-demo-01"
+            exit 1
+          fi

@@ -20,8 +20,16 @@ function sleep(ms: number): Promise<void> {
 async function main(): Promise<void> {
   const minutes = Number(getArg('--minutes', '390'));
   const intervalSeconds = Number(getArg('--interval-seconds', '600'));
+  if (!Number.isFinite(minutes) || minutes <= 0) {
+    console.error('[Night-Ship Shift] --minutes must be a finite positive number');
+    process.exit(1);
+  }
+  if (!Number.isFinite(intervalSeconds) || intervalSeconds <= 0) {
+    console.error('[Night-Ship Shift] --interval-seconds must be a finite positive number');
+    process.exit(1);
+  }
   const shiftId = getArg('--shift', `night-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-${Date.now()}`)!;
-  const maxSeconds = Math.max(0, Math.floor(minutes * 60));
+  const maxSeconds = Math.floor(minutes * 60);
   const sha = getHeadSha();
 
   const dbPath = resolve('.night-ship', 'state', `${shiftId}.sqlite`);
@@ -65,7 +73,7 @@ async function main(): Promise<void> {
       const elapsedBefore = Math.floor((Date.now() - startMs) / 1000);
 
       ledger.appendEvent(shiftId, `batch-${batch}`, 'planner', 'agent.handoff', `Starting batch ${batch} with seed=${seed}`);
-      const res = await executeCrewShift(ledger, { shiftId, seed, includePatch: true });
+      const res = await executeCrewShift(ledger, { shiftId, batchIndex: batch, seed, includePatch: true });
       const checks = await fetchLiveChecks({
         repoSlug: 'yashhh-23/Night-Ship',
         sonarProjectKey: 'yashhh-23_Night-Ship',
@@ -81,6 +89,9 @@ async function main(): Promise<void> {
 
       const elapsedAfter = Math.floor((Date.now() - startMs) / 1000);
       const isDone = elapsedAfter >= maxSeconds;
+      if (isDone) {
+        ledger.appendEvent(shiftId, 'shift', 'worker', 'shift.ended', `Completed ${batch} batches`);
+      }
       ledger.updateShiftProgress(shiftId, isDone ? 'complete' : 'running', elapsedAfter, isDone ? new Date().toISOString() : null);
 
       exportShiftReport(ledger, shiftId, {
@@ -105,8 +116,7 @@ async function main(): Promise<void> {
       void elapsedBefore;
     }
 
-    ledger.appendEvent(shiftId, 'shift', 'worker', 'shift.ended', `Completed ${batch} batches`);
-    console.log(`[Night-Ship Shift] Complete! Audit with: npm run audit -- --shift ${shiftId}`);
+    console.log(`[Night-Ship Shift] Complete! Audit with: npm run audit -- --shift ${shiftId} --require-qualifying`);
   } finally {
     ledger.releaseLease(shiftId);
     ledger.close();
