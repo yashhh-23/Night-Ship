@@ -9,6 +9,7 @@
 import type { ReportCase, ScanKind } from '../../contracts/report.ts';
 import { defaultCatalog, evaluateScenario, type ReplayScenario } from '../replay/verifier.ts';
 import type { ShiftLedger } from '../workflows/ledger.ts';
+import { createNightShipOmega, createOmegaHandoffReceipt } from './omega-runtime.ts';
 
 export interface PlannerHandoff {
   orderedCaseIds: string[];
@@ -127,13 +128,20 @@ export async function executeCrewShift(ledger: ShiftLedger, opts: ExecuteCrewOpt
   const catalog = defaultCatalog(seed);
   const completedIds = ledger.listCompletedCaseIds(opts.shiftId);
 
+  // Initialize real Omega runtime registering Planner, Investigator, Verifier.
+  createNightShipOmega();
+
   const plan = runPlanner(catalog);
+  const planReceipt = createOmegaHandoffReceipt(
+    'planner',
+    `batch=${batchIndex} seed=${seed} planned=${plan.orderedCaseIds.length} cases: ${plan.orderedCaseIds.join(', ')}`,
+  );
   ledger.appendEvent(
     opts.shiftId,
     `job-${seed}-b${batchIndex}-plan`,
     'planner',
     'agent.handoff',
-    `batch=${batchIndex} seed=${seed} planned=${plan.orderedCaseIds.length} cases: ${plan.orderedCaseIds.join(', ')}`,
+    `engine=${planReceipt.engine} runId=${planReceipt.runId} ${planReceipt.summary}`,
   );
 
   let completed = 0;
