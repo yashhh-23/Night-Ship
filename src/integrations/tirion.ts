@@ -4,6 +4,8 @@
  * modify contracts, tests, workflows, secrets, or quality gates.
  */
 import { spawnSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { isAbsolute } from 'node:path';
 
 const ALLOWED_REPAIR_PREFIXES = ['sample/domain/', 'sample/server/'];
 
@@ -17,6 +19,7 @@ export function isAllowedRepairPath(relativePath: string): boolean {
 export interface TirionRepairRequest {
   causeKey: string;
   taskText: string;
+  executablePath?: string;
   timeoutMs?: number;
   cwd?: string;
 }
@@ -29,13 +32,22 @@ export interface TirionRepairResult {
 }
 
 /**
- * Invokes the installed Tirion CLI without a shell (safe argument array).
- * If Tirion is unavailable on PATH or fails, returns a conservative hold result.
+ * Invokes the installed Tirion CLI using an explicit absolute executable path
+ * (no bare PATH lookup, shell: false). If unconfigured, returns a conservative hold.
  */
 export function runTirionHeadless(req: TirionRepairRequest): TirionRepairResult {
+  const bin = req.executablePath ?? process.env.TIRION_BIN ?? '';
+  if (!bin || !isAbsolute(bin) || !existsSync(bin)) {
+    return {
+      invoked: false,
+      exitCode: null,
+      summary: 'Tirion executable path not configured.',
+      reason: 'Set TIRION_BIN to the absolute path of the installed tirion binary.',
+    };
+  }
   try {
     const res = spawnSync(
-      'tirion',
+      bin,
       ['--prompt', req.taskText, '--format', 'jsonl', '--prompt-permission-mode', 'fail-on-ask'],
       {
         cwd: req.cwd ?? process.cwd(),
