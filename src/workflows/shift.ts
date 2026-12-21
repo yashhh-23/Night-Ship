@@ -6,35 +6,12 @@
  * handoffs, live SonarQube Cloud gate observations, durable SQLite checkpoints, and
  * atomic report export after every batch.
  */
-import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { executeCrewShift } from '../agents/crew.ts';
 import { fetchLiveChecks } from '../integrations/checks.ts';
+import { getArg, getHeadSha } from './cli.ts';
 import { exportShiftReport } from './export.ts';
 import { ShiftLedger } from './ledger.ts';
-
-function getArg(flag: string, fallback?: string): string | undefined {
-  const idx = process.argv.indexOf(flag);
-  if (idx >= 0 && idx + 1 < process.argv.length) return process.argv[idx + 1];
-  return fallback;
-}
-
-function getHeadSha(): string {
-  try {
-    const head = readFileSync(resolve('.git', 'HEAD'), 'utf8').trim();
-    if (/^[0-9a-f]{40}$/i.test(head)) return head;
-    if (head.startsWith('ref: ')) {
-      const refPath = resolve('.git', head.slice(5).trim());
-      if (existsSync(refPath)) {
-        const refSha = readFileSync(refPath, 'utf8').trim();
-        if (/^[0-9a-f]{40}$/i.test(refSha)) return refSha;
-      }
-    }
-    return '0'.repeat(40);
-  } catch {
-    return '0'.repeat(40);
-  }
-}
 
 function sleep(ms: number): Promise<void> {
   return new Promise((r) => setTimeout(r, ms));
