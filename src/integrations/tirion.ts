@@ -27,7 +27,8 @@ const ALLOWED_REPAIR_PREFIXES = ['sample/domain/', 'sample/server/'];
 export function isAllowedRepairPath(relativePath: string): boolean {
   const normalized = relativePath.replace(/\\/g, '/').replace(/^\.\//, '');
   if (normalized.includes('..') || normalized.startsWith('/')) return false;
-  return normalized === 'sample/server/store.ts' || normalized.startsWith('sample/');
+  if (normalized.endsWith('.test.mjs') || normalized.endsWith('.test.ts')) return false;
+  return ALLOWED_REPAIR_PREFIXES.some((prefix) => normalized.startsWith(prefix));
 }
 
 export function validateRepairPaths(relativePaths: string[]): { allowed: boolean; disallowed: string[] } {
