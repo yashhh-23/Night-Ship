@@ -208,6 +208,21 @@ export class ShiftLedger {
     return rows.map((r) => JSON.parse(r.dataJson) as ReportCase);
   }
 
+  public listActions(shiftId: string): ActionRecord[] {
+    const rows = this.db
+      .prepare('SELECT actionKey, jobId, kind, state, externalId, headSha, updatedAt FROM actions WHERE shiftId = ? ORDER BY actionKey ASC')
+      .all(shiftId) as Array<Record<string, unknown>>;
+    return rows.map((row) => ({
+      actionKey: String(row.actionKey),
+      jobId: String(row.jobId),
+      kind: String(row.kind),
+      state: row.state as ActionRecord['state'],
+      externalId: row.externalId === null ? null : String(row.externalId),
+      headSha: row.headSha === null ? null : String(row.headSha),
+      updatedAt: String(row.updatedAt),
+    }));
+  }
+
   public saveCheckpoint(shiftId: string, jobId: string, step: string, nextStep: string, state: unknown): void {
     this.db
       .prepare(

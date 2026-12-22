@@ -110,7 +110,7 @@ export function classifyComparison(
     return {
       finding: 'regression',
       decision: 'hold',
-      reason: 'Regression confirmed and local patch passed; awaiting external CI/Sonar checks.',
+      reason: 'Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.',
     };
   }
   return {

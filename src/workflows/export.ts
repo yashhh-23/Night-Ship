@@ -25,6 +25,7 @@ export function exportShiftReport(ledger: ShiftLedger, shiftId: string, opts: Ex
   if (!shift) throw new Error(`Shift not found in ledger: ${shiftId}`);
 
   const cases = ledger.listCases(shiftId);
+  const actions = ledger.listActions(shiftId);
   const allEvents = ledger.listEvents(shiftId);
   const maxExcerpt = opts.maxExcerptEvents ?? 50;
   const eventsTruncated = allEvents.length > maxExcerpt;
@@ -36,6 +37,13 @@ export function exportShiftReport(ledger: ShiftLedger, shiftId: string, opts: Ex
     shift.operatorInterventions === 0 &&
     shift.elapsedSeconds >= 21_600 &&
     cases.length > 0;
+
+  const checks = opts.checks ?? {
+    main: { state: 'unknown', sha: null, url: null },
+    sonar: { state: 'unknown', sha: null, url: null },
+    ci: { state: 'unknown', sha: null, url: null },
+    preview: { state: 'unavailable', sha: null, url: null },
+  };
 
   const report: NightShipReport = {
     schemaVersion: 1,
@@ -58,12 +66,7 @@ export function exportShiftReport(ledger: ShiftLedger, shiftId: string, opts: Ex
       rulesVersion: shift.rulesVersion,
     },
     cases,
-    checks: opts.checks ?? {
-      main: { state: 'unknown', sha: null, url: null },
-      sonar: { state: 'pending', sha: null, url: null },
-      ci: { state: 'pending', sha: null, url: null },
-      preview: { state: 'unavailable', sha: null, url: null },
-    },
+    checks,
     previewRequired: shift.previewRequired,
     links: opts.links ?? { pr: null, log: null, sonarProject: null },
     events,
@@ -82,6 +85,16 @@ export function exportShiftReport(ledger: ShiftLedger, shiftId: string, opts: Ex
 
   const regressions = cases.filter((c) => c.finding === 'regression').length;
   const clean = cases.filter((c) => c.finding === 'clean').length;
+
+  const refFixturePassCount = cases.filter((c) => c.patch?.outcome === 'pass').length;
+  const plannedRepairs = actions.filter((a) => a.state === 'planned').length;
+  const tirionAppliedPatches = allEvents.filter((e) => e.kind === 'repair.tirion_applied').length;
+  const verifiedSources = allEvents.filter((e) => e.kind === 'repair.verified').length;
+  const prOpened = allEvents.filter((e) => e.kind === 'repair.pr_opened').length;
+  const deferredActions = allEvents.filter((e) => e.kind === 'agent.handoff' && e.detail.includes('action=defer')).length;
+  const omegaRuns = allEvents.filter((e) => e.kind === 'agent.handoff' && e.detail.includes('engine=omega-core')).length;
+  const failedEvents = allEvents.filter((e) => e.kind === 'agent.failed').length;
+
   const summaryLines = [
     `# Night-Ship Morning Report — \`${shift.id}\``,
     '',
@@ -89,6 +102,24 @@ export function exportShiftReport(ledger: ShiftLedger, shiftId: string, opts: Ex
     `- **Elapsed:** ${shift.elapsedSeconds}s | **Interventions:** ${shift.operatorInterventions}`,
     `- **Cases:** ${cases.length} total (${regressions} regressions, ${clean} clean)`,
     `- **Candidate SHA:** \`${shift.candidateSha}\``,
+    '',
+    '## Checks',
+    '',
+    `- **main (Repo Main Branch):** \`${checks.main.state}\` (\`${checks.main.sha ?? 'none'}\`) — ${checks.main.url ?? 'N/A'}`,
+    `- **sonar (PR Analysis exact SHA):** \`${checks.sonar.state}\` (\`${checks.sonar.sha ?? 'none'}\`) — ${checks.sonar.url ?? 'N/A'}`,
+    `- **ci (GitHub Actions exact SHA):** \`${checks.ci.state}\` (\`${checks.ci.sha ?? 'none'}\`) — ${checks.ci.url ?? 'N/A'}`,
+    `- **preview (Ephemeral Probe):** \`${checks.preview.state}\``,
+    '',
+    '## Repair & Evidence Status',
+    '',
+    `- Reference fixture pass count (built-in \`mode: 'patched'\`, NOT a generated repair): **${refFixturePassCount}**`,
+    `- Proposed/planned repairs (actions with \`state === 'planned'\`): **${plannedRepairs}**`,
+    `- Actual Tirion-generated patches (\`repair.tirion_applied\` events): **${tirionAppliedPatches}**`,
+    `- Verified changed source (\`repair.verified\` events): **${verifiedSources}**`,
+    `- Open PRs (\`repair.pr_opened\` events): **${prOpened}**`,
+    `- Deferred actions (\`agent.handoff\` with \`action=defer\` — zero automated edits): **${deferredActions}**`,
+    `- Authentic Omega execution events (\`agent.handoff\` with \`engine=omega-core\`): **${omegaRuns}**`,
+    `- Agent failure count (\`agent.failed\` events): **${failedEvents}**`,
     '',
     '## Cases',
     '',
