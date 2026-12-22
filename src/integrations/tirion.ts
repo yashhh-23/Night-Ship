@@ -4,8 +4,23 @@
  * modify contracts, tests, workflows, secrets, or quality gates.
  */
 import { spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { isAbsolute } from 'node:path';
+
+function readTirionBinFromEnv(): string {
+  if (process.env.TIRION_BIN) return process.env.TIRION_BIN.trim();
+  if (!existsSync('.env')) return '';
+  const lines = readFileSync('.env', 'utf8').split(/\r?\n/);
+  for (const line of lines) {
+    const trimmed = line.trim();
+    const eqIdx = trimmed.indexOf('=');
+    if (eqIdx === -1) continue;
+    if (trimmed.slice(0, eqIdx).trim() !== 'TIRION_BIN') continue;
+    const rawVal = trimmed.slice(eqIdx + 1).trim();
+    if (rawVal) return rawVal.replaceAll(/^['"]|['"]$/g, '');
+  }
+  return '';
+}
 
 const ALLOWED_REPAIR_PREFIXES = ['sample/domain/', 'sample/server/'];
 
@@ -36,7 +51,7 @@ export interface TirionRepairResult {
  * (no bare PATH lookup, shell: false). If unconfigured, returns a conservative hold.
  */
 export function runTirionHeadless(req: TirionRepairRequest): TirionRepairResult {
-  const bin = req.executablePath ?? process.env.TIRION_BIN ?? '';
+  const bin = req.executablePath ?? readTirionBinFromEnv();
   if (!bin || !isAbsolute(bin) || !existsSync(bin)) {
     return {
       invoked: false,

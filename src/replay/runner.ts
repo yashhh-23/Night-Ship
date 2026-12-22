@@ -150,8 +150,9 @@ async function main(): Promise<void> {
 
   if (cmd === 'audit') {
     const shiftId = getArg('--shift');
+    const requireQualifying = process.argv.includes('--require-qualifying');
     if (!shiftId) {
-      console.error('Usage: npm run audit -- --shift <id>');
+      console.error('Usage: npm run audit -- --shift <id> [--require-qualifying]');
       process.exit(1);
     }
     const dir = outDirFor(shiftId);
@@ -166,12 +167,34 @@ async function main(): Promise<void> {
         issues.push(`Potential secret pattern detected: ${pat}`);
       }
     }
-    const report = JSON.parse(reportRaw) as { mode: string; shift: { elapsedSeconds: number; operatorInterventions: number; qualifying: boolean }; events: Array<{ seq: number }> };
+    const report = JSON.parse(reportRaw) as {
+      mode: string;
+      shift: { status: string; elapsedSeconds: number; operatorInterventions: number; qualifying: boolean };
+    };
+
+    const lines = logRaw.split(/\r?\n/).filter((l) => l.trim().length > 0);
     let prevSeq = 0;
-    for (const ev of report.events) {
-      if (ev.seq <= prevSeq) issues.push(`Non-monotonic event seq: ${ev.seq} after ${prevSeq}`);
-      prevSeq = ev.seq;
+    let hasStart = false;
+    let hasEnd = false;
+    for (let i = 0; i < lines.length; i += 1) {
+      try {
+        const ev = JSON.parse(lines[i]) as { seq: number; kind: string; at: string };
+        if (typeof ev.seq !== 'number' || ev.seq <= prevSeq) {
+          issues.push(`Non-monotonic event seq at line ${i + 1}: ${ev.seq} after ${prevSeq}`);
+        }
+        prevSeq = ev.seq;
+        if (Number.isNaN(Date.parse(ev.at))) {
+          issues.push(`Invalid ISO timestamp at line ${i + 1}`);
+        }
+        if (ev.kind === 'shift.started') hasStart = true;
+        if (ev.kind === 'shift.ended') hasEnd = true;
+      } catch {
+        issues.push(`Malformed JSONL at line ${i + 1}`);
+      }
     }
+    if (!hasStart) issues.push('Missing shift.started event in events.jsonl');
+    if (!hasEnd) issues.push('Missing shift.ended event in events.jsonl');
+
     if (report.mode === 'live' && report.shift.qualifying && report.shift.elapsedSeconds < 21_600) {
       issues.push('Qualifying live shift must have elapsedSeconds >= 21600');
     }
@@ -179,12 +202,29 @@ async function main(): Promise<void> {
       issues.push('Non-live shift cannot be marked qualifying');
     }
 
+    const eligibleForSubmission =
+      issues.length === 0 &&
+      report.mode === 'live' &&
+      report.shift.status === 'complete' &&
+      report.shift.operatorInterventions === 0 &&
+      report.shift.elapsedSeconds >= 21_600 &&
+      report.shift.qualifying;
+
+    if (requireQualifying && !eligibleForSubmission) {
+      if (report.mode !== 'live') issues.push(`mode=${report.mode} is not live`);
+      if (report.shift.elapsedSeconds < 21_600) issues.push(`elapsed=${report.shift.elapsedSeconds}s < 21600s minimum`);
+      if (report.shift.operatorInterventions > 0) issues.push(`operatorInterventions=${report.shift.operatorInterventions} > 0`);
+      if (!report.shift.qualifying) issues.push('report.shift.qualifying is false');
+    }
+
     if (issues.length > 0) {
-      console.error('[Night-Ship Audit] FAILED:');
+      console.error(`[Night-Ship Audit] FAILED (formatValid=${!lines.length ? false : true}, eligibleForSubmission=${eligibleForSubmission}):`);
       for (const issue of issues) console.error(`  - ${issue}`);
       process.exit(1);
     }
-    console.log(`[Night-Ship Audit] PASS (mode=${report.mode}, elapsed=${report.shift.elapsedSeconds}s, qualifying=${report.shift.qualifying})`);
+    console.log(
+      `[Night-Ship Audit] PASS (mode=${report.mode}, elapsed=${report.shift.elapsedSeconds}s, events=${lines.length}, qualifying=${report.shift.qualifying}, eligibleForSubmission=${eligibleForSubmission})`,
+    );
     return;
   }
 
