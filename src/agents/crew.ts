@@ -9,7 +9,18 @@
 import type { ReportCase, ScanKind } from '../../contracts/report.ts';
 import { defaultCatalog, evaluateScenario, type ReplayScenario } from '../replay/verifier.ts';
 import type { ShiftLedger } from '../workflows/ledger.ts';
-import { createNightShipOmega, OmegaExecutionError } from './omega-runtime.ts';
+import {
+  createNightShipOmega,
+  buildPlannerWorkflow,
+  buildCaseWorkflow,
+  extractOmegaReceipt,
+  validatePlannerHandoff,
+  validateInvestigatorHandoff,
+  validateVerifierHandoff,
+  OmegaExecutionError,
+  type OmegaProviderMode,
+  type OmegaCrewReceipt,
+} from './omega-runtime.ts';
 import { join, dirname } from 'node:path';
 
 export interface PlannerHandoff {
@@ -19,12 +30,13 @@ export interface PlannerHandoff {
 }
 
 export function requireToolStepOutput(run: any, nodeId: string): any {
-  const step = run.nodeResults?.[nodeId];
+  const steps = run.steps ?? run.run?.steps ?? [];
+  const step = steps.find((s: any) => s.nodeId === nodeId || s.id === nodeId);
   if (!step || step.status !== 'succeeded') {
-    throw new OmegaExecutionError(`Tool node ${nodeId} did not succeed (status: ${step?.status})`, { nodeId, step });
+    throw new OmegaExecutionError(`Tool node ${nodeId} did not succeed (status: ${step?.status ?? 'missing'})`);
   }
   if (step.toolResult && step.toolResult.ok === false) {
-    throw new OmegaExecutionError(`Tool execution failed for ${nodeId}`, { nodeId, step });
+    throw new OmegaExecutionError(`Tool execution failed for ${nodeId}: ${step.toolResult.error ?? 'unknown'}`);
   }
   const content = step.toolResult && 'content' in step.toolResult
     ? step.toolResult.content
@@ -32,7 +44,7 @@ export function requireToolStepOutput(run: any, nodeId: string): any {
       ? step.output.content
       : step.output);
   if (content === undefined) {
-    throw new OmegaExecutionError(`Tool node ${nodeId} produced undefined content`, { nodeId, step });
+    throw new OmegaExecutionError(`Tool node ${nodeId} produced undefined content`);
   }
   return content;
 }
