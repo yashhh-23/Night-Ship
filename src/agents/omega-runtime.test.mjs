@@ -148,7 +148,7 @@ test('3. Failed or malformed handoff throws OmegaHandoffError', () => {
 
 test('4. Interrupted workflow resumes without repeating completed work', async () => {
   const tmp = mkdtempSync(join(tmpdir(), 'night-ship-resume-'));
-  process.env.OMEGA_HOME = tmp;
+  process.env.OMEGA_HOME = join(tmp, 'omega-home');
   try {
     const dbPath = join(tmp, 'shift.db');
     const ledger = new ShiftLedger(dbPath);
