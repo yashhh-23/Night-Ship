@@ -8,6 +8,25 @@ import { createDraftRepairPr, findOpenRepairPr } from './github.ts';
 import { fetchLiveChecks } from './checks.ts';
 import { ShiftLedger } from '../workflows/ledger.ts';
 
+const FIXED_GIT_PATHS = [
+  'C:\\Program Files\\Git\\cmd\\git.exe',
+  'C:\\Program Files (x86)\\Git\\cmd\\git.exe',
+  '/usr/bin/git',
+  '/usr/local/bin/git',
+  '/opt/homebrew/bin/git',
+];
+
+function resolveGitBin(): string {
+  const configured = process.env.GIT_BIN?.trim();
+  if (configured && path.isAbsolute(configured) && fs.existsSync(configured)) {
+    return configured;
+  }
+  for (const candidate of FIXED_GIT_PATHS) {
+    if (fs.existsSync(candidate)) return candidate;
+  }
+  throw new Error('Git executable not found at a fixed absolute path; set GIT_BIN.');
+}
+
 export async function runBoundedRepairPipeline(opts: {
   ledger: any;
   shiftId: string;
@@ -72,11 +91,12 @@ export async function runBoundedRepairPipeline(opts: {
   }
 
   const branchName = `night-ship/repair-${investigation.causeKey}-${baseSha.slice(0, 7)}`;
+  const gitBin = resolveGitBin();
   const worktreeDir = fs.mkdtempSync(path.join(os.tmpdir(), 'night-ship-worktree-'));
   let worktreeCreated = false;
 
   try {
-    execFileSync('git', ['worktree', 'add', '-B', branchName, worktreeDir, baseSha], {
+    execFileSync(gitBin, ['worktree', 'add', '-B', branchName, worktreeDir, baseSha], {
       cwd: repoCwd,
       shell: false,
       encoding: 'utf8',
@@ -101,8 +121,8 @@ export async function runBoundedRepairPipeline(opts: {
       return { status: 'blocked', reason: 'Tirion invocation failed' };
     }
 
-    const diffFilesOutput = execFileSync('git', ['diff', '--name-only'], { cwd: worktreeDir, shell: false, encoding: 'utf8' });
-    const untrackedOutput = execFileSync('git', ['ls-files', '--others', '--exclude-standard'], { cwd: worktreeDir, shell: false, encoding: 'utf8' });
+    const diffFilesOutput = execFileSync(gitBin, ['diff', '--name-only'], { cwd: worktreeDir, shell: false, encoding: 'utf8' });
+    const untrackedOutput = execFileSync(gitBin, ['ls-files', '--others', '--exclude-standard'], { cwd: worktreeDir, shell: false, encoding: 'utf8' });
     const changedFiles = Array.from(new Set([
       ...diffFilesOutput.split(/\r?\n/).map(s => s.trim()).filter(Boolean),
       ...untrackedOutput.split(/\r?\n/).map(s => s.trim()).filter(Boolean),
@@ -242,12 +262,12 @@ export async function runBoundedRepairPipeline(opts: {
 
     if (publishPr) {
       try {
-        execFileSync('git', ['add', ...changedFiles], { cwd: worktreeDir, shell: false });
-        execFileSync('git', ['commit', '-m', `fix: repair legacy V1 quantity for ${investigation.causeKey}`], { cwd: worktreeDir, shell: false });
+        execFileSync(gitBin, ['add', ...changedFiles], { cwd: worktreeDir, shell: false });
+        execFileSync(gitBin, ['commit', '-m', `fix: repair legacy V1 quantity for ${investigation.causeKey}`], { cwd: worktreeDir, shell: false });
         if (opts.gitPush !== false) {
-          execFileSync('git', ['push', '-u', 'origin', branchName], { cwd: worktreeDir, shell: false });
+          execFileSync(gitBin, ['push', '-u', 'origin', branchName], { cwd: worktreeDir, shell: false });
         }
-        patchSha = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: worktreeDir, shell: false, encoding: 'utf8' }).trim();
+        patchSha = execFileSync(gitBin, ['rev-parse', 'HEAD'], { cwd: worktreeDir, shell: false, encoding: 'utf8' }).trim();
 
         const prRes = await prPublisher({
           repoSlug,
@@ -328,7 +348,7 @@ export async function runBoundedRepairPipeline(opts: {
   } finally {
     if (worktreeCreated) {
       try {
-        execFileSync('git', ['worktree', 'remove', '--force', worktreeDir], {
+        execFileSync(gitBin, ['worktree', 'remove', '--force', worktreeDir], {
           cwd: repoCwd,
           shell: false,
         });
@@ -364,7 +384,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
       ledger,
       shiftId,
       jobId: 'repair-cli-job',
-      baseSha: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
+      baseSha: execFileSync(resolveGitBin(), ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
       investigation,
       repoSlug: 'yashhh-23/Night-Ship',
       sonarProjectKey: 'yashhh-23_Night-Ship',
