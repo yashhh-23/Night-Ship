@@ -156,21 +156,21 @@ test('4. Interrupted workflow resumes without repeating completed work', async (
 
     ledger.initShift({
       id: shiftId,
-      mode: 'normal',
-      status: 'active',
+      mode: 'drill',
+      status: 'running',
       startedAt: new Date().toISOString(),
       endedAt: null,
       observedAt: new Date().toISOString(),
       elapsedSeconds: 0,
       operatorInterventions: 0,
-      baseSha: 'abc',
-      candidateSha: 'def',
+      baseSha: 'a'.repeat(40),
+      candidateSha: 'a'.repeat(40),
       patchSha: null,
       repoSlug: 'test/repo',
       rulesVersion: '1',
       previewRequired: false,
     });
-    const evaluated = evaluateScenario(defaultCatalog(23)[0], true);
+    const evaluated = { ...evaluateScenario(defaultCatalog(23)[0], true), id: 'b1-case-legacy-01', jobId: 'job-23-01-b1' };
     ledger.saveCase(shiftId, evaluated);
     ledger.saveCheckpoint(shiftId, 'job-23-01-b1', 'decided', 'done', { caseId: 'b1-case-legacy-01' });
 
