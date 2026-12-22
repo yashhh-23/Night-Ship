@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 1,
+  "mode": "drill",
+  "shift": {
+    "id": "drill-recovery-02",
+    "status": "complete",
+    "startedAt": "2026-12-22T18:21:28.392Z",
+    "endedAt": "2026-12-22T18:21:48.337Z",
+    "observedAt": "2026-12-22T18:21:48.338Z",
+    "elapsedSeconds": 19,
+    "operatorInterventions": 0,
+    "qualifying": false
+  },
+  "repo": {
+    "slug": "yashhh-23/Night-Ship",
+    "baseSha": "8f4a89f660051f16c56da9dcdfe31de1493c68d7",
+    "candidateSha": "8f4a89f660051f16c56da9dcdfe31de1493c68d7",
+    "patchSha": null,
+    "rulesVersion": "delivery-v1"
+  },
+  "cases": [
+    {
+      "id": "case-conflict-04",
+      "jobId": "job-42-04",
+      "seed": 42,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-4204",
+        "opId": "OP-4204",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-4204",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-4204",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-4204",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "case-current-02",
+      "jobId": "job-42-02",
+      "seed": 42,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-4202",
+        "opId": "OP-4202",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-4202",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-4202",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "case-legacy-01",
+      "jobId": "job-42-01",
+      "seed": 42,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-4201",
+        "opId": "OP-4201",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-4201",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-4201",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-4201",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "case-retry-03",
+      "jobId": "job-42-03",
+      "seed": 42,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-4203",
+        "opId": "OP-4203",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-4203",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-4203",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    }
+  ],
+  "checks": {
+    "main": {
+      "state": "unknown",
+      "sha": null,
+      "url": null
+    },
+    "sonar": {
+      "state": "unknown",
+      "sha": null,
+      "url": null
+    },
+    "ci": {
+      "state": "unknown",
+      "sha": null,
+      "url": null
+    },
+    "preview": {
+      "state": "unavailable",
+      "sha": null,
+      "url": null
+    }
+  },
+  "previewRequired": false,
+  "links": {
+    "pr": null,
+    "log": null,
+    "sonarProject": null
+  },
+  "events": [
+    {
+      "seq": 1,
+      "at": "2026-12-22T18:21:28.393Z",
+      "jobId": "shift",
+      "actor": "worker",
+      "kind": "shift.started",
+      "detail": "mode=drill pid=36072 seed=42"
+    },
+    {
+      "seq": 2,
+      "at": "2026-12-22T18:21:29.084Z",
+      "jobId": "job-42-b1-plan",
+      "actor": "planner",
+      "kind": "agent.handoff",
+      "detail": "engine=omega-core workflowRunId=workflow_run_3f340161-ff9d-4614-9f9f-ecab5b44b265 traceId=trace_f2e110e7-cd0b-47f4-b545-c4df006b781c runtimeRunId=run_73e9c9a6-97dc-432a-9828-3d78bedd4b3c checkpoints=5 batch=1 seed=42 planned=4"
+    },
+    {
+      "seq": 3,
+      "at": "2026-12-22T18:21:33.102Z",
+      "jobId": "job-42-01",
+      "actor": "worker",
+      "kind": "case.started",
+      "detail": "batch=1 case=case-legacy-01 scan=legacy"
+    },
+    {
+      "seq": 4,
+      "at": "2026-12-22T18:21:34.180Z",
+      "jobId": "job-42-01",
+      "actor": "verifier",
+      "kind": "case.compared",
+      "detail": "scan=legacy finding=regression units=1"
+    },
+    {
+      "seq": 5,
+      "at": "2026-12-22T18:21:34.183Z",
+      "jobId": "job-42-01",
+      "actor": "investigator",
+      "kind": "agent.handoff",
+      "detail": "engine=omega-core workflowRunId=workflow_run_6f5aece6-1091-459d-a8ab-5f120e241f16 traceId=trace_30df2192-4928-4ade-9adc-0883da7fc758 runtimeRunId=run_a212b56a-c50b-4c4f-b57d-5ef0db885acb causeKey=v1-quantity-default-mismatch action=repair state=planned"
+    },
+    {
+      "seq": 6,
+      "at": "2026-12-22T18:21:34.185Z",
+      "jobId": "job-42-01",
+      "actor": "verifier",
+      "kind": "agent.handoff",
+      "detail": "engine=omega-core workflowRunId=workflow_run_6f5aece6-1091-459d-a8ab-5f120e241f16 traceId=trace_30df2192-4928-4ade-9adc-0883da7fc758 runtimeRunId=run_323d0c35-cfd3-4195-aad3-a6927bac5bee decision=hold"
+    },
+    {
+      "seq": 7,
+      "at": "2026-12-22T18:21:34.188Z",
+      "jobId": "job-42-01",
+      "actor": "verifier",
+      "kind": "case.decided",
+      "detail": "decision=hold missing=sonar_patch_gate|ci_patch_check"
+    },
+    {
+      "seq": 8,
+      "at": "2026-12-22T18:21:45.071Z",
+      "jobId": "shift",
+      "actor": "worker",
+      "kind": "worker.resumed",
+      "detail": "pid=34896 priorCompleted=1"
+    },
+    {
+      "seq": 9,
+      "at": "2026-12-22T18:21:46.026Z",
+      "jobId": "job-42-b1-plan",
+      "actor": "planner",
+      "kind": "agent.handoff",
+      "detail": "engine=omega-core workflowRunId=workflow_run_90848c20-7f1d-46c5-b5c6-67b6f94c5c70 traceId=trace_1fc83160-19e2-4d0c-a97a-c38460cc4668 runtimeRunId=run_4d704a7e-face-455d-b905-cd9ea50925b5 checkpoints=5 batch=1 seed=42 planned=4"
+    },
+    {
+      "seq": 10,
+      "at": "2026-12-22T18:21:46.029Z",
+      "jobId": "job-42-01",
+      "actor": "worker",
+      "kind": "worker.resumed",
+      "detail": "Skipped already-decided case case-legacy-01"
+    },
+    {
+      "seq": 11,
+      "at": "2026-12-22T18:21:46.031Z",
+      "jobId": "job-42-02",
+      "actor": "worker",
+      "kind": "case.started",
+      "detail": "batch=1 case=case-current-02 scan=current"
+    },
+    {
+      "seq": 12,
+      "at": "2026-12-22T18:21:46.783Z",
+      "jobId": "job-42-02",
+      "actor": "verifier",
+      "kind": "case.compared",
+      "detail": "scan=current finding=clean units=37"
+    },
+    {
+      "seq": 13,
+      "at": "2026-12-22T18:21:46.785Z",
+      "jobId": "job-42-02",
+      "actor": "investigator",
+      "kind": "agent.handoff",
+      "detail": "engine=omega-core workflowRunId=workflow_run_8f56d9aa-c88a-4b30-923d-b91a8f30f087 traceId=trace_ead2a5bd-8df1-46f2-9d53-27235a92929c runtimeRunId=run_a34abc35-343f-4439-9411-36dc7d6bf4ad action=none"
+    },
+    {
+      "seq": 14,
+      "at": "2026-12-22T18:21:46.787Z",
+      "jobId": "job-42-02",
+      "actor": "verifier",
+      "kind": "agent.handoff",
+      "detail": "engine=omega-core workflowRunId=workflow_run_8f56d9aa-c88a-4b30-923d-b91a8f30f087 traceId=trace_ead2a5bd-8df1-46f2-9d53-27235a92929c runtimeRunId=run_83240fd9-59d7-4a82-8950-dc79058d560f decision=clear"
+    },
+    {
+      "seq": 15,
+      "at": "2026-12-22T18:21:46.790Z",
+      "jobId": "job-42-02",
+      "actor": "verifier",
+      "kind": "case.decided",
+      "detail": "decision=clear missing=none"
+    },
+    {
+      "seq": 16,
+      "at": "2026-12-22T18:21:46.793Z",
+      "jobId": "job-42-03",
+      "actor": "worker",
+      "kind": "case.started",
+      "detail": "batch=1 case=case-retry-03 scan=retry"
+    },
+    {
+      "seq": 17,
+      "at": "2026-12-22T18:21:47.546Z",
+      "jobId": "job-42-03",
+      "actor": "verifier",
+      "kind": "case.compared",
+      "detail": "scan=retry finding=clean units=15"
+    },
+    {
+      "seq": 18,
+      "at": "2026-12-22T18:21:47.547Z",
+      "jobId": "job-42-03",
+      "actor": "investigator",
+      "kind": "agent.handoff",
+      "detail": "engine=omega-core workflowRunId=workflow_run_4e04cfec-2ca6-4691-9af8-ee961bbea0cc traceId=trace_3261122a-1189-41f4-81bb-bd59dc890503 runtimeRunId=run_e10f3b85-33a6-4f5b-adda-c4d3a1fb2b27 action=none"
+    },
+    {
+      "seq": 19,
+      "at": "2026-12-22T18:21:47.549Z",
+      "jobId": "job-42-03",
+      "actor": "verifier",
+      "kind": "agent.handoff",
+      "detail": "engine=omega-core workflowRunId=workflow_run_4e04cfec-2ca6-4691-9af8-ee961bbea0cc traceId=trace_3261122a-1189-41f4-81bb-bd59dc890503 runtimeRunId=run_a86d1749-89e6-4aa2-80f8-fb4e28959501 decision=clear"
+    },
+    {
+      "seq": 20,
+      "at": "2026-12-22T18:21:47.552Z",
+      "jobId": "job-42-03",
+      "actor": "verifier",
+      "kind": "case.decided",
+      "detail": "decision=clear missing=none"
+    },
+    {
+      "seq": 21,
+      "at": "2026-12-22T18:21:47.554Z",
+      "jobId": "job-42-04",
+      "actor": "worker",
+      "kind": "case.started",
+      "detail": "batch=1 case=case-conflict-04 scan=conflict"
+    },
+    {
+      "seq": 22,
+      "at": "2026-12-22T18:21:48.329Z",
+      "jobId": "job-42-04",
+      "actor": "verifier",
+      "kind": "case.compared",
+      "detail": "scan=conflict finding=regression units=5"
+    },
+    {
+      "seq": 23,
+      "at": "2026-12-22T18:21:48.331Z",
+      "jobId": "job-42-04",
+      "actor": "investigator",
+      "kind": "agent.handoff",
+      "detail": "engine=omega-core workflowRunId=workflow_run_8dc74f0f-49b9-492a-9349-428b1fb91bd6 traceId=trace_9c61e5d1-808a-4f16-8172-ea62c06cd738 runtimeRunId=run_e144695d-73c0-4800-a83c-039efc1ebd73 causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"
+    },
+    {
+      "seq": 24,
+      "at": "2026-12-22T18:21:48.332Z",
+      "jobId": "job-42-04",
+      "actor": "verifier",
+      "kind": "agent.handoff",
+      "detail": "engine=omega-core workflowRunId=workflow_run_8dc74f0f-49b9-492a-9349-428b1fb91bd6 traceId=trace_9c61e5d1-808a-4f16-8172-ea62c06cd738 runtimeRunId=run_4d2e6e2f-5c6d-408b-b5db-bec1061532d2 decision=hold"
+    },
+    {
+      "seq": 25,
+      "at": "2026-12-22T18:21:48.336Z",
+      "jobId": "job-42-04",
+      "actor": "verifier",
+      "kind": "case.decided",
+      "detail": "decision=hold missing=sonar_patch_gate|ci_patch_check"
+    },
+    {
+      "seq": 26,
+      "at": "2026-12-22T18:21:48.339Z",
+      "jobId": "shift",
+      "actor": "worker",
+      "kind": "shift.ended",
+      "detail": "resumed completed=3 skipped=1 regressions=1"
+    }
+  ],
+  "eventsTruncated": false,
+  "totalEventCount": 26
+}

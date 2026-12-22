@@ -17,7 +17,8 @@
     "audit": "node src/replay/runner.ts audit",
     "shift": "node src/workflows/shift.ts",
     "sonar:status": "node scripts/sonar-status.mjs",
-    "test": "node --test sample/domain/delivery.test.mjs sample/server/store.test.mjs src/workflows/ledger.test.mjs src/integrations/checks.test.mjs src/agents/omega-runtime.test.mjs",
+    "test": "node --test sample/domain/delivery.test.mjs sample/server/store.test.mjs src/workflows/ledger.test.mjs src/integrations/checks.test.mjs src/agents/omega-runtime.test.mjs src/integrations/repair-pipeline.test.mjs",
+    "repair": "node src/integrations/repair-pipeline.ts",
     "test:web": "node --test web/report-reader.test.mjs",
     "verify": "npm test && npm run test:web"
   },

@@ -5,6 +5,8 @@ import os from 'os';
 import { pathToFileURL } from 'url';
 import { validateRepairPaths, runTirionHeadless } from './tirion.ts';
 import { createDraftRepairPr, findOpenRepairPr } from './github.ts';
+import { fetchLiveChecks } from './checks.ts';
+import { ShiftLedger } from '../workflows/ledger.ts';
 
 export async function runBoundedRepairPipeline(opts: {
   ledger: any;
@@ -17,11 +19,12 @@ export async function runBoundedRepairPipeline(opts: {
     paths: string[];
     [key: string]: any;
   };
-  repoSlug: string;
-  sonarProjectKey: string;
+  repoSlug?: string;
+  sonarProjectKey?: string;
   publishPr?: boolean;
+  gitPush?: boolean;
   tirionRunner?: typeof runTirionHeadless;
-  checksFetcher?: (opts: { repoSlug: string; sonarProjectKey: string; expectedSha: string; prNumber: number }) => Promise<any>;
+  checksFetcher?: typeof fetchLiveChecks;
   prPublisher?: typeof createDraftRepairPr;
   repoCwd?: string;
 }) {
@@ -350,26 +353,29 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
 
   const dbPath = path.join(process.cwd(), '.night-ship', 'state', `${shiftId}.sqlite`);
   const ledger = new ShiftLedger(dbPath);
-  const investigation = {
-    action: 'repair',
-    causeKey: 'v1-quantity-default-mismatch',
-    paths: ['sample/server/store.ts'],
-  };
-  
-  (async () => {
+  try {
+    const investigation = {
+      action: 'repair',
+      causeKey: 'v1-quantity-default-mismatch',
+      paths: ['sample/server/store.ts'],
+    };
+
     const res = await runBoundedRepairPipeline({
       ledger,
       shiftId,
       jobId: 'repair-cli-job',
       baseSha: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
       investigation,
-      repoSlug: 'night-ship/repo',
-      sonarProjectKey: 'night-ship',
+      repoSlug: 'yashhh-23/Night-Ship',
+      sonarProjectKey: 'yashhh-23_Night-Ship',
+      checksFetcher: fetchLiveChecks,
       publishPr,
     });
     console.log(JSON.stringify(res, null, 2));
-  })().catch(err => {
+  } catch (err) {
     console.error(err);
     process.exit(1);
-  });
+  } finally {
+    ledger.close();
+  }
 }
