@@ -1,0 +1,169 @@
+# Night-Ship Morning Report — `night-01`
+
+- **Mode:** `live` | **Status:** `complete` | **Qualifying:** `true`
+- **Elapsed:** 23401s | **Interventions:** 0
+- **Cases:** 160 total (80 regressions, 80 clean)
+- **Candidate SHA:** `69c82a52e5c1c7a366ad2c34283157019b4b6e4f`
+
+## Cases
+
+- **b1-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b1-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b1-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b1-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b10-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b10-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b10-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b10-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b11-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b11-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b11-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b11-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b12-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b12-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b12-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b12-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b13-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b13-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b13-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b13-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b14-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b14-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b14-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b14-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b15-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b15-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b15-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b15-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b16-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b16-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b16-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b16-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b17-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b17-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b17-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b17-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b18-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b18-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b18-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b18-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b19-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b19-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b19-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b19-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b2-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b2-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b2-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b2-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b20-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b20-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b20-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b20-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b21-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b21-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b21-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b21-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b22-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b22-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b22-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b22-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b23-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b23-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b23-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b23-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b24-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b24-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b24-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b24-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b25-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b25-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b25-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b25-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b26-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b26-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b26-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b26-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b27-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b27-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b27-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b27-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b28-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b28-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b28-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b28-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b29-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b29-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b29-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b29-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b3-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b3-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b3-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b3-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b30-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b30-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b30-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b30-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b31-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b31-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b31-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b31-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b32-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b32-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b32-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b32-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b33-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b33-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b33-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b33-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b34-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b34-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b34-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b34-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b35-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b35-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b35-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b35-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b36-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b36-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b36-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b36-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b37-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b37-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b37-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b37-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b38-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b38-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b38-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b38-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b39-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b39-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b39-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b39-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b4-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b4-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b4-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b4-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b40-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b40-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b40-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b40-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b5-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b5-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b5-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b5-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b6-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b6-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b6-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b6-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b7-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b7-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b7-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b7-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b8-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b8-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b8-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b8-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b9-case-conflict-04** (`conflict`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b9-case-current-02** (`current`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.
+- **b9-case-legacy-01** (`legacy`): `regression` → `hold` — Regression confirmed and local patch passed; awaiting external CI/Sonar checks.
+- **b9-case-retry-03** (`retry`): `clean` → `clear` — Candidate preserved all checked invariants with fresh read verification.

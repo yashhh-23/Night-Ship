@@ -1,0 +1,682 @@
+{"seq":1,"at":"2026-12-22T06:14:59.782Z","jobId":"shift","actor":"worker","kind":"shift.started","detail":"mode=live targetMinutes=390 intervalSeconds=600 pid=9824"}
+{"seq":2,"at":"2026-12-22T06:14:59.783Z","jobId":"batch-1","actor":"planner","kind":"agent.handoff","detail":"Starting batch 1 with seed=101"}
+{"seq":3,"at":"2026-12-22T06:14:59.793Z","jobId":"job-101-b1-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797920099793 batch=1 seed=101 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":4,"at":"2026-12-22T06:14:59.795Z","jobId":"job-101-01-b1","actor":"worker","kind":"case.started","detail":"batch=1 case=b1-case-legacy-01 scan=legacy"}
+{"seq":5,"at":"2026-12-22T06:14:59.947Z","jobId":"job-101-01-b1","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":6,"at":"2026-12-22T06:14:59.951Z","jobId":"job-101-01-b1","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":7,"at":"2026-12-22T06:14:59.954Z","jobId":"job-101-01-b1","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":8,"at":"2026-12-22T06:14:59.956Z","jobId":"job-101-02-b1","actor":"worker","kind":"case.started","detail":"batch=1 case=b1-case-current-02 scan=current"}
+{"seq":9,"at":"2026-12-22T06:15:00.056Z","jobId":"job-101-02-b1","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":10,"at":"2026-12-22T06:15:00.058Z","jobId":"job-101-02-b1","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":11,"at":"2026-12-22T06:15:00.060Z","jobId":"job-101-03-b1","actor":"worker","kind":"case.started","detail":"batch=1 case=b1-case-retry-03 scan=retry"}
+{"seq":12,"at":"2026-12-22T06:15:00.143Z","jobId":"job-101-03-b1","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":13,"at":"2026-12-22T06:15:00.146Z","jobId":"job-101-03-b1","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":14,"at":"2026-12-22T06:15:00.148Z","jobId":"job-101-04-b1","actor":"worker","kind":"case.started","detail":"batch=1 case=b1-case-conflict-04 scan=conflict"}
+{"seq":15,"at":"2026-12-22T06:15:00.274Z","jobId":"job-101-04-b1","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":16,"at":"2026-12-22T06:15:00.275Z","jobId":"job-101-04-b1","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":17,"at":"2026-12-22T06:15:00.278Z","jobId":"job-101-04-b1","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":18,"at":"2026-12-22T06:15:01.071Z","jobId":"batch-1","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":19,"at":"2026-12-22T06:25:01.116Z","jobId":"batch-2","actor":"planner","kind":"agent.handoff","detail":"Starting batch 2 with seed=102"}
+{"seq":20,"at":"2026-12-22T06:25:01.173Z","jobId":"job-102-b2-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797920701172 batch=2 seed=102 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":21,"at":"2026-12-22T06:25:01.176Z","jobId":"job-102-01-b2","actor":"worker","kind":"case.started","detail":"batch=2 case=b2-case-legacy-01 scan=legacy"}
+{"seq":22,"at":"2026-12-22T06:25:01.346Z","jobId":"job-102-01-b2","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":23,"at":"2026-12-22T06:25:01.350Z","jobId":"job-102-01-b2","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":24,"at":"2026-12-22T06:25:01.353Z","jobId":"job-102-01-b2","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":25,"at":"2026-12-22T06:25:01.355Z","jobId":"job-102-02-b2","actor":"worker","kind":"case.started","detail":"batch=2 case=b2-case-current-02 scan=current"}
+{"seq":26,"at":"2026-12-22T06:25:01.454Z","jobId":"job-102-02-b2","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":27,"at":"2026-12-22T06:25:01.457Z","jobId":"job-102-02-b2","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":28,"at":"2026-12-22T06:25:01.459Z","jobId":"job-102-03-b2","actor":"worker","kind":"case.started","detail":"batch=2 case=b2-case-retry-03 scan=retry"}
+{"seq":29,"at":"2026-12-22T06:25:01.545Z","jobId":"job-102-03-b2","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":30,"at":"2026-12-22T06:25:01.547Z","jobId":"job-102-03-b2","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":31,"at":"2026-12-22T06:25:01.549Z","jobId":"job-102-04-b2","actor":"worker","kind":"case.started","detail":"batch=2 case=b2-case-conflict-04 scan=conflict"}
+{"seq":32,"at":"2026-12-22T06:25:01.676Z","jobId":"job-102-04-b2","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":33,"at":"2026-12-22T06:25:01.677Z","jobId":"job-102-04-b2","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":34,"at":"2026-12-22T06:25:01.679Z","jobId":"job-102-04-b2","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":35,"at":"2026-12-22T06:25:01.746Z","jobId":"batch-2","actor":"verifier","kind":"gate.observed","detail":"sonar_main=unavailable sha=null"}
+{"seq":36,"at":"2026-12-22T06:35:01.818Z","jobId":"batch-3","actor":"planner","kind":"agent.handoff","detail":"Starting batch 3 with seed=103"}
+{"seq":37,"at":"2026-12-22T06:35:01.859Z","jobId":"job-103-b3-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797921301859 batch=3 seed=103 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":38,"at":"2026-12-22T06:35:01.862Z","jobId":"job-103-01-b3","actor":"worker","kind":"case.started","detail":"batch=3 case=b3-case-legacy-01 scan=legacy"}
+{"seq":39,"at":"2026-12-22T06:35:01.977Z","jobId":"job-103-01-b3","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":40,"at":"2026-12-22T06:35:01.979Z","jobId":"job-103-01-b3","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":41,"at":"2026-12-22T06:35:01.981Z","jobId":"job-103-01-b3","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":42,"at":"2026-12-22T06:35:01.982Z","jobId":"job-103-02-b3","actor":"worker","kind":"case.started","detail":"batch=3 case=b3-case-current-02 scan=current"}
+{"seq":43,"at":"2026-12-22T06:35:02.052Z","jobId":"job-103-02-b3","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":44,"at":"2026-12-22T06:35:02.054Z","jobId":"job-103-02-b3","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":45,"at":"2026-12-22T06:35:02.055Z","jobId":"job-103-03-b3","actor":"worker","kind":"case.started","detail":"batch=3 case=b3-case-retry-03 scan=retry"}
+{"seq":46,"at":"2026-12-22T06:35:02.129Z","jobId":"job-103-03-b3","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":47,"at":"2026-12-22T06:35:02.131Z","jobId":"job-103-03-b3","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":48,"at":"2026-12-22T06:35:02.133Z","jobId":"job-103-04-b3","actor":"worker","kind":"case.started","detail":"batch=3 case=b3-case-conflict-04 scan=conflict"}
+{"seq":49,"at":"2026-12-22T06:35:02.233Z","jobId":"job-103-04-b3","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":50,"at":"2026-12-22T06:35:02.234Z","jobId":"job-103-04-b3","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":51,"at":"2026-12-22T06:35:02.236Z","jobId":"job-103-04-b3","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":52,"at":"2026-12-22T06:35:02.271Z","jobId":"batch-3","actor":"verifier","kind":"gate.observed","detail":"sonar_main=unavailable sha=null"}
+{"seq":53,"at":"2026-12-22T06:45:02.315Z","jobId":"batch-4","actor":"planner","kind":"agent.handoff","detail":"Starting batch 4 with seed=104"}
+{"seq":54,"at":"2026-12-22T06:45:02.343Z","jobId":"job-104-b4-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797921902342 batch=4 seed=104 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":55,"at":"2026-12-22T06:45:02.345Z","jobId":"job-104-01-b4","actor":"worker","kind":"case.started","detail":"batch=4 case=b4-case-legacy-01 scan=legacy"}
+{"seq":56,"at":"2026-12-22T06:45:02.504Z","jobId":"job-104-01-b4","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":57,"at":"2026-12-22T06:45:02.506Z","jobId":"job-104-01-b4","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":58,"at":"2026-12-22T06:45:02.508Z","jobId":"job-104-01-b4","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":59,"at":"2026-12-22T06:45:02.510Z","jobId":"job-104-02-b4","actor":"worker","kind":"case.started","detail":"batch=4 case=b4-case-current-02 scan=current"}
+{"seq":60,"at":"2026-12-22T06:45:02.614Z","jobId":"job-104-02-b4","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":61,"at":"2026-12-22T06:45:02.617Z","jobId":"job-104-02-b4","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":62,"at":"2026-12-22T06:45:02.618Z","jobId":"job-104-03-b4","actor":"worker","kind":"case.started","detail":"batch=4 case=b4-case-retry-03 scan=retry"}
+{"seq":63,"at":"2026-12-22T06:45:02.754Z","jobId":"job-104-03-b4","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":64,"at":"2026-12-22T06:45:02.756Z","jobId":"job-104-03-b4","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":65,"at":"2026-12-22T06:45:02.757Z","jobId":"job-104-04-b4","actor":"worker","kind":"case.started","detail":"batch=4 case=b4-case-conflict-04 scan=conflict"}
+{"seq":66,"at":"2026-12-22T06:45:02.874Z","jobId":"job-104-04-b4","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":67,"at":"2026-12-22T06:45:02.875Z","jobId":"job-104-04-b4","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":68,"at":"2026-12-22T06:45:02.879Z","jobId":"job-104-04-b4","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":69,"at":"2026-12-22T06:45:03.370Z","jobId":"batch-4","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":70,"at":"2026-12-22T06:55:03.431Z","jobId":"batch-5","actor":"planner","kind":"agent.handoff","detail":"Starting batch 5 with seed=105"}
+{"seq":71,"at":"2026-12-22T06:55:03.448Z","jobId":"job-105-b5-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797922503448 batch=5 seed=105 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":72,"at":"2026-12-22T06:55:03.450Z","jobId":"job-105-01-b5","actor":"worker","kind":"case.started","detail":"batch=5 case=b5-case-legacy-01 scan=legacy"}
+{"seq":73,"at":"2026-12-22T06:55:03.560Z","jobId":"job-105-01-b5","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":74,"at":"2026-12-22T06:55:03.561Z","jobId":"job-105-01-b5","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":75,"at":"2026-12-22T06:55:03.564Z","jobId":"job-105-01-b5","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":76,"at":"2026-12-22T06:55:03.565Z","jobId":"job-105-02-b5","actor":"worker","kind":"case.started","detail":"batch=5 case=b5-case-current-02 scan=current"}
+{"seq":77,"at":"2026-12-22T06:55:03.642Z","jobId":"job-105-02-b5","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":78,"at":"2026-12-22T06:55:03.644Z","jobId":"job-105-02-b5","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":79,"at":"2026-12-22T06:55:03.646Z","jobId":"job-105-03-b5","actor":"worker","kind":"case.started","detail":"batch=5 case=b5-case-retry-03 scan=retry"}
+{"seq":80,"at":"2026-12-22T06:55:03.739Z","jobId":"job-105-03-b5","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":81,"at":"2026-12-22T06:55:03.741Z","jobId":"job-105-03-b5","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":82,"at":"2026-12-22T06:55:03.743Z","jobId":"job-105-04-b5","actor":"worker","kind":"case.started","detail":"batch=5 case=b5-case-conflict-04 scan=conflict"}
+{"seq":83,"at":"2026-12-22T06:55:03.861Z","jobId":"job-105-04-b5","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":84,"at":"2026-12-22T06:55:03.862Z","jobId":"job-105-04-b5","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":85,"at":"2026-12-22T06:55:03.863Z","jobId":"job-105-04-b5","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":86,"at":"2026-12-22T06:55:04.533Z","jobId":"batch-5","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":87,"at":"2026-12-22T07:05:04.587Z","jobId":"batch-6","actor":"planner","kind":"agent.handoff","detail":"Starting batch 6 with seed=106"}
+{"seq":88,"at":"2026-12-22T07:05:04.619Z","jobId":"job-106-b6-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797923104619 batch=6 seed=106 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":89,"at":"2026-12-22T07:05:04.622Z","jobId":"job-106-01-b6","actor":"worker","kind":"case.started","detail":"batch=6 case=b6-case-legacy-01 scan=legacy"}
+{"seq":90,"at":"2026-12-22T07:05:04.745Z","jobId":"job-106-01-b6","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":91,"at":"2026-12-22T07:05:04.746Z","jobId":"job-106-01-b6","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":92,"at":"2026-12-22T07:05:04.748Z","jobId":"job-106-01-b6","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":93,"at":"2026-12-22T07:05:04.749Z","jobId":"job-106-02-b6","actor":"worker","kind":"case.started","detail":"batch=6 case=b6-case-current-02 scan=current"}
+{"seq":94,"at":"2026-12-22T07:05:04.795Z","jobId":"job-106-02-b6","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":95,"at":"2026-12-22T07:05:04.796Z","jobId":"job-106-02-b6","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":96,"at":"2026-12-22T07:05:04.797Z","jobId":"job-106-03-b6","actor":"worker","kind":"case.started","detail":"batch=6 case=b6-case-retry-03 scan=retry"}
+{"seq":97,"at":"2026-12-22T07:05:04.847Z","jobId":"job-106-03-b6","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":98,"at":"2026-12-22T07:05:04.849Z","jobId":"job-106-03-b6","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":99,"at":"2026-12-22T07:05:04.849Z","jobId":"job-106-04-b6","actor":"worker","kind":"case.started","detail":"batch=6 case=b6-case-conflict-04 scan=conflict"}
+{"seq":100,"at":"2026-12-22T07:05:04.916Z","jobId":"job-106-04-b6","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":101,"at":"2026-12-22T07:05:04.917Z","jobId":"job-106-04-b6","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":102,"at":"2026-12-22T07:05:04.919Z","jobId":"job-106-04-b6","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":103,"at":"2026-12-22T07:05:05.302Z","jobId":"batch-6","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":104,"at":"2026-12-22T07:15:05.336Z","jobId":"batch-7","actor":"planner","kind":"agent.handoff","detail":"Starting batch 7 with seed=107"}
+{"seq":105,"at":"2026-12-22T07:15:05.344Z","jobId":"job-107-b7-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797923705344 batch=7 seed=107 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":106,"at":"2026-12-22T07:15:05.346Z","jobId":"job-107-01-b7","actor":"worker","kind":"case.started","detail":"batch=7 case=b7-case-legacy-01 scan=legacy"}
+{"seq":107,"at":"2026-12-22T07:15:05.488Z","jobId":"job-107-01-b7","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":108,"at":"2026-12-22T07:15:05.489Z","jobId":"job-107-01-b7","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":109,"at":"2026-12-22T07:15:05.491Z","jobId":"job-107-01-b7","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":110,"at":"2026-12-22T07:15:05.492Z","jobId":"job-107-02-b7","actor":"worker","kind":"case.started","detail":"batch=7 case=b7-case-current-02 scan=current"}
+{"seq":111,"at":"2026-12-22T07:15:05.561Z","jobId":"job-107-02-b7","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":112,"at":"2026-12-22T07:15:05.563Z","jobId":"job-107-02-b7","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":113,"at":"2026-12-22T07:15:05.564Z","jobId":"job-107-03-b7","actor":"worker","kind":"case.started","detail":"batch=7 case=b7-case-retry-03 scan=retry"}
+{"seq":114,"at":"2026-12-22T07:15:05.641Z","jobId":"job-107-03-b7","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":115,"at":"2026-12-22T07:15:05.643Z","jobId":"job-107-03-b7","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":116,"at":"2026-12-22T07:15:05.644Z","jobId":"job-107-04-b7","actor":"worker","kind":"case.started","detail":"batch=7 case=b7-case-conflict-04 scan=conflict"}
+{"seq":117,"at":"2026-12-22T07:15:05.740Z","jobId":"job-107-04-b7","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":118,"at":"2026-12-22T07:15:05.741Z","jobId":"job-107-04-b7","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":119,"at":"2026-12-22T07:15:05.743Z","jobId":"job-107-04-b7","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":120,"at":"2026-12-22T07:15:06.233Z","jobId":"batch-7","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":121,"at":"2026-12-22T07:25:06.266Z","jobId":"batch-8","actor":"planner","kind":"agent.handoff","detail":"Starting batch 8 with seed=108"}
+{"seq":122,"at":"2026-12-22T07:25:06.270Z","jobId":"job-108-b8-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797924306270 batch=8 seed=108 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":123,"at":"2026-12-22T07:25:06.272Z","jobId":"job-108-01-b8","actor":"worker","kind":"case.started","detail":"batch=8 case=b8-case-legacy-01 scan=legacy"}
+{"seq":124,"at":"2026-12-22T07:25:06.387Z","jobId":"job-108-01-b8","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":125,"at":"2026-12-22T07:25:06.388Z","jobId":"job-108-01-b8","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":126,"at":"2026-12-22T07:25:06.390Z","jobId":"job-108-01-b8","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":127,"at":"2026-12-22T07:25:06.391Z","jobId":"job-108-02-b8","actor":"worker","kind":"case.started","detail":"batch=8 case=b8-case-current-02 scan=current"}
+{"seq":128,"at":"2026-12-22T07:25:06.443Z","jobId":"job-108-02-b8","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":129,"at":"2026-12-22T07:25:06.444Z","jobId":"job-108-02-b8","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":130,"at":"2026-12-22T07:25:06.445Z","jobId":"job-108-03-b8","actor":"worker","kind":"case.started","detail":"batch=8 case=b8-case-retry-03 scan=retry"}
+{"seq":131,"at":"2026-12-22T07:25:06.492Z","jobId":"job-108-03-b8","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":132,"at":"2026-12-22T07:25:06.493Z","jobId":"job-108-03-b8","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":133,"at":"2026-12-22T07:25:06.493Z","jobId":"job-108-04-b8","actor":"worker","kind":"case.started","detail":"batch=8 case=b8-case-conflict-04 scan=conflict"}
+{"seq":134,"at":"2026-12-22T07:25:06.559Z","jobId":"job-108-04-b8","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":135,"at":"2026-12-22T07:25:06.560Z","jobId":"job-108-04-b8","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":136,"at":"2026-12-22T07:25:06.561Z","jobId":"job-108-04-b8","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":137,"at":"2026-12-22T07:25:07.028Z","jobId":"batch-8","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":138,"at":"2026-12-22T07:35:07.068Z","jobId":"batch-9","actor":"planner","kind":"agent.handoff","detail":"Starting batch 9 with seed=109"}
+{"seq":139,"at":"2026-12-22T07:35:07.076Z","jobId":"job-109-b9-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797924907076 batch=9 seed=109 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":140,"at":"2026-12-22T07:35:07.078Z","jobId":"job-109-01-b9","actor":"worker","kind":"case.started","detail":"batch=9 case=b9-case-legacy-01 scan=legacy"}
+{"seq":141,"at":"2026-12-22T07:35:07.176Z","jobId":"job-109-01-b9","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":142,"at":"2026-12-22T07:35:07.176Z","jobId":"job-109-01-b9","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":143,"at":"2026-12-22T07:35:07.178Z","jobId":"job-109-01-b9","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":144,"at":"2026-12-22T07:35:07.179Z","jobId":"job-109-02-b9","actor":"worker","kind":"case.started","detail":"batch=9 case=b9-case-current-02 scan=current"}
+{"seq":145,"at":"2026-12-22T07:35:07.230Z","jobId":"job-109-02-b9","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":146,"at":"2026-12-22T07:35:07.231Z","jobId":"job-109-02-b9","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":147,"at":"2026-12-22T07:35:07.232Z","jobId":"job-109-03-b9","actor":"worker","kind":"case.started","detail":"batch=9 case=b9-case-retry-03 scan=retry"}
+{"seq":148,"at":"2026-12-22T07:35:07.279Z","jobId":"job-109-03-b9","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":149,"at":"2026-12-22T07:35:07.280Z","jobId":"job-109-03-b9","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":150,"at":"2026-12-22T07:35:07.281Z","jobId":"job-109-04-b9","actor":"worker","kind":"case.started","detail":"batch=9 case=b9-case-conflict-04 scan=conflict"}
+{"seq":151,"at":"2026-12-22T07:35:07.350Z","jobId":"job-109-04-b9","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":152,"at":"2026-12-22T07:35:07.352Z","jobId":"job-109-04-b9","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":153,"at":"2026-12-22T07:35:07.355Z","jobId":"job-109-04-b9","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":154,"at":"2026-12-22T07:35:07.965Z","jobId":"batch-9","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":155,"at":"2026-12-22T07:45:07.999Z","jobId":"batch-10","actor":"planner","kind":"agent.handoff","detail":"Starting batch 10 with seed=110"}
+{"seq":156,"at":"2026-12-22T07:45:08.004Z","jobId":"job-110-b10-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797925508004 batch=10 seed=110 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":157,"at":"2026-12-22T07:45:08.006Z","jobId":"job-110-01-b10","actor":"worker","kind":"case.started","detail":"batch=10 case=b10-case-legacy-01 scan=legacy"}
+{"seq":158,"at":"2026-12-22T07:45:08.124Z","jobId":"job-110-01-b10","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":159,"at":"2026-12-22T07:45:08.125Z","jobId":"job-110-01-b10","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":160,"at":"2026-12-22T07:45:08.127Z","jobId":"job-110-01-b10","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":161,"at":"2026-12-22T07:45:08.127Z","jobId":"job-110-02-b10","actor":"worker","kind":"case.started","detail":"batch=10 case=b10-case-current-02 scan=current"}
+{"seq":162,"at":"2026-12-22T07:45:08.188Z","jobId":"job-110-02-b10","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":163,"at":"2026-12-22T07:45:08.189Z","jobId":"job-110-02-b10","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":164,"at":"2026-12-22T07:45:08.191Z","jobId":"job-110-03-b10","actor":"worker","kind":"case.started","detail":"batch=10 case=b10-case-retry-03 scan=retry"}
+{"seq":165,"at":"2026-12-22T07:45:08.251Z","jobId":"job-110-03-b10","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":166,"at":"2026-12-22T07:45:08.253Z","jobId":"job-110-03-b10","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":167,"at":"2026-12-22T07:45:08.253Z","jobId":"job-110-04-b10","actor":"worker","kind":"case.started","detail":"batch=10 case=b10-case-conflict-04 scan=conflict"}
+{"seq":168,"at":"2026-12-22T07:45:08.320Z","jobId":"job-110-04-b10","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":169,"at":"2026-12-22T07:45:08.320Z","jobId":"job-110-04-b10","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":170,"at":"2026-12-22T07:45:08.321Z","jobId":"job-110-04-b10","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":171,"at":"2026-12-22T07:45:08.748Z","jobId":"batch-10","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":172,"at":"2026-12-22T07:55:08.801Z","jobId":"batch-11","actor":"planner","kind":"agent.handoff","detail":"Starting batch 11 with seed=111"}
+{"seq":173,"at":"2026-12-22T07:55:08.859Z","jobId":"job-111-b11-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797926108858 batch=11 seed=111 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":174,"at":"2026-12-22T07:55:08.862Z","jobId":"job-111-01-b11","actor":"worker","kind":"case.started","detail":"batch=11 case=b11-case-legacy-01 scan=legacy"}
+{"seq":175,"at":"2026-12-22T07:55:09.047Z","jobId":"job-111-01-b11","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":176,"at":"2026-12-22T07:55:09.049Z","jobId":"job-111-01-b11","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":177,"at":"2026-12-22T07:55:09.052Z","jobId":"job-111-01-b11","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":178,"at":"2026-12-22T07:55:09.053Z","jobId":"job-111-02-b11","actor":"worker","kind":"case.started","detail":"batch=11 case=b11-case-current-02 scan=current"}
+{"seq":179,"at":"2026-12-22T07:55:09.184Z","jobId":"job-111-02-b11","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":180,"at":"2026-12-22T07:55:09.187Z","jobId":"job-111-02-b11","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":181,"at":"2026-12-22T07:55:09.190Z","jobId":"job-111-03-b11","actor":"worker","kind":"case.started","detail":"batch=11 case=b11-case-retry-03 scan=retry"}
+{"seq":182,"at":"2026-12-22T07:55:09.314Z","jobId":"job-111-03-b11","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":183,"at":"2026-12-22T07:55:09.317Z","jobId":"job-111-03-b11","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":184,"at":"2026-12-22T07:55:09.319Z","jobId":"job-111-04-b11","actor":"worker","kind":"case.started","detail":"batch=11 case=b11-case-conflict-04 scan=conflict"}
+{"seq":185,"at":"2026-12-22T07:55:09.487Z","jobId":"job-111-04-b11","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":186,"at":"2026-12-22T07:55:09.489Z","jobId":"job-111-04-b11","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":187,"at":"2026-12-22T07:55:09.492Z","jobId":"job-111-04-b11","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":188,"at":"2026-12-22T07:55:10.069Z","jobId":"batch-11","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":189,"at":"2026-12-22T08:05:10.143Z","jobId":"batch-12","actor":"planner","kind":"agent.handoff","detail":"Starting batch 12 with seed=112"}
+{"seq":190,"at":"2026-12-22T08:05:10.171Z","jobId":"job-112-b12-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797926710171 batch=12 seed=112 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":191,"at":"2026-12-22T08:05:10.175Z","jobId":"job-112-01-b12","actor":"worker","kind":"case.started","detail":"batch=12 case=b12-case-legacy-01 scan=legacy"}
+{"seq":192,"at":"2026-12-22T08:05:10.368Z","jobId":"job-112-01-b12","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":193,"at":"2026-12-22T08:05:10.372Z","jobId":"job-112-01-b12","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":194,"at":"2026-12-22T08:05:10.374Z","jobId":"job-112-01-b12","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":195,"at":"2026-12-22T08:05:10.376Z","jobId":"job-112-02-b12","actor":"worker","kind":"case.started","detail":"batch=12 case=b12-case-current-02 scan=current"}
+{"seq":196,"at":"2026-12-22T08:05:10.495Z","jobId":"job-112-02-b12","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":197,"at":"2026-12-22T08:05:10.497Z","jobId":"job-112-02-b12","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":198,"at":"2026-12-22T08:05:10.499Z","jobId":"job-112-03-b12","actor":"worker","kind":"case.started","detail":"batch=12 case=b12-case-retry-03 scan=retry"}
+{"seq":199,"at":"2026-12-22T08:05:10.626Z","jobId":"job-112-03-b12","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":200,"at":"2026-12-22T08:05:10.628Z","jobId":"job-112-03-b12","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":201,"at":"2026-12-22T08:05:10.630Z","jobId":"job-112-04-b12","actor":"worker","kind":"case.started","detail":"batch=12 case=b12-case-conflict-04 scan=conflict"}
+{"seq":202,"at":"2026-12-22T08:05:10.769Z","jobId":"job-112-04-b12","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":203,"at":"2026-12-22T08:05:10.770Z","jobId":"job-112-04-b12","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":204,"at":"2026-12-22T08:05:10.773Z","jobId":"job-112-04-b12","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":205,"at":"2026-12-22T08:05:11.188Z","jobId":"batch-12","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":206,"at":"2026-12-22T08:15:11.260Z","jobId":"batch-13","actor":"planner","kind":"agent.handoff","detail":"Starting batch 13 with seed=113"}
+{"seq":207,"at":"2026-12-22T08:15:11.283Z","jobId":"job-113-b13-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797927311283 batch=13 seed=113 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":208,"at":"2026-12-22T08:15:11.284Z","jobId":"job-113-01-b13","actor":"worker","kind":"case.started","detail":"batch=13 case=b13-case-legacy-01 scan=legacy"}
+{"seq":209,"at":"2026-12-22T08:15:11.395Z","jobId":"job-113-01-b13","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":210,"at":"2026-12-22T08:15:11.397Z","jobId":"job-113-01-b13","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":211,"at":"2026-12-22T08:15:11.398Z","jobId":"job-113-01-b13","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":212,"at":"2026-12-22T08:15:11.400Z","jobId":"job-113-02-b13","actor":"worker","kind":"case.started","detail":"batch=13 case=b13-case-current-02 scan=current"}
+{"seq":213,"at":"2026-12-22T08:15:11.502Z","jobId":"job-113-02-b13","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":214,"at":"2026-12-22T08:15:11.505Z","jobId":"job-113-02-b13","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":215,"at":"2026-12-22T08:15:11.507Z","jobId":"job-113-03-b13","actor":"worker","kind":"case.started","detail":"batch=13 case=b13-case-retry-03 scan=retry"}
+{"seq":216,"at":"2026-12-22T08:15:11.619Z","jobId":"job-113-03-b13","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":217,"at":"2026-12-22T08:15:11.623Z","jobId":"job-113-03-b13","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":218,"at":"2026-12-22T08:15:11.624Z","jobId":"job-113-04-b13","actor":"worker","kind":"case.started","detail":"batch=13 case=b13-case-conflict-04 scan=conflict"}
+{"seq":219,"at":"2026-12-22T08:15:11.782Z","jobId":"job-113-04-b13","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":220,"at":"2026-12-22T08:15:11.783Z","jobId":"job-113-04-b13","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":221,"at":"2026-12-22T08:15:11.787Z","jobId":"job-113-04-b13","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":222,"at":"2026-12-22T08:15:12.551Z","jobId":"batch-13","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":223,"at":"2026-12-22T08:25:12.685Z","jobId":"batch-14","actor":"planner","kind":"agent.handoff","detail":"Starting batch 14 with seed=114"}
+{"seq":224,"at":"2026-12-22T08:25:12.702Z","jobId":"job-114-b14-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797927912702 batch=14 seed=114 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":225,"at":"2026-12-22T08:25:12.704Z","jobId":"job-114-01-b14","actor":"worker","kind":"case.started","detail":"batch=14 case=b14-case-legacy-01 scan=legacy"}
+{"seq":226,"at":"2026-12-22T08:25:12.805Z","jobId":"job-114-01-b14","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":227,"at":"2026-12-22T08:25:12.807Z","jobId":"job-114-01-b14","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":228,"at":"2026-12-22T08:25:12.811Z","jobId":"job-114-01-b14","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":229,"at":"2026-12-22T08:25:12.812Z","jobId":"job-114-02-b14","actor":"worker","kind":"case.started","detail":"batch=14 case=b14-case-current-02 scan=current"}
+{"seq":230,"at":"2026-12-22T08:25:12.882Z","jobId":"job-114-02-b14","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":231,"at":"2026-12-22T08:25:12.885Z","jobId":"job-114-02-b14","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":232,"at":"2026-12-22T08:25:12.886Z","jobId":"job-114-03-b14","actor":"worker","kind":"case.started","detail":"batch=14 case=b14-case-retry-03 scan=retry"}
+{"seq":233,"at":"2026-12-22T08:25:12.946Z","jobId":"job-114-03-b14","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":234,"at":"2026-12-22T08:25:12.948Z","jobId":"job-114-03-b14","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":235,"at":"2026-12-22T08:25:12.949Z","jobId":"job-114-04-b14","actor":"worker","kind":"case.started","detail":"batch=14 case=b14-case-conflict-04 scan=conflict"}
+{"seq":236,"at":"2026-12-22T08:25:13.050Z","jobId":"job-114-04-b14","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":237,"at":"2026-12-22T08:25:13.052Z","jobId":"job-114-04-b14","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":238,"at":"2026-12-22T08:25:13.055Z","jobId":"job-114-04-b14","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":239,"at":"2026-12-22T08:25:13.431Z","jobId":"batch-14","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":240,"at":"2026-12-22T08:35:13.496Z","jobId":"batch-15","actor":"planner","kind":"agent.handoff","detail":"Starting batch 15 with seed=115"}
+{"seq":241,"at":"2026-12-22T08:35:13.523Z","jobId":"job-115-b15-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797928513523 batch=15 seed=115 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":242,"at":"2026-12-22T08:35:13.525Z","jobId":"job-115-01-b15","actor":"worker","kind":"case.started","detail":"batch=15 case=b15-case-legacy-01 scan=legacy"}
+{"seq":243,"at":"2026-12-22T08:35:13.660Z","jobId":"job-115-01-b15","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":244,"at":"2026-12-22T08:35:13.661Z","jobId":"job-115-01-b15","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":245,"at":"2026-12-22T08:35:13.664Z","jobId":"job-115-01-b15","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":246,"at":"2026-12-22T08:35:13.665Z","jobId":"job-115-02-b15","actor":"worker","kind":"case.started","detail":"batch=15 case=b15-case-current-02 scan=current"}
+{"seq":247,"at":"2026-12-22T08:35:13.753Z","jobId":"job-115-02-b15","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":248,"at":"2026-12-22T08:35:13.756Z","jobId":"job-115-02-b15","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":249,"at":"2026-12-22T08:35:13.757Z","jobId":"job-115-03-b15","actor":"worker","kind":"case.started","detail":"batch=15 case=b15-case-retry-03 scan=retry"}
+{"seq":250,"at":"2026-12-22T08:35:13.848Z","jobId":"job-115-03-b15","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":251,"at":"2026-12-22T08:35:13.851Z","jobId":"job-115-03-b15","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":252,"at":"2026-12-22T08:35:13.852Z","jobId":"job-115-04-b15","actor":"worker","kind":"case.started","detail":"batch=15 case=b15-case-conflict-04 scan=conflict"}
+{"seq":253,"at":"2026-12-22T08:35:13.979Z","jobId":"job-115-04-b15","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":254,"at":"2026-12-22T08:35:13.980Z","jobId":"job-115-04-b15","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":255,"at":"2026-12-22T08:35:13.983Z","jobId":"job-115-04-b15","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":256,"at":"2026-12-22T08:35:14.368Z","jobId":"batch-15","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":257,"at":"2026-12-22T08:45:14.433Z","jobId":"batch-16","actor":"planner","kind":"agent.handoff","detail":"Starting batch 16 with seed=116"}
+{"seq":258,"at":"2026-12-22T08:45:14.475Z","jobId":"job-116-b16-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797929114474 batch=16 seed=116 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":259,"at":"2026-12-22T08:45:14.480Z","jobId":"job-116-01-b16","actor":"worker","kind":"case.started","detail":"batch=16 case=b16-case-legacy-01 scan=legacy"}
+{"seq":260,"at":"2026-12-22T08:45:14.659Z","jobId":"job-116-01-b16","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":261,"at":"2026-12-22T08:45:14.662Z","jobId":"job-116-01-b16","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":262,"at":"2026-12-22T08:45:14.666Z","jobId":"job-116-01-b16","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":263,"at":"2026-12-22T08:45:14.668Z","jobId":"job-116-02-b16","actor":"worker","kind":"case.started","detail":"batch=16 case=b16-case-current-02 scan=current"}
+{"seq":264,"at":"2026-12-22T08:45:14.797Z","jobId":"job-116-02-b16","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":265,"at":"2026-12-22T08:45:14.800Z","jobId":"job-116-02-b16","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":266,"at":"2026-12-22T08:45:14.802Z","jobId":"job-116-03-b16","actor":"worker","kind":"case.started","detail":"batch=16 case=b16-case-retry-03 scan=retry"}
+{"seq":267,"at":"2026-12-22T08:45:14.886Z","jobId":"job-116-03-b16","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":268,"at":"2026-12-22T08:45:14.889Z","jobId":"job-116-03-b16","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":269,"at":"2026-12-22T08:45:14.891Z","jobId":"job-116-04-b16","actor":"worker","kind":"case.started","detail":"batch=16 case=b16-case-conflict-04 scan=conflict"}
+{"seq":270,"at":"2026-12-22T08:45:15.043Z","jobId":"job-116-04-b16","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":271,"at":"2026-12-22T08:45:15.044Z","jobId":"job-116-04-b16","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":272,"at":"2026-12-22T08:45:15.048Z","jobId":"job-116-04-b16","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":273,"at":"2026-12-22T08:45:15.683Z","jobId":"batch-16","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":274,"at":"2026-12-22T08:55:15.786Z","jobId":"batch-17","actor":"planner","kind":"agent.handoff","detail":"Starting batch 17 with seed=117"}
+{"seq":275,"at":"2026-12-22T08:55:15.814Z","jobId":"job-117-b17-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797929715814 batch=17 seed=117 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":276,"at":"2026-12-22T08:55:15.817Z","jobId":"job-117-01-b17","actor":"worker","kind":"case.started","detail":"batch=17 case=b17-case-legacy-01 scan=legacy"}
+{"seq":277,"at":"2026-12-22T08:55:16.037Z","jobId":"job-117-01-b17","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":278,"at":"2026-12-22T08:55:16.039Z","jobId":"job-117-01-b17","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":279,"at":"2026-12-22T08:55:16.044Z","jobId":"job-117-01-b17","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":280,"at":"2026-12-22T08:55:16.046Z","jobId":"job-117-02-b17","actor":"worker","kind":"case.started","detail":"batch=17 case=b17-case-current-02 scan=current"}
+{"seq":281,"at":"2026-12-22T08:55:16.168Z","jobId":"job-117-02-b17","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":282,"at":"2026-12-22T08:55:16.172Z","jobId":"job-117-02-b17","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":283,"at":"2026-12-22T08:55:16.174Z","jobId":"job-117-03-b17","actor":"worker","kind":"case.started","detail":"batch=17 case=b17-case-retry-03 scan=retry"}
+{"seq":284,"at":"2026-12-22T08:55:16.370Z","jobId":"job-117-03-b17","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":285,"at":"2026-12-22T08:55:16.380Z","jobId":"job-117-03-b17","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":286,"at":"2026-12-22T08:55:16.383Z","jobId":"job-117-04-b17","actor":"worker","kind":"case.started","detail":"batch=17 case=b17-case-conflict-04 scan=conflict"}
+{"seq":287,"at":"2026-12-22T08:55:16.515Z","jobId":"job-117-04-b17","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":288,"at":"2026-12-22T08:55:16.516Z","jobId":"job-117-04-b17","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":289,"at":"2026-12-22T08:55:16.519Z","jobId":"job-117-04-b17","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":290,"at":"2026-12-22T08:55:17.530Z","jobId":"batch-17","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":291,"at":"2026-12-22T09:05:17.615Z","jobId":"batch-18","actor":"planner","kind":"agent.handoff","detail":"Starting batch 18 with seed=118"}
+{"seq":292,"at":"2026-12-22T09:05:17.637Z","jobId":"job-118-b18-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797930317637 batch=18 seed=118 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":293,"at":"2026-12-22T09:05:17.640Z","jobId":"job-118-01-b18","actor":"worker","kind":"case.started","detail":"batch=18 case=b18-case-legacy-01 scan=legacy"}
+{"seq":294,"at":"2026-12-22T09:05:17.777Z","jobId":"job-118-01-b18","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":295,"at":"2026-12-22T09:05:17.778Z","jobId":"job-118-01-b18","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":296,"at":"2026-12-22T09:05:17.780Z","jobId":"job-118-01-b18","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":297,"at":"2026-12-22T09:05:17.781Z","jobId":"job-118-02-b18","actor":"worker","kind":"case.started","detail":"batch=18 case=b18-case-current-02 scan=current"}
+{"seq":298,"at":"2026-12-22T09:05:17.861Z","jobId":"job-118-02-b18","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":299,"at":"2026-12-22T09:05:17.863Z","jobId":"job-118-02-b18","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":300,"at":"2026-12-22T09:05:17.863Z","jobId":"job-118-03-b18","actor":"worker","kind":"case.started","detail":"batch=18 case=b18-case-retry-03 scan=retry"}
+{"seq":301,"at":"2026-12-22T09:05:17.943Z","jobId":"job-118-03-b18","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":302,"at":"2026-12-22T09:05:17.946Z","jobId":"job-118-03-b18","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":303,"at":"2026-12-22T09:05:17.947Z","jobId":"job-118-04-b18","actor":"worker","kind":"case.started","detail":"batch=18 case=b18-case-conflict-04 scan=conflict"}
+{"seq":304,"at":"2026-12-22T09:05:18.041Z","jobId":"job-118-04-b18","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":305,"at":"2026-12-22T09:05:18.042Z","jobId":"job-118-04-b18","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":306,"at":"2026-12-22T09:05:18.043Z","jobId":"job-118-04-b18","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":307,"at":"2026-12-22T09:05:18.835Z","jobId":"batch-18","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":308,"at":"2026-12-22T09:15:18.868Z","jobId":"batch-19","actor":"planner","kind":"agent.handoff","detail":"Starting batch 19 with seed=119"}
+{"seq":309,"at":"2026-12-22T09:15:18.896Z","jobId":"job-119-b19-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797930918896 batch=19 seed=119 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":310,"at":"2026-12-22T09:15:18.899Z","jobId":"job-119-01-b19","actor":"worker","kind":"case.started","detail":"batch=19 case=b19-case-legacy-01 scan=legacy"}
+{"seq":311,"at":"2026-12-22T09:15:19.042Z","jobId":"job-119-01-b19","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":312,"at":"2026-12-22T09:15:19.044Z","jobId":"job-119-01-b19","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":313,"at":"2026-12-22T09:15:19.045Z","jobId":"job-119-01-b19","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":314,"at":"2026-12-22T09:15:19.047Z","jobId":"job-119-02-b19","actor":"worker","kind":"case.started","detail":"batch=19 case=b19-case-current-02 scan=current"}
+{"seq":315,"at":"2026-12-22T09:15:19.132Z","jobId":"job-119-02-b19","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":316,"at":"2026-12-22T09:15:19.135Z","jobId":"job-119-02-b19","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":317,"at":"2026-12-22T09:15:19.138Z","jobId":"job-119-03-b19","actor":"worker","kind":"case.started","detail":"batch=19 case=b19-case-retry-03 scan=retry"}
+{"seq":318,"at":"2026-12-22T09:15:19.219Z","jobId":"job-119-03-b19","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":319,"at":"2026-12-22T09:15:19.220Z","jobId":"job-119-03-b19","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":320,"at":"2026-12-22T09:15:19.222Z","jobId":"job-119-04-b19","actor":"worker","kind":"case.started","detail":"batch=19 case=b19-case-conflict-04 scan=conflict"}
+{"seq":321,"at":"2026-12-22T09:15:19.307Z","jobId":"job-119-04-b19","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":322,"at":"2026-12-22T09:15:19.308Z","jobId":"job-119-04-b19","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":323,"at":"2026-12-22T09:15:19.310Z","jobId":"job-119-04-b19","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":324,"at":"2026-12-22T09:15:20.069Z","jobId":"batch-19","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":325,"at":"2026-12-22T09:25:20.140Z","jobId":"batch-20","actor":"planner","kind":"agent.handoff","detail":"Starting batch 20 with seed=120"}
+{"seq":326,"at":"2026-12-22T09:25:20.164Z","jobId":"job-120-b20-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797931520164 batch=20 seed=120 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":327,"at":"2026-12-22T09:25:20.167Z","jobId":"job-120-01-b20","actor":"worker","kind":"case.started","detail":"batch=20 case=b20-case-legacy-01 scan=legacy"}
+{"seq":328,"at":"2026-12-22T09:25:20.330Z","jobId":"job-120-01-b20","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":329,"at":"2026-12-22T09:25:20.332Z","jobId":"job-120-01-b20","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":330,"at":"2026-12-22T09:25:20.336Z","jobId":"job-120-01-b20","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":331,"at":"2026-12-22T09:25:20.339Z","jobId":"job-120-02-b20","actor":"worker","kind":"case.started","detail":"batch=20 case=b20-case-current-02 scan=current"}
+{"seq":332,"at":"2026-12-22T09:25:20.404Z","jobId":"job-120-02-b20","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":333,"at":"2026-12-22T09:25:20.406Z","jobId":"job-120-02-b20","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":334,"at":"2026-12-22T09:25:20.406Z","jobId":"job-120-03-b20","actor":"worker","kind":"case.started","detail":"batch=20 case=b20-case-retry-03 scan=retry"}
+{"seq":335,"at":"2026-12-22T09:25:20.458Z","jobId":"job-120-03-b20","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":336,"at":"2026-12-22T09:25:20.460Z","jobId":"job-120-03-b20","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":337,"at":"2026-12-22T09:25:20.462Z","jobId":"job-120-04-b20","actor":"worker","kind":"case.started","detail":"batch=20 case=b20-case-conflict-04 scan=conflict"}
+{"seq":338,"at":"2026-12-22T09:25:20.565Z","jobId":"job-120-04-b20","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":339,"at":"2026-12-22T09:25:20.566Z","jobId":"job-120-04-b20","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":340,"at":"2026-12-22T09:25:20.569Z","jobId":"job-120-04-b20","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":341,"at":"2026-12-22T09:25:22.559Z","jobId":"batch-20","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":342,"at":"2026-12-22T09:35:22.606Z","jobId":"batch-21","actor":"planner","kind":"agent.handoff","detail":"Starting batch 21 with seed=121"}
+{"seq":343,"at":"2026-12-22T09:35:22.635Z","jobId":"job-121-b21-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797932122634 batch=21 seed=121 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":344,"at":"2026-12-22T09:35:22.638Z","jobId":"job-121-01-b21","actor":"worker","kind":"case.started","detail":"batch=21 case=b21-case-legacy-01 scan=legacy"}
+{"seq":345,"at":"2026-12-22T09:35:22.866Z","jobId":"job-121-01-b21","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":346,"at":"2026-12-22T09:35:22.869Z","jobId":"job-121-01-b21","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":347,"at":"2026-12-22T09:35:22.876Z","jobId":"job-121-01-b21","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":348,"at":"2026-12-22T09:35:22.879Z","jobId":"job-121-02-b21","actor":"worker","kind":"case.started","detail":"batch=21 case=b21-case-current-02 scan=current"}
+{"seq":349,"at":"2026-12-22T09:35:23.033Z","jobId":"job-121-02-b21","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":350,"at":"2026-12-22T09:35:23.041Z","jobId":"job-121-02-b21","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":351,"at":"2026-12-22T09:35:23.045Z","jobId":"job-121-03-b21","actor":"worker","kind":"case.started","detail":"batch=21 case=b21-case-retry-03 scan=retry"}
+{"seq":352,"at":"2026-12-22T09:35:23.198Z","jobId":"job-121-03-b21","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":353,"at":"2026-12-22T09:35:23.204Z","jobId":"job-121-03-b21","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":354,"at":"2026-12-22T09:35:23.206Z","jobId":"job-121-04-b21","actor":"worker","kind":"case.started","detail":"batch=21 case=b21-case-conflict-04 scan=conflict"}
+{"seq":355,"at":"2026-12-22T09:35:23.406Z","jobId":"job-121-04-b21","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":356,"at":"2026-12-22T09:35:23.409Z","jobId":"job-121-04-b21","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":357,"at":"2026-12-22T09:35:23.416Z","jobId":"job-121-04-b21","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":358,"at":"2026-12-22T09:35:24.094Z","jobId":"batch-21","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":359,"at":"2026-12-22T09:45:24.137Z","jobId":"batch-22","actor":"planner","kind":"agent.handoff","detail":"Starting batch 22 with seed=122"}
+{"seq":360,"at":"2026-12-22T09:45:24.162Z","jobId":"job-122-b22-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797932724162 batch=22 seed=122 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":361,"at":"2026-12-22T09:45:24.165Z","jobId":"job-122-01-b22","actor":"worker","kind":"case.started","detail":"batch=22 case=b22-case-legacy-01 scan=legacy"}
+{"seq":362,"at":"2026-12-22T09:45:24.292Z","jobId":"job-122-01-b22","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":363,"at":"2026-12-22T09:45:24.294Z","jobId":"job-122-01-b22","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":364,"at":"2026-12-22T09:45:24.297Z","jobId":"job-122-01-b22","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":365,"at":"2026-12-22T09:45:24.299Z","jobId":"job-122-02-b22","actor":"worker","kind":"case.started","detail":"batch=22 case=b22-case-current-02 scan=current"}
+{"seq":366,"at":"2026-12-22T09:45:24.370Z","jobId":"job-122-02-b22","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":367,"at":"2026-12-22T09:45:24.372Z","jobId":"job-122-02-b22","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":368,"at":"2026-12-22T09:45:24.372Z","jobId":"job-122-03-b22","actor":"worker","kind":"case.started","detail":"batch=22 case=b22-case-retry-03 scan=retry"}
+{"seq":369,"at":"2026-12-22T09:45:24.445Z","jobId":"job-122-03-b22","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":370,"at":"2026-12-22T09:45:24.448Z","jobId":"job-122-03-b22","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":371,"at":"2026-12-22T09:45:24.449Z","jobId":"job-122-04-b22","actor":"worker","kind":"case.started","detail":"batch=22 case=b22-case-conflict-04 scan=conflict"}
+{"seq":372,"at":"2026-12-22T09:45:24.534Z","jobId":"job-122-04-b22","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":373,"at":"2026-12-22T09:45:24.535Z","jobId":"job-122-04-b22","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":374,"at":"2026-12-22T09:45:24.537Z","jobId":"job-122-04-b22","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":375,"at":"2026-12-22T09:45:25.182Z","jobId":"batch-22","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":376,"at":"2026-12-22T09:55:25.250Z","jobId":"batch-23","actor":"planner","kind":"agent.handoff","detail":"Starting batch 23 with seed=123"}
+{"seq":377,"at":"2026-12-22T09:55:25.271Z","jobId":"job-123-b23-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797933325271 batch=23 seed=123 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":378,"at":"2026-12-22T09:55:25.274Z","jobId":"job-123-01-b23","actor":"worker","kind":"case.started","detail":"batch=23 case=b23-case-legacy-01 scan=legacy"}
+{"seq":379,"at":"2026-12-22T09:55:25.421Z","jobId":"job-123-01-b23","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":380,"at":"2026-12-22T09:55:25.422Z","jobId":"job-123-01-b23","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":381,"at":"2026-12-22T09:55:25.424Z","jobId":"job-123-01-b23","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":382,"at":"2026-12-22T09:55:25.425Z","jobId":"job-123-02-b23","actor":"worker","kind":"case.started","detail":"batch=23 case=b23-case-current-02 scan=current"}
+{"seq":383,"at":"2026-12-22T09:55:25.496Z","jobId":"job-123-02-b23","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":384,"at":"2026-12-22T09:55:25.499Z","jobId":"job-123-02-b23","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":385,"at":"2026-12-22T09:55:25.501Z","jobId":"job-123-03-b23","actor":"worker","kind":"case.started","detail":"batch=23 case=b23-case-retry-03 scan=retry"}
+{"seq":386,"at":"2026-12-22T09:55:25.583Z","jobId":"job-123-03-b23","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":387,"at":"2026-12-22T09:55:25.586Z","jobId":"job-123-03-b23","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":388,"at":"2026-12-22T09:55:25.587Z","jobId":"job-123-04-b23","actor":"worker","kind":"case.started","detail":"batch=23 case=b23-case-conflict-04 scan=conflict"}
+{"seq":389,"at":"2026-12-22T09:55:25.682Z","jobId":"job-123-04-b23","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":390,"at":"2026-12-22T09:55:25.683Z","jobId":"job-123-04-b23","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":391,"at":"2026-12-22T09:55:25.685Z","jobId":"job-123-04-b23","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":392,"at":"2026-12-22T09:55:26.399Z","jobId":"batch-23","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":393,"at":"2026-12-22T10:05:26.455Z","jobId":"batch-24","actor":"planner","kind":"agent.handoff","detail":"Starting batch 24 with seed=124"}
+{"seq":394,"at":"2026-12-22T10:05:26.472Z","jobId":"job-124-b24-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797933926472 batch=24 seed=124 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":395,"at":"2026-12-22T10:05:26.474Z","jobId":"job-124-01-b24","actor":"worker","kind":"case.started","detail":"batch=24 case=b24-case-legacy-01 scan=legacy"}
+{"seq":396,"at":"2026-12-22T10:05:26.589Z","jobId":"job-124-01-b24","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":397,"at":"2026-12-22T10:05:26.590Z","jobId":"job-124-01-b24","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":398,"at":"2026-12-22T10:05:26.591Z","jobId":"job-124-01-b24","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":399,"at":"2026-12-22T10:05:26.593Z","jobId":"job-124-02-b24","actor":"worker","kind":"case.started","detail":"batch=24 case=b24-case-current-02 scan=current"}
+{"seq":400,"at":"2026-12-22T10:05:26.646Z","jobId":"job-124-02-b24","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":401,"at":"2026-12-22T10:05:26.647Z","jobId":"job-124-02-b24","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":402,"at":"2026-12-22T10:05:26.648Z","jobId":"job-124-03-b24","actor":"worker","kind":"case.started","detail":"batch=24 case=b24-case-retry-03 scan=retry"}
+{"seq":403,"at":"2026-12-22T10:05:26.705Z","jobId":"job-124-03-b24","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":404,"at":"2026-12-22T10:05:26.707Z","jobId":"job-124-03-b24","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":405,"at":"2026-12-22T10:05:26.708Z","jobId":"job-124-04-b24","actor":"worker","kind":"case.started","detail":"batch=24 case=b24-case-conflict-04 scan=conflict"}
+{"seq":406,"at":"2026-12-22T10:05:26.769Z","jobId":"job-124-04-b24","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":407,"at":"2026-12-22T10:05:26.770Z","jobId":"job-124-04-b24","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":408,"at":"2026-12-22T10:05:26.771Z","jobId":"job-124-04-b24","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":409,"at":"2026-12-22T10:05:27.139Z","jobId":"batch-24","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":410,"at":"2026-12-22T10:15:27.215Z","jobId":"batch-25","actor":"planner","kind":"agent.handoff","detail":"Starting batch 25 with seed=125"}
+{"seq":411,"at":"2026-12-22T10:15:27.235Z","jobId":"job-125-b25-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797934527235 batch=25 seed=125 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":412,"at":"2026-12-22T10:15:27.237Z","jobId":"job-125-01-b25","actor":"worker","kind":"case.started","detail":"batch=25 case=b25-case-legacy-01 scan=legacy"}
+{"seq":413,"at":"2026-12-22T10:15:27.348Z","jobId":"job-125-01-b25","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":414,"at":"2026-12-22T10:15:27.349Z","jobId":"job-125-01-b25","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":415,"at":"2026-12-22T10:15:27.350Z","jobId":"job-125-01-b25","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":416,"at":"2026-12-22T10:15:27.351Z","jobId":"job-125-02-b25","actor":"worker","kind":"case.started","detail":"batch=25 case=b25-case-current-02 scan=current"}
+{"seq":417,"at":"2026-12-22T10:15:27.394Z","jobId":"job-125-02-b25","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":418,"at":"2026-12-22T10:15:27.395Z","jobId":"job-125-02-b25","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":419,"at":"2026-12-22T10:15:27.395Z","jobId":"job-125-03-b25","actor":"worker","kind":"case.started","detail":"batch=25 case=b25-case-retry-03 scan=retry"}
+{"seq":420,"at":"2026-12-22T10:15:27.444Z","jobId":"job-125-03-b25","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":421,"at":"2026-12-22T10:15:27.446Z","jobId":"job-125-03-b25","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":422,"at":"2026-12-22T10:15:27.446Z","jobId":"job-125-04-b25","actor":"worker","kind":"case.started","detail":"batch=25 case=b25-case-conflict-04 scan=conflict"}
+{"seq":423,"at":"2026-12-22T10:15:27.505Z","jobId":"job-125-04-b25","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":424,"at":"2026-12-22T10:15:27.505Z","jobId":"job-125-04-b25","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":425,"at":"2026-12-22T10:15:27.507Z","jobId":"job-125-04-b25","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":426,"at":"2026-12-22T10:15:27.951Z","jobId":"batch-25","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":427,"at":"2026-12-22T10:25:28.006Z","jobId":"batch-26","actor":"planner","kind":"agent.handoff","detail":"Starting batch 26 with seed=126"}
+{"seq":428,"at":"2026-12-22T10:25:28.027Z","jobId":"job-126-b26-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797935128027 batch=26 seed=126 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":429,"at":"2026-12-22T10:25:28.029Z","jobId":"job-126-01-b26","actor":"worker","kind":"case.started","detail":"batch=26 case=b26-case-legacy-01 scan=legacy"}
+{"seq":430,"at":"2026-12-22T10:25:28.179Z","jobId":"job-126-01-b26","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":431,"at":"2026-12-22T10:25:28.181Z","jobId":"job-126-01-b26","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":432,"at":"2026-12-22T10:25:28.184Z","jobId":"job-126-01-b26","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":433,"at":"2026-12-22T10:25:28.186Z","jobId":"job-126-02-b26","actor":"worker","kind":"case.started","detail":"batch=26 case=b26-case-current-02 scan=current"}
+{"seq":434,"at":"2026-12-22T10:25:28.272Z","jobId":"job-126-02-b26","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":435,"at":"2026-12-22T10:25:28.275Z","jobId":"job-126-02-b26","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":436,"at":"2026-12-22T10:25:28.276Z","jobId":"job-126-03-b26","actor":"worker","kind":"case.started","detail":"batch=26 case=b26-case-retry-03 scan=retry"}
+{"seq":437,"at":"2026-12-22T10:25:28.354Z","jobId":"job-126-03-b26","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":438,"at":"2026-12-22T10:25:28.356Z","jobId":"job-126-03-b26","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":439,"at":"2026-12-22T10:25:28.358Z","jobId":"job-126-04-b26","actor":"worker","kind":"case.started","detail":"batch=26 case=b26-case-conflict-04 scan=conflict"}
+{"seq":440,"at":"2026-12-22T10:25:28.480Z","jobId":"job-126-04-b26","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":441,"at":"2026-12-22T10:25:28.484Z","jobId":"job-126-04-b26","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":442,"at":"2026-12-22T10:25:28.487Z","jobId":"job-126-04-b26","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":443,"at":"2026-12-22T10:25:29.129Z","jobId":"batch-26","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":444,"at":"2026-12-22T10:35:29.196Z","jobId":"batch-27","actor":"planner","kind":"agent.handoff","detail":"Starting batch 27 with seed=127"}
+{"seq":445,"at":"2026-12-22T10:35:29.203Z","jobId":"job-127-b27-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797935729203 batch=27 seed=127 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":446,"at":"2026-12-22T10:35:29.205Z","jobId":"job-127-01-b27","actor":"worker","kind":"case.started","detail":"batch=27 case=b27-case-legacy-01 scan=legacy"}
+{"seq":447,"at":"2026-12-22T10:35:29.320Z","jobId":"job-127-01-b27","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":448,"at":"2026-12-22T10:35:29.322Z","jobId":"job-127-01-b27","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":449,"at":"2026-12-22T10:35:29.324Z","jobId":"job-127-01-b27","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":450,"at":"2026-12-22T10:35:29.325Z","jobId":"job-127-02-b27","actor":"worker","kind":"case.started","detail":"batch=27 case=b27-case-current-02 scan=current"}
+{"seq":451,"at":"2026-12-22T10:35:29.376Z","jobId":"job-127-02-b27","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":452,"at":"2026-12-22T10:35:29.379Z","jobId":"job-127-02-b27","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":453,"at":"2026-12-22T10:35:29.380Z","jobId":"job-127-03-b27","actor":"worker","kind":"case.started","detail":"batch=27 case=b27-case-retry-03 scan=retry"}
+{"seq":454,"at":"2026-12-22T10:35:29.427Z","jobId":"job-127-03-b27","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":455,"at":"2026-12-22T10:35:29.429Z","jobId":"job-127-03-b27","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":456,"at":"2026-12-22T10:35:29.430Z","jobId":"job-127-04-b27","actor":"worker","kind":"case.started","detail":"batch=27 case=b27-case-conflict-04 scan=conflict"}
+{"seq":457,"at":"2026-12-22T10:35:29.494Z","jobId":"job-127-04-b27","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":458,"at":"2026-12-22T10:35:29.494Z","jobId":"job-127-04-b27","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":459,"at":"2026-12-22T10:35:29.495Z","jobId":"job-127-04-b27","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":460,"at":"2026-12-22T10:35:29.926Z","jobId":"batch-27","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":461,"at":"2026-12-22T10:45:29.985Z","jobId":"batch-28","actor":"planner","kind":"agent.handoff","detail":"Starting batch 28 with seed=128"}
+{"seq":462,"at":"2026-12-22T10:45:30.008Z","jobId":"job-128-b28-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797936330008 batch=28 seed=128 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":463,"at":"2026-12-22T10:45:30.011Z","jobId":"job-128-01-b28","actor":"worker","kind":"case.started","detail":"batch=28 case=b28-case-legacy-01 scan=legacy"}
+{"seq":464,"at":"2026-12-22T10:45:30.132Z","jobId":"job-128-01-b28","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":465,"at":"2026-12-22T10:45:30.133Z","jobId":"job-128-01-b28","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":466,"at":"2026-12-22T10:45:30.135Z","jobId":"job-128-01-b28","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":467,"at":"2026-12-22T10:45:30.137Z","jobId":"job-128-02-b28","actor":"worker","kind":"case.started","detail":"batch=28 case=b28-case-current-02 scan=current"}
+{"seq":468,"at":"2026-12-22T10:45:30.185Z","jobId":"job-128-02-b28","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":469,"at":"2026-12-22T10:45:30.186Z","jobId":"job-128-02-b28","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":470,"at":"2026-12-22T10:45:30.187Z","jobId":"job-128-03-b28","actor":"worker","kind":"case.started","detail":"batch=28 case=b28-case-retry-03 scan=retry"}
+{"seq":471,"at":"2026-12-22T10:45:30.248Z","jobId":"job-128-03-b28","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":472,"at":"2026-12-22T10:45:30.250Z","jobId":"job-128-03-b28","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":473,"at":"2026-12-22T10:45:30.252Z","jobId":"job-128-04-b28","actor":"worker","kind":"case.started","detail":"batch=28 case=b28-case-conflict-04 scan=conflict"}
+{"seq":474,"at":"2026-12-22T10:45:30.335Z","jobId":"job-128-04-b28","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":475,"at":"2026-12-22T10:45:30.337Z","jobId":"job-128-04-b28","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":476,"at":"2026-12-22T10:45:30.338Z","jobId":"job-128-04-b28","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":477,"at":"2026-12-22T10:45:30.737Z","jobId":"batch-28","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":478,"at":"2026-12-22T10:55:30.796Z","jobId":"batch-29","actor":"planner","kind":"agent.handoff","detail":"Starting batch 29 with seed=129"}
+{"seq":479,"at":"2026-12-22T10:55:30.821Z","jobId":"job-129-b29-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797936930820 batch=29 seed=129 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":480,"at":"2026-12-22T10:55:30.823Z","jobId":"job-129-01-b29","actor":"worker","kind":"case.started","detail":"batch=29 case=b29-case-legacy-01 scan=legacy"}
+{"seq":481,"at":"2026-12-22T10:55:30.947Z","jobId":"job-129-01-b29","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":482,"at":"2026-12-22T10:55:30.950Z","jobId":"job-129-01-b29","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":483,"at":"2026-12-22T10:55:30.952Z","jobId":"job-129-01-b29","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":484,"at":"2026-12-22T10:55:30.954Z","jobId":"job-129-02-b29","actor":"worker","kind":"case.started","detail":"batch=29 case=b29-case-current-02 scan=current"}
+{"seq":485,"at":"2026-12-22T10:55:31.026Z","jobId":"job-129-02-b29","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":486,"at":"2026-12-22T10:55:31.028Z","jobId":"job-129-02-b29","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":487,"at":"2026-12-22T10:55:31.029Z","jobId":"job-129-03-b29","actor":"worker","kind":"case.started","detail":"batch=29 case=b29-case-retry-03 scan=retry"}
+{"seq":488,"at":"2026-12-22T10:55:31.093Z","jobId":"job-129-03-b29","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":489,"at":"2026-12-22T10:55:31.094Z","jobId":"job-129-03-b29","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":490,"at":"2026-12-22T10:55:31.095Z","jobId":"job-129-04-b29","actor":"worker","kind":"case.started","detail":"batch=29 case=b29-case-conflict-04 scan=conflict"}
+{"seq":491,"at":"2026-12-22T10:55:31.182Z","jobId":"job-129-04-b29","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":492,"at":"2026-12-22T10:55:31.182Z","jobId":"job-129-04-b29","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":493,"at":"2026-12-22T10:55:31.183Z","jobId":"job-129-04-b29","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":494,"at":"2026-12-22T10:55:31.844Z","jobId":"batch-29","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":495,"at":"2026-12-22T11:05:31.916Z","jobId":"batch-30","actor":"planner","kind":"agent.handoff","detail":"Starting batch 30 with seed=130"}
+{"seq":496,"at":"2026-12-22T11:05:31.944Z","jobId":"job-130-b30-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797937531944 batch=30 seed=130 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":497,"at":"2026-12-22T11:05:31.948Z","jobId":"job-130-01-b30","actor":"worker","kind":"case.started","detail":"batch=30 case=b30-case-legacy-01 scan=legacy"}
+{"seq":498,"at":"2026-12-22T11:05:32.058Z","jobId":"job-130-01-b30","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":499,"at":"2026-12-22T11:05:32.059Z","jobId":"job-130-01-b30","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":500,"at":"2026-12-22T11:05:32.060Z","jobId":"job-130-01-b30","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":501,"at":"2026-12-22T11:05:32.061Z","jobId":"job-130-02-b30","actor":"worker","kind":"case.started","detail":"batch=30 case=b30-case-current-02 scan=current"}
+{"seq":502,"at":"2026-12-22T11:05:32.117Z","jobId":"job-130-02-b30","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":503,"at":"2026-12-22T11:05:32.120Z","jobId":"job-130-02-b30","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":504,"at":"2026-12-22T11:05:32.121Z","jobId":"job-130-03-b30","actor":"worker","kind":"case.started","detail":"batch=30 case=b30-case-retry-03 scan=retry"}
+{"seq":505,"at":"2026-12-22T11:05:32.191Z","jobId":"job-130-03-b30","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":506,"at":"2026-12-22T11:05:32.192Z","jobId":"job-130-03-b30","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":507,"at":"2026-12-22T11:05:32.193Z","jobId":"job-130-04-b30","actor":"worker","kind":"case.started","detail":"batch=30 case=b30-case-conflict-04 scan=conflict"}
+{"seq":508,"at":"2026-12-22T11:05:32.281Z","jobId":"job-130-04-b30","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":509,"at":"2026-12-22T11:05:32.283Z","jobId":"job-130-04-b30","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":510,"at":"2026-12-22T11:05:32.284Z","jobId":"job-130-04-b30","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":511,"at":"2026-12-22T11:05:32.660Z","jobId":"batch-30","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":512,"at":"2026-12-22T11:15:32.723Z","jobId":"batch-31","actor":"planner","kind":"agent.handoff","detail":"Starting batch 31 with seed=131"}
+{"seq":513,"at":"2026-12-22T11:15:32.739Z","jobId":"job-131-b31-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797938132739 batch=31 seed=131 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":514,"at":"2026-12-22T11:15:32.741Z","jobId":"job-131-01-b31","actor":"worker","kind":"case.started","detail":"batch=31 case=b31-case-legacy-01 scan=legacy"}
+{"seq":515,"at":"2026-12-22T11:15:32.839Z","jobId":"job-131-01-b31","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":516,"at":"2026-12-22T11:15:32.841Z","jobId":"job-131-01-b31","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":517,"at":"2026-12-22T11:15:32.843Z","jobId":"job-131-01-b31","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":518,"at":"2026-12-22T11:15:32.844Z","jobId":"job-131-02-b31","actor":"worker","kind":"case.started","detail":"batch=31 case=b31-case-current-02 scan=current"}
+{"seq":519,"at":"2026-12-22T11:15:32.910Z","jobId":"job-131-02-b31","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":520,"at":"2026-12-22T11:15:32.912Z","jobId":"job-131-02-b31","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":521,"at":"2026-12-22T11:15:32.913Z","jobId":"job-131-03-b31","actor":"worker","kind":"case.started","detail":"batch=31 case=b31-case-retry-03 scan=retry"}
+{"seq":522,"at":"2026-12-22T11:15:32.993Z","jobId":"job-131-03-b31","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":523,"at":"2026-12-22T11:15:32.995Z","jobId":"job-131-03-b31","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":524,"at":"2026-12-22T11:15:32.997Z","jobId":"job-131-04-b31","actor":"worker","kind":"case.started","detail":"batch=31 case=b31-case-conflict-04 scan=conflict"}
+{"seq":525,"at":"2026-12-22T11:15:33.076Z","jobId":"job-131-04-b31","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":526,"at":"2026-12-22T11:15:33.077Z","jobId":"job-131-04-b31","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":527,"at":"2026-12-22T11:15:33.078Z","jobId":"job-131-04-b31","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":528,"at":"2026-12-22T11:15:33.853Z","jobId":"batch-31","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":529,"at":"2026-12-22T11:25:33.900Z","jobId":"batch-32","actor":"planner","kind":"agent.handoff","detail":"Starting batch 32 with seed=132"}
+{"seq":530,"at":"2026-12-22T11:25:33.916Z","jobId":"job-132-b32-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797938733916 batch=32 seed=132 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":531,"at":"2026-12-22T11:25:33.918Z","jobId":"job-132-01-b32","actor":"worker","kind":"case.started","detail":"batch=32 case=b32-case-legacy-01 scan=legacy"}
+{"seq":532,"at":"2026-12-22T11:25:34.031Z","jobId":"job-132-01-b32","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":533,"at":"2026-12-22T11:25:34.033Z","jobId":"job-132-01-b32","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":534,"at":"2026-12-22T11:25:34.036Z","jobId":"job-132-01-b32","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":535,"at":"2026-12-22T11:25:34.037Z","jobId":"job-132-02-b32","actor":"worker","kind":"case.started","detail":"batch=32 case=b32-case-current-02 scan=current"}
+{"seq":536,"at":"2026-12-22T11:25:34.120Z","jobId":"job-132-02-b32","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":537,"at":"2026-12-22T11:25:34.121Z","jobId":"job-132-02-b32","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":538,"at":"2026-12-22T11:25:34.123Z","jobId":"job-132-03-b32","actor":"worker","kind":"case.started","detail":"batch=32 case=b32-case-retry-03 scan=retry"}
+{"seq":539,"at":"2026-12-22T11:25:34.215Z","jobId":"job-132-03-b32","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":540,"at":"2026-12-22T11:25:34.217Z","jobId":"job-132-03-b32","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":541,"at":"2026-12-22T11:25:34.219Z","jobId":"job-132-04-b32","actor":"worker","kind":"case.started","detail":"batch=32 case=b32-case-conflict-04 scan=conflict"}
+{"seq":542,"at":"2026-12-22T11:25:34.337Z","jobId":"job-132-04-b32","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":543,"at":"2026-12-22T11:25:34.338Z","jobId":"job-132-04-b32","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":544,"at":"2026-12-22T11:25:34.340Z","jobId":"job-132-04-b32","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":545,"at":"2026-12-22T11:25:34.947Z","jobId":"batch-32","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":546,"at":"2026-12-22T11:35:35.027Z","jobId":"batch-33","actor":"planner","kind":"agent.handoff","detail":"Starting batch 33 with seed=133"}
+{"seq":547,"at":"2026-12-22T11:35:35.074Z","jobId":"job-133-b33-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797939335073 batch=33 seed=133 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":548,"at":"2026-12-22T11:35:35.078Z","jobId":"job-133-01-b33","actor":"worker","kind":"case.started","detail":"batch=33 case=b33-case-legacy-01 scan=legacy"}
+{"seq":549,"at":"2026-12-22T11:35:35.267Z","jobId":"job-133-01-b33","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":550,"at":"2026-12-22T11:35:35.270Z","jobId":"job-133-01-b33","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":551,"at":"2026-12-22T11:35:35.275Z","jobId":"job-133-01-b33","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":552,"at":"2026-12-22T11:35:35.276Z","jobId":"job-133-02-b33","actor":"worker","kind":"case.started","detail":"batch=33 case=b33-case-current-02 scan=current"}
+{"seq":553,"at":"2026-12-22T11:35:35.387Z","jobId":"job-133-02-b33","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":554,"at":"2026-12-22T11:35:35.389Z","jobId":"job-133-02-b33","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":555,"at":"2026-12-22T11:35:35.392Z","jobId":"job-133-03-b33","actor":"worker","kind":"case.started","detail":"batch=33 case=b33-case-retry-03 scan=retry"}
+{"seq":556,"at":"2026-12-22T11:35:35.504Z","jobId":"job-133-03-b33","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":557,"at":"2026-12-22T11:35:35.507Z","jobId":"job-133-03-b33","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":558,"at":"2026-12-22T11:35:35.509Z","jobId":"job-133-04-b33","actor":"worker","kind":"case.started","detail":"batch=33 case=b33-case-conflict-04 scan=conflict"}
+{"seq":559,"at":"2026-12-22T11:35:35.667Z","jobId":"job-133-04-b33","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":560,"at":"2026-12-22T11:35:35.669Z","jobId":"job-133-04-b33","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":561,"at":"2026-12-22T11:35:35.672Z","jobId":"job-133-04-b33","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":562,"at":"2026-12-22T11:35:36.745Z","jobId":"batch-33","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":563,"at":"2026-12-22T11:45:36.827Z","jobId":"batch-34","actor":"planner","kind":"agent.handoff","detail":"Starting batch 34 with seed=134"}
+{"seq":564,"at":"2026-12-22T11:45:36.869Z","jobId":"job-134-b34-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797939936869 batch=34 seed=134 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":565,"at":"2026-12-22T11:45:36.872Z","jobId":"job-134-01-b34","actor":"worker","kind":"case.started","detail":"batch=34 case=b34-case-legacy-01 scan=legacy"}
+{"seq":566,"at":"2026-12-22T11:45:36.982Z","jobId":"job-134-01-b34","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":567,"at":"2026-12-22T11:45:36.984Z","jobId":"job-134-01-b34","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":568,"at":"2026-12-22T11:45:36.986Z","jobId":"job-134-01-b34","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":569,"at":"2026-12-22T11:45:36.987Z","jobId":"job-134-02-b34","actor":"worker","kind":"case.started","detail":"batch=34 case=b34-case-current-02 scan=current"}
+{"seq":570,"at":"2026-12-22T11:45:37.067Z","jobId":"job-134-02-b34","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":571,"at":"2026-12-22T11:45:37.070Z","jobId":"job-134-02-b34","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":572,"at":"2026-12-22T11:45:37.071Z","jobId":"job-134-03-b34","actor":"worker","kind":"case.started","detail":"batch=34 case=b34-case-retry-03 scan=retry"}
+{"seq":573,"at":"2026-12-22T11:45:37.141Z","jobId":"job-134-03-b34","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":574,"at":"2026-12-22T11:45:37.144Z","jobId":"job-134-03-b34","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":575,"at":"2026-12-22T11:45:37.145Z","jobId":"job-134-04-b34","actor":"worker","kind":"case.started","detail":"batch=34 case=b34-case-conflict-04 scan=conflict"}
+{"seq":576,"at":"2026-12-22T11:45:37.235Z","jobId":"job-134-04-b34","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":577,"at":"2026-12-22T11:45:37.235Z","jobId":"job-134-04-b34","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":578,"at":"2026-12-22T11:45:37.237Z","jobId":"job-134-04-b34","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":579,"at":"2026-12-22T11:45:37.836Z","jobId":"batch-34","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":580,"at":"2026-12-22T11:55:37.904Z","jobId":"batch-35","actor":"planner","kind":"agent.handoff","detail":"Starting batch 35 with seed=135"}
+{"seq":581,"at":"2026-12-22T11:55:37.935Z","jobId":"job-135-b35-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797940537934 batch=35 seed=135 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":582,"at":"2026-12-22T11:55:37.937Z","jobId":"job-135-01-b35","actor":"worker","kind":"case.started","detail":"batch=35 case=b35-case-legacy-01 scan=legacy"}
+{"seq":583,"at":"2026-12-22T11:55:38.070Z","jobId":"job-135-01-b35","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":584,"at":"2026-12-22T11:55:38.071Z","jobId":"job-135-01-b35","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":585,"at":"2026-12-22T11:55:38.072Z","jobId":"job-135-01-b35","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":586,"at":"2026-12-22T11:55:38.073Z","jobId":"job-135-02-b35","actor":"worker","kind":"case.started","detail":"batch=35 case=b35-case-current-02 scan=current"}
+{"seq":587,"at":"2026-12-22T11:55:38.137Z","jobId":"job-135-02-b35","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":588,"at":"2026-12-22T11:55:38.138Z","jobId":"job-135-02-b35","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":589,"at":"2026-12-22T11:55:38.138Z","jobId":"job-135-03-b35","actor":"worker","kind":"case.started","detail":"batch=35 case=b35-case-retry-03 scan=retry"}
+{"seq":590,"at":"2026-12-22T11:55:38.196Z","jobId":"job-135-03-b35","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":591,"at":"2026-12-22T11:55:38.197Z","jobId":"job-135-03-b35","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":592,"at":"2026-12-22T11:55:38.198Z","jobId":"job-135-04-b35","actor":"worker","kind":"case.started","detail":"batch=35 case=b35-case-conflict-04 scan=conflict"}
+{"seq":593,"at":"2026-12-22T11:55:38.274Z","jobId":"job-135-04-b35","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":594,"at":"2026-12-22T11:55:38.275Z","jobId":"job-135-04-b35","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":595,"at":"2026-12-22T11:55:38.277Z","jobId":"job-135-04-b35","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":596,"at":"2026-12-22T11:55:38.887Z","jobId":"batch-35","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":597,"at":"2026-12-22T12:05:38.951Z","jobId":"batch-36","actor":"planner","kind":"agent.handoff","detail":"Starting batch 36 with seed=136"}
+{"seq":598,"at":"2026-12-22T12:05:38.971Z","jobId":"job-136-b36-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797941138971 batch=36 seed=136 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":599,"at":"2026-12-22T12:05:38.973Z","jobId":"job-136-01-b36","actor":"worker","kind":"case.started","detail":"batch=36 case=b36-case-legacy-01 scan=legacy"}
+{"seq":600,"at":"2026-12-22T12:05:39.075Z","jobId":"job-136-01-b36","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":601,"at":"2026-12-22T12:05:39.076Z","jobId":"job-136-01-b36","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":602,"at":"2026-12-22T12:05:39.077Z","jobId":"job-136-01-b36","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":603,"at":"2026-12-22T12:05:39.078Z","jobId":"job-136-02-b36","actor":"worker","kind":"case.started","detail":"batch=36 case=b36-case-current-02 scan=current"}
+{"seq":604,"at":"2026-12-22T12:05:39.137Z","jobId":"job-136-02-b36","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":605,"at":"2026-12-22T12:05:39.138Z","jobId":"job-136-02-b36","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":606,"at":"2026-12-22T12:05:39.138Z","jobId":"job-136-03-b36","actor":"worker","kind":"case.started","detail":"batch=36 case=b36-case-retry-03 scan=retry"}
+{"seq":607,"at":"2026-12-22T12:05:39.191Z","jobId":"job-136-03-b36","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":608,"at":"2026-12-22T12:05:39.192Z","jobId":"job-136-03-b36","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":609,"at":"2026-12-22T12:05:39.193Z","jobId":"job-136-04-b36","actor":"worker","kind":"case.started","detail":"batch=36 case=b36-case-conflict-04 scan=conflict"}
+{"seq":610,"at":"2026-12-22T12:05:39.268Z","jobId":"job-136-04-b36","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":611,"at":"2026-12-22T12:05:39.269Z","jobId":"job-136-04-b36","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":612,"at":"2026-12-22T12:05:39.270Z","jobId":"job-136-04-b36","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":613,"at":"2026-12-22T12:05:39.888Z","jobId":"batch-36","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":614,"at":"2026-12-22T12:15:39.965Z","jobId":"batch-37","actor":"planner","kind":"agent.handoff","detail":"Starting batch 37 with seed=137"}
+{"seq":615,"at":"2026-12-22T12:15:39.995Z","jobId":"job-137-b37-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797941739995 batch=37 seed=137 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":616,"at":"2026-12-22T12:15:39.998Z","jobId":"job-137-01-b37","actor":"worker","kind":"case.started","detail":"batch=37 case=b37-case-legacy-01 scan=legacy"}
+{"seq":617,"at":"2026-12-22T12:15:40.138Z","jobId":"job-137-01-b37","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":618,"at":"2026-12-22T12:15:40.139Z","jobId":"job-137-01-b37","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":619,"at":"2026-12-22T12:15:40.140Z","jobId":"job-137-01-b37","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":620,"at":"2026-12-22T12:15:40.141Z","jobId":"job-137-02-b37","actor":"worker","kind":"case.started","detail":"batch=37 case=b37-case-current-02 scan=current"}
+{"seq":621,"at":"2026-12-22T12:15:40.205Z","jobId":"job-137-02-b37","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":622,"at":"2026-12-22T12:15:40.207Z","jobId":"job-137-02-b37","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":623,"at":"2026-12-22T12:15:40.208Z","jobId":"job-137-03-b37","actor":"worker","kind":"case.started","detail":"batch=37 case=b37-case-retry-03 scan=retry"}
+{"seq":624,"at":"2026-12-22T12:15:40.279Z","jobId":"job-137-03-b37","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":625,"at":"2026-12-22T12:15:40.280Z","jobId":"job-137-03-b37","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":626,"at":"2026-12-22T12:15:40.281Z","jobId":"job-137-04-b37","actor":"worker","kind":"case.started","detail":"batch=37 case=b37-case-conflict-04 scan=conflict"}
+{"seq":627,"at":"2026-12-22T12:15:40.358Z","jobId":"job-137-04-b37","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":628,"at":"2026-12-22T12:15:40.360Z","jobId":"job-137-04-b37","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":629,"at":"2026-12-22T12:15:40.361Z","jobId":"job-137-04-b37","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":630,"at":"2026-12-22T12:15:40.952Z","jobId":"batch-37","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":631,"at":"2026-12-22T12:25:41.010Z","jobId":"batch-38","actor":"planner","kind":"agent.handoff","detail":"Starting batch 38 with seed=138"}
+{"seq":632,"at":"2026-12-22T12:25:41.030Z","jobId":"job-138-b38-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797942341030 batch=38 seed=138 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":633,"at":"2026-12-22T12:25:41.033Z","jobId":"job-138-01-b38","actor":"worker","kind":"case.started","detail":"batch=38 case=b38-case-legacy-01 scan=legacy"}
+{"seq":634,"at":"2026-12-22T12:25:41.161Z","jobId":"job-138-01-b38","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":635,"at":"2026-12-22T12:25:41.161Z","jobId":"job-138-01-b38","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":636,"at":"2026-12-22T12:25:41.163Z","jobId":"job-138-01-b38","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":637,"at":"2026-12-22T12:25:41.164Z","jobId":"job-138-02-b38","actor":"worker","kind":"case.started","detail":"batch=38 case=b38-case-current-02 scan=current"}
+{"seq":638,"at":"2026-12-22T12:25:41.230Z","jobId":"job-138-02-b38","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":639,"at":"2026-12-22T12:25:41.231Z","jobId":"job-138-02-b38","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":640,"at":"2026-12-22T12:25:41.232Z","jobId":"job-138-03-b38","actor":"worker","kind":"case.started","detail":"batch=38 case=b38-case-retry-03 scan=retry"}
+{"seq":641,"at":"2026-12-22T12:25:41.299Z","jobId":"job-138-03-b38","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":642,"at":"2026-12-22T12:25:41.301Z","jobId":"job-138-03-b38","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":643,"at":"2026-12-22T12:25:41.301Z","jobId":"job-138-04-b38","actor":"worker","kind":"case.started","detail":"batch=38 case=b38-case-conflict-04 scan=conflict"}
+{"seq":644,"at":"2026-12-22T12:25:41.379Z","jobId":"job-138-04-b38","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":645,"at":"2026-12-22T12:25:41.380Z","jobId":"job-138-04-b38","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":646,"at":"2026-12-22T12:25:41.382Z","jobId":"job-138-04-b38","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":647,"at":"2026-12-22T12:25:41.836Z","jobId":"batch-38","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":648,"at":"2026-12-22T12:35:41.895Z","jobId":"batch-39","actor":"planner","kind":"agent.handoff","detail":"Starting batch 39 with seed=139"}
+{"seq":649,"at":"2026-12-22T12:35:41.910Z","jobId":"job-139-b39-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797942941910 batch=39 seed=139 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":650,"at":"2026-12-22T12:35:41.913Z","jobId":"job-139-01-b39","actor":"worker","kind":"case.started","detail":"batch=39 case=b39-case-legacy-01 scan=legacy"}
+{"seq":651,"at":"2026-12-22T12:35:42.010Z","jobId":"job-139-01-b39","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":652,"at":"2026-12-22T12:35:42.012Z","jobId":"job-139-01-b39","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":653,"at":"2026-12-22T12:35:42.014Z","jobId":"job-139-01-b39","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":654,"at":"2026-12-22T12:35:42.016Z","jobId":"job-139-02-b39","actor":"worker","kind":"case.started","detail":"batch=39 case=b39-case-current-02 scan=current"}
+{"seq":655,"at":"2026-12-22T12:35:42.085Z","jobId":"job-139-02-b39","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":656,"at":"2026-12-22T12:35:42.087Z","jobId":"job-139-02-b39","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":657,"at":"2026-12-22T12:35:42.088Z","jobId":"job-139-03-b39","actor":"worker","kind":"case.started","detail":"batch=39 case=b39-case-retry-03 scan=retry"}
+{"seq":658,"at":"2026-12-22T12:35:42.139Z","jobId":"job-139-03-b39","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":659,"at":"2026-12-22T12:35:42.140Z","jobId":"job-139-03-b39","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":660,"at":"2026-12-22T12:35:42.141Z","jobId":"job-139-04-b39","actor":"worker","kind":"case.started","detail":"batch=39 case=b39-case-conflict-04 scan=conflict"}
+{"seq":661,"at":"2026-12-22T12:35:42.214Z","jobId":"job-139-04-b39","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":662,"at":"2026-12-22T12:35:42.215Z","jobId":"job-139-04-b39","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":663,"at":"2026-12-22T12:35:42.217Z","jobId":"job-139-04-b39","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":664,"at":"2026-12-22T12:35:43.186Z","jobId":"batch-39","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":665,"at":"2026-12-22T12:44:59.785Z","jobId":"batch-40","actor":"planner","kind":"agent.handoff","detail":"Starting batch 40 with seed=140"}
+{"seq":666,"at":"2026-12-22T12:44:59.801Z","jobId":"job-140-b40-plan","actor":"planner","kind":"agent.handoff","detail":"engine=omega-core runId=omega_planner_1797943499801 batch=40 seed=140 planned=4 cases: case-legacy-01, case-current-02, case-retry-03, case-conflict-04"}
+{"seq":667,"at":"2026-12-22T12:44:59.803Z","jobId":"job-140-01-b40","actor":"worker","kind":"case.started","detail":"batch=40 case=b40-case-legacy-01 scan=legacy"}
+{"seq":668,"at":"2026-12-22T12:44:59.885Z","jobId":"job-140-01-b40","actor":"verifier","kind":"case.compared","detail":"scan=legacy finding=regression units=1"}
+{"seq":669,"at":"2026-12-22T12:44:59.887Z","jobId":"job-140-01-b40","actor":"investigator","kind":"agent.handoff","detail":"causeKey=v1-quantity-default-mismatch action=repair state=planned"}
+{"seq":670,"at":"2026-12-22T12:44:59.889Z","jobId":"job-140-01-b40","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":671,"at":"2026-12-22T12:44:59.889Z","jobId":"job-140-02-b40","actor":"worker","kind":"case.started","detail":"batch=40 case=b40-case-current-02 scan=current"}
+{"seq":672,"at":"2026-12-22T12:44:59.935Z","jobId":"job-140-02-b40","actor":"verifier","kind":"case.compared","detail":"scan=current finding=clean units=37"}
+{"seq":673,"at":"2026-12-22T12:44:59.936Z","jobId":"job-140-02-b40","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":674,"at":"2026-12-22T12:44:59.939Z","jobId":"job-140-03-b40","actor":"worker","kind":"case.started","detail":"batch=40 case=b40-case-retry-03 scan=retry"}
+{"seq":675,"at":"2026-12-22T12:44:59.982Z","jobId":"job-140-03-b40","actor":"verifier","kind":"case.compared","detail":"scan=retry finding=clean units=15"}
+{"seq":676,"at":"2026-12-22T12:44:59.983Z","jobId":"job-140-03-b40","actor":"verifier","kind":"case.decided","detail":"decision=clear missing=none"}
+{"seq":677,"at":"2026-12-22T12:44:59.984Z","jobId":"job-140-04-b40","actor":"worker","kind":"case.started","detail":"batch=40 case=b40-case-conflict-04 scan=conflict"}
+{"seq":678,"at":"2026-12-22T12:45:00.061Z","jobId":"job-140-04-b40","actor":"verifier","kind":"case.compared","detail":"scan=conflict finding=regression units=5"}
+{"seq":679,"at":"2026-12-22T12:45:00.062Z","jobId":"job-140-04-b40","actor":"investigator","kind":"agent.handoff","detail":"causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"}
+{"seq":680,"at":"2026-12-22T12:45:00.063Z","jobId":"job-140-04-b40","actor":"verifier","kind":"case.decided","detail":"decision=hold missing=sonar_patch_gate|ci_patch_check"}
+{"seq":681,"at":"2026-12-22T12:45:00.815Z","jobId":"batch-40","actor":"verifier","kind":"gate.observed","detail":"sonar_main=pass sha=69c82a52e5c1c7a366ad2c34283157019b4b6e4f"}
+{"seq":682,"at":"2026-12-22T12:45:00.816Z","jobId":"shift","actor":"worker","kind":"shift.ended","detail":"Completed 40 batches"}
