@@ -9,7 +9,18 @@
 import type { ReportCase, ScanKind } from '../../contracts/report.ts';
 import { defaultCatalog, evaluateScenario, type ReplayScenario } from '../replay/verifier.ts';
 import type { ShiftLedger } from '../workflows/ledger.ts';
-import { createNightShipOmega, createOmegaHandoffReceipt } from './omega-runtime.ts';
+import {
+  createNightShipOmega,
+  buildPlannerWorkflow,
+  buildCaseWorkflow,
+  extractOmegaReceipt,
+  validatePlannerHandoff,
+  validateInvestigatorHandoff,
+  validateVerifierHandoff,
+  type OmegaProviderMode,
+  type OmegaCrewReceipt,
+} from './omega-runtime.ts';
+import { join, dirname } from 'node:path';
 
 export interface PlannerHandoff {
   orderedCaseIds: string[];
@@ -17,6 +28,18 @@ export interface PlannerHandoff {
   unknowns: string[];
 }
 
+export function requireToolStepOutput(run: any, nodeId: string) {
+  const steps = run.steps ?? run.run?.steps ?? [];
+  const step = steps.find((s: any) => s.nodeId === nodeId || s.id === nodeId);
+  if (!step || step.status !== 'succeeded') {
+    throw new OmegaExecutionError(`Required tool step ${nodeId} missing or did not succeed`);
+  }
+  const out = step.output !== undefined ? step.output : step.toolResult;
+  if (out === undefined) {
+    throw new OmegaExecutionError(`Required tool step ${nodeId} output is undefined`);
+  }
+  return out;
+}
 export interface InvestigatorHandoff {
   causeKey: string;
   action: 'reproduce' | 'repair' | 'defer';
@@ -110,39 +133,101 @@ export interface ExecuteCrewOptions {
   includePatch?: boolean;
   delayMsPerCase?: number;
   onCaseComplete?: (c: ReportCase, index: number, total: number) => void;
+  providerMode?: OmegaProviderMode;
+  model?: string;
+  provider?: any;
+  omegaCheckpointPath?: string;
+  maxModelCalls?: number;
 }
 
 /**
- * Runs the full Planner -> Replay -> Investigator -> Verifier pipeline durably.
- * - Scopes case occurrence IDs by `batchIndex` so consecutive batches do real work.
- * - Re-running the same `batchIndex` skips already-decided cases (zero duplicates).
- * - Deferred conflicts emit zero repair/PR actions.
+ * Runs the full Planner -> Replay -> Investigator -> Verifier pipeline durably via Omega core.
  */
 export async function executeCrewShift(ledger: ShiftLedger, opts: ExecuteCrewOptions): Promise<{
   completed: number;
   skipped: number;
   regressions: number;
+  omegaWorkflowRunIds: string[];
+  checkpointPath: string;
 }> {
   const seed = opts.seed ?? 23;
   const batchIndex = opts.batchIndex ?? 1;
   const catalog = defaultCatalog(seed);
   const completedIds = ledger.listCompletedCaseIds(opts.shiftId);
 
-  // Initialize real Omega runtime registering Planner, Investigator, Verifier.
-  createNightShipOmega();
+  const checkpointPath =
+    opts.omegaCheckpointPath ?? join(dirname(ledger.dbPath ?? '.night-ship'), 'omega', `${opts.shiftId}-runs.json`);
 
-  const plan = runPlanner(catalog);
-  const planReceipt = createOmegaHandoffReceipt(
-    'planner',
-    `batch=${batchIndex} seed=${seed} planned=${plan.orderedCaseIds.length} cases: ${plan.orderedCaseIds.join(', ')}`,
-  );
-  ledger.appendEvent(
-    opts.shiftId,
-    `job-${seed}-b${batchIndex}-plan`,
-    'planner',
-    'agent.handoff',
-    `engine=${planReceipt.engine} runId=${planReceipt.runId} ${planReceipt.summary}`,
-  );
+  const omega = createNightShipOmega({
+    providerMode: opts.providerMode,
+    model: opts.model,
+    provider: opts.provider,
+    checkpointFile: checkpointPath,
+    maxModelCalls: opts.maxModelCalls,
+    toolsHandlers: {
+      planCatalog: (input: any, context: any) => runPlanner(catalog, context?.suggestedIds),
+      replayCase: (input: { scenario: ReplayScenario; includePatch: boolean }, context: any) => {
+        const evaluatedRaw = evaluateScenario(input.scenario, input.includePatch ?? true);
+        return evaluatedRaw;
+      },
+      investigateCase: (evaluated: ReportCase, context: any) => {
+        const reportCase = evaluated?.reportCase ?? evaluated;
+        const investigation = runInvestigator(reportCase);
+        return { reportCase, investigation };
+      },
+      verifyCase: (input: any, context: any) => {
+        const reportCase = input?.reportCase ?? input;
+        return runVerifier(reportCase);
+      },
+    },
+  });
+
+  const plannerWorkflow = buildPlannerWorkflow(omega.agents, omega.tools);
+  const caseWorkflow = buildCaseWorkflow(omega.agents, omega.tools);
+
+  const omegaWorkflowRunIds: string[] = [];
+
+  // Run planner workflow
+  let plan: ReturnType<typeof runPlanner>;
+  let planReceipt: OmegaCrewReceipt;
+  try {
+    const planRun = await omega.app.runWorkflow(
+      plannerWorkflow,
+      { seed, catalog },
+      {
+        threadId: `${opts.shiftId}:b${batchIndex}:plan`,
+        checkpointer: omega.checkpointer,
+        provider: opts.provider ?? omega.providerMode,
+      },
+    );
+    omegaWorkflowRunIds.push(planRun.id);
+
+    const rawPlan = requireToolStepOutput(planRun, 'plan_tool');
+    plan = validatePlannerHandoff(rawPlan);
+
+    planReceipt = extractOmegaReceipt(planRun, 'planner_agent', 'planner', {
+      providerMode: omega.providerMode,
+      modelId: omega.modelId,
+      workflowId: plannerWorkflow.id,
+    });
+
+    ledger.appendEvent(
+      opts.shiftId,
+      `job-${seed}-b${batchIndex}-plan`,
+      'planner',
+      'agent.handoff',
+      `engine=omega-core workflowRunId=${planReceipt.workflowRunId} traceId=${planReceipt.traceId} runtimeRunId=${planReceipt.runtimeRunId} checkpoints=${planReceipt.checkpointCount} batch=${batchIndex} seed=${seed} planned=${plan.orderedCaseIds.length}`,
+    );
+  } catch (err: any) {
+    ledger.appendEvent(
+      opts.shiftId,
+      `job-${seed}-b${batchIndex}-plan`,
+      'planner',
+      'agent.failed',
+      `Planner workflow failed: ${err.message}`,
+    );
+    throw err;
+  }
 
   let completed = 0;
   let skipped = 0;
@@ -181,23 +266,54 @@ export async function executeCrewShift(ledger: ShiftLedger, opts: ExecuteCrewOpt
       `batch=${batchIndex} case=${occurrenceId} scan=${scenario.scan}`,
     );
 
-    const evaluatedRaw = evaluateScenario(scenario, opts.includePatch ?? true);
-    const evaluated: ReportCase = { ...evaluatedRaw, id: occurrenceId, jobId };
+    try {
+      const caseRun = await omega.app.runWorkflow(
+        caseWorkflow,
+        { scenario, includePatch: opts.includePatch ?? true },
+        {
+          threadId: `${opts.shiftId}:${jobId}`,
+          checkpointer: omega.checkpointer,
+          provider: opts.provider ?? omega.providerMode,
+        },
+      );
+      omegaWorkflowRunIds.push(caseRun.id);
 
-    ledger.saveCase(opts.shiftId, evaluated);
-    ledger.saveCheckpoint(opts.shiftId, jobId, 'evaluated', 'investigated', { caseId: occurrenceId, finding: evaluated.finding });
-    ledger.appendEvent(
-      opts.shiftId,
-      jobId,
-      'verifier',
-      'case.compared',
-      `scan=${evaluated.scan} finding=${evaluated.finding} units=${evaluated.candidate?.units ?? 'null'}`,
-    );
+      const rawEval = requireToolStepOutput(caseRun, 'replay_tool');
+      const evaluated: ReportCase = { ...rawEval, id: occurrenceId, jobId };
 
-    const investigation = runInvestigator(evaluated);
-    if (investigation) {
-      regressions += 1;
-      if (investigation.action === 'repair') {
+      ledger.saveCase(opts.shiftId, evaluated);
+
+      const rawInvestigatorOut = requireToolStepOutput(caseRun, 'investigator_tool');
+      const reportCase = rawInvestigatorOut.reportCase ?? evaluated;
+      const rawInvestigation = rawInvestigatorOut.investigation;
+      const investigation = rawInvestigation ? validateInvestigatorHandoff(rawInvestigation) : null;
+
+      const investigatorReceipt = extractOmegaReceipt(caseRun, 'investigator_agent', 'investigator', {
+        providerMode: omega.providerMode,
+        modelId: omega.modelId,
+        workflowId: caseWorkflow.id,
+      });
+
+      ledger.saveCheckpoint(opts.shiftId, jobId, 'evaluated', 'investigated', {
+        caseId: occurrenceId,
+        finding: evaluated.finding,
+        workflowRunId: caseRun.id,
+        traceId: caseRun.traceId,
+        runtimeRunId: investigatorReceipt.runtimeRunId,
+      });
+
+      ledger.appendEvent(
+        opts.shiftId,
+        jobId,
+        'verifier',
+        'case.compared',
+        `scan=${evaluated.scan} finding=${evaluated.finding} units=${evaluated.candidate?.units ?? 'null'}`,
+      );
+
+      if (investigation && investigation.action === 'reproduce') {
+        regressions += 1;
+      } else if (investigation && investigation.action === 'repair') {
+        regressions += 1;
         const actionKey = `${opts.shiftId}:${investigation.causeKey}`;
         const action = ledger.planAction(opts.shiftId, actionKey, jobId, 'repair');
         ledger.appendEvent(
@@ -205,7 +321,16 @@ export async function executeCrewShift(ledger: ShiftLedger, opts: ExecuteCrewOpt
           jobId,
           'investigator',
           'agent.handoff',
-          `causeKey=${investigation.causeKey} action=repair state=${action.state}`,
+          `engine=omega-core workflowRunId=${investigatorReceipt.workflowRunId} traceId=${caseRun.traceId} runtimeRunId=${investigatorReceipt.runtimeRunId} causeKey=${investigation.causeKey} action=repair state=${action.state}`,
+        );
+      } else if (investigation && investigation.action === 'defer') {
+        regressions += 1;
+        ledger.appendEvent(
+          opts.shiftId,
+          jobId,
+          'investigator',
+          'agent.handoff',
+          `engine=omega-core workflowRunId=${investigatorReceipt.workflowRunId} traceId=${caseRun.traceId} runtimeRunId=${investigatorReceipt.runtimeRunId} causeKey=${investigation.causeKey} action=defer (no automated edit permitted)`,
         );
       } else {
         ledger.appendEvent(
@@ -213,24 +338,55 @@ export async function executeCrewShift(ledger: ShiftLedger, opts: ExecuteCrewOpt
           jobId,
           'investigator',
           'agent.handoff',
-          `causeKey=${investigation.causeKey} action=defer (no automated edit permitted)`,
+          `engine=omega-core workflowRunId=${investigatorReceipt.workflowRunId} traceId=${caseRun.traceId} runtimeRunId=${investigatorReceipt.runtimeRunId} action=none`,
         );
       }
+
+      const rawVerifierOut = requireToolStepOutput(caseRun, 'verifier_tool');
+      const verdict = validateVerifierHandoff(rawVerifierOut);
+
+      const verifierAgentReceipt = extractOmegaReceipt(caseRun, 'verifier_agent', 'verifier', {
+        providerMode: omega.providerMode,
+        modelId: omega.modelId,
+        workflowId: caseWorkflow.id,
+      });
+
+      ledger.appendEvent(
+        opts.shiftId,
+        jobId,
+        'verifier',
+        'agent.handoff',
+        `engine=omega-core workflowRunId=${verifierAgentReceipt.workflowRunId} traceId=${caseRun.traceId} runtimeRunId=${verifierAgentReceipt.runtimeRunId} decision=${verdict.decision}`,
+      );
+
+      ledger.saveCheckpoint(opts.shiftId, jobId, 'decided', 'done', {
+        ...verdict,
+        workflowRunId: caseRun.id,
+        traceId: caseRun.traceId,
+        runtimeRunId: verifierAgentReceipt.runtimeRunId,
+      });
+
+      ledger.appendEvent(
+        opts.shiftId,
+        jobId,
+        'verifier',
+        'case.decided',
+        `decision=${verdict.decision} missing=${verdict.missingEvidence.join('|') || 'none'}`,
+      );
+
+      completed += 1;
+      opts.onCaseComplete?.(evaluated, i + 1, plan.orderedCaseIds.length);
+    } catch (err: any) {
+      ledger.appendEvent(
+        opts.shiftId,
+        jobId,
+        'agent',
+        'agent.failed',
+        `Case workflow failed for ${occurrenceId}: ${err.message}`,
+      );
+      throw err;
     }
-
-    const verdict = runVerifier(evaluated);
-    ledger.saveCheckpoint(opts.shiftId, jobId, 'decided', 'done', verdict);
-    ledger.appendEvent(
-      opts.shiftId,
-      jobId,
-      'verifier',
-      'case.decided',
-      `decision=${verdict.decision} missing=${verdict.missingEvidence.join('|') || 'none'}`,
-    );
-
-    completed += 1;
-    opts.onCaseComplete?.(evaluated, i + 1, plan.orderedCaseIds.length);
   }
 
-  return { completed, skipped, regressions };
+  return { completed, skipped, regressions, omegaWorkflowRunIds, checkpointPath };
 }
