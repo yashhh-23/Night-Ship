@@ -254,10 +254,10 @@ export function buildPlannerWorkflow(agents: any, tools: any) {
     steps: [
       inputStep('input'),
       toolStep('plan_tool', tools.planCatalog),
+      outputStep('final', { inputFrom: 'nodes.plan_tool.content' }),
       agentStep('planner_agent', agents.planner, {
-        input: 'Plan compatibility replay batch using upstream output: {{nodes.plan_tool}}',
+        input: 'Plan compatibility replay batch using upstream output: {{nodes.plan_tool.content}}',
       }),
-      outputStep('final', { inputFrom: 'nodes.plan_tool' }),
     ],
     edges: [
       workflowEdge('input', 'plan_tool'),
@@ -274,15 +274,15 @@ export function buildCaseWorkflow(agents: any, tools: any) {
     steps: [
       inputStep('input'),
       toolStep('replay_tool', tools.replayCase),
-      toolStep('investigator_tool', tools.investigateCase, { inputFrom: 'nodes.replay_tool' }),
+      toolStep('investigator_tool', tools.investigateCase, { inputFrom: 'nodes.replay_tool.content' }),
       agentStep('investigator_agent', agents.investigator, {
-        input: 'Investigate upstream replay result and triage: {{nodes.investigator_tool}}',
+        input: 'Investigate upstream replay result and triage: {{nodes.investigator_tool.content}}',
       }),
-      toolStep('verifier_tool', tools.verifyCase, { inputFrom: 'nodes.investigator_tool' }),
+      toolStep('verifier_tool', tools.verifyCase, { inputFrom: 'nodes.investigator_tool.content' }),
       agentStep('verifier_agent', agents.verifier, {
-        input: 'Verify upstream evidence and decision: {{nodes.verifier_tool}}',
+        input: 'Verify upstream evidence and decision: {{nodes.verifier_tool.content}}',
       }),
-      outputStep('final', { inputFrom: 'nodes.verifier_tool' }),
+      outputStep('final', { inputFrom: 'nodes.verifier_tool.content' }),
     ],
     edges: [
       workflowEdge('input', 'replay_tool'),

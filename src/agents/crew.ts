@@ -9,17 +9,7 @@
 import type { ReportCase, ScanKind } from '../../contracts/report.ts';
 import { defaultCatalog, evaluateScenario, type ReplayScenario } from '../replay/verifier.ts';
 import type { ShiftLedger } from '../workflows/ledger.ts';
-import {
-  createNightShipOmega,
-  buildPlannerWorkflow,
-  buildCaseWorkflow,
-  extractOmegaReceipt,
-  validatePlannerHandoff,
-  validateInvestigatorHandoff,
-  validateVerifierHandoff,
-  type OmegaProviderMode,
-  type OmegaCrewReceipt,
-} from './omega-runtime.ts';
+import { createNightShipOmega, OmegaExecutionError } from './omega-runtime.ts';
 import { join, dirname } from 'node:path';
 
 export interface PlannerHandoff {
@@ -28,17 +18,23 @@ export interface PlannerHandoff {
   unknowns: string[];
 }
 
-export function requireToolStepOutput(run: any, nodeId: string) {
-  const steps = run.steps ?? run.run?.steps ?? [];
-  const step = steps.find((s: any) => s.nodeId === nodeId || s.id === nodeId);
+export function requireToolStepOutput(run: any, nodeId: string): any {
+  const step = run.nodeResults?.[nodeId];
   if (!step || step.status !== 'succeeded') {
-    throw new OmegaExecutionError(`Required tool step ${nodeId} missing or did not succeed`);
+    throw new OmegaExecutionError(`Tool node ${nodeId} did not succeed (status: ${step?.status})`, { nodeId, step });
   }
-  const out = step.output !== undefined ? step.output : step.toolResult;
-  if (out === undefined) {
-    throw new OmegaExecutionError(`Required tool step ${nodeId} output is undefined`);
+  if (step.toolResult && step.toolResult.ok === false) {
+    throw new OmegaExecutionError(`Tool execution failed for ${nodeId}`, { nodeId, step });
   }
-  return out;
+  const content = step.toolResult && 'content' in step.toolResult
+    ? step.toolResult.content
+    : (step.output && typeof step.output === 'object' && 'content' in step.output
+      ? step.output.content
+      : step.output);
+  if (content === undefined) {
+    throw new OmegaExecutionError(`Tool node ${nodeId} produced undefined content`, { nodeId, step });
+  }
+  return content;
 }
 export interface InvestigatorHandoff {
   causeKey: string;
@@ -197,7 +193,6 @@ export async function executeCrewShift(ledger: ShiftLedger, opts: ExecuteCrewOpt
       {
         threadId: `${opts.shiftId}:b${batchIndex}:plan`,
         checkpointer: omega.checkpointer,
-        provider: opts.provider ?? omega.providerMode,
       },
     );
     omegaWorkflowRunIds.push(planRun.id);
@@ -273,7 +268,6 @@ export async function executeCrewShift(ledger: ShiftLedger, opts: ExecuteCrewOpt
         {
           threadId: `${opts.shiftId}:${jobId}`,
           checkpointer: omega.checkpointer,
-          provider: opts.provider ?? omega.providerMode,
         },
       );
       omegaWorkflowRunIds.push(caseRun.id);
