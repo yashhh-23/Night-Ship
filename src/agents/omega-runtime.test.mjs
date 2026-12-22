@@ -17,7 +17,7 @@ import {
   OmegaHandoffError,
 } from './omega-runtime.ts';
 import { executeCrewShift } from './crew.ts';
-import { defaultCatalog } from '../replay/verifier.ts';
+import { defaultCatalog, evaluateScenario } from '../replay/verifier.ts';
 
 test('1. Each required role genuinely executes through Omega with authentic workflowRunId, traceId, distinct runtimeRunId, and checkpoint JSON file', async () => {
   const tmp = mkdtempSync(join(tmpdir(), 'night-ship-omega-test-'));
@@ -154,16 +154,27 @@ test('4. Interrupted workflow resumes without repeating completed work', async (
     const ledger = new ShiftLedger(dbPath);
     const shiftId = 'shift-resume-test';
 
-    const res1 = await executeCrewShift(ledger, {
-      shiftId,
-      batchIndex: 1,
-      seed: 23,
-      omegaCheckpointPath: join(tmp, 'omega.json'),
+    ledger.initShift({
+      id: shiftId,
+      mode: 'normal',
+      status: 'active',
+      startedAt: new Date().toISOString(),
+      endedAt: null,
+      observedAt: new Date().toISOString(),
+      elapsedSeconds: 0,
+      operatorInterventions: 0,
+      baseSha: 'abc',
+      candidateSha: 'def',
+      patchSha: null,
+      repoSlug: 'test/repo',
+      rulesVersion: '1',
+      previewRequired: false,
     });
+    const evaluated = evaluateScenario(defaultCatalog(23)[0], true);
+    ledger.saveCase(shiftId, evaluated);
+    ledger.saveCheckpoint(shiftId, 'job-23-01-b1', 'decided', 'done', { caseId: 'b1-case-legacy-01' });
 
-    assert.equal(res1.completed, 4);
-    const cases1 = ledger.listCases(shiftId);
-    assert.equal(cases1.length, 4);
+    assert.equal(ledger.listCompletedCaseIds(shiftId).size, 1);
 
     const res2 = await executeCrewShift(ledger, {
       shiftId,
@@ -172,7 +183,7 @@ test('4. Interrupted workflow resumes without repeating completed work', async (
       omegaCheckpointPath: join(tmp, 'omega.json'),
     });
 
-    assert.equal(res2.completed, 3); // 3 remain or 3 completed/skipped logic check per prompt
+    assert.equal(res2.completed, 3);
     assert.equal(res2.skipped, 1);
     const cases2 = ledger.listCases(shiftId);
     assert.equal(cases2.length, 4);
