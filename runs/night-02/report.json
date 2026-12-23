@@ -1,0 +1,7255 @@
+{
+  "schemaVersion": 1,
+  "mode": "live",
+  "shift": {
+    "id": "night-02",
+    "status": "complete",
+    "startedAt": "2026-12-22T19:05:29.044Z",
+    "endedAt": "2026-12-23T01:35:34.599Z",
+    "observedAt": "2026-12-23T01:35:34.599Z",
+    "elapsedSeconds": 23405,
+    "operatorInterventions": 0,
+    "qualifying": true
+  },
+  "repo": {
+    "slug": "yashhh-23/Night-Ship",
+    "baseSha": "5a82640657551c0cc9596eeed4b57f55e2c8fe88",
+    "candidateSha": "5a82640657551c0cc9596eeed4b57f55e2c8fe88",
+    "patchSha": null,
+    "rulesVersion": "delivery-v1"
+  },
+  "cases": [
+    {
+      "id": "b1-case-conflict-04",
+      "jobId": "job-101-04-b1",
+      "seed": 101,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-10104",
+        "opId": "OP-10104",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-10104",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10104",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-10104",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b1-case-current-02",
+      "jobId": "job-101-02-b1",
+      "seed": 101,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-10102",
+        "opId": "OP-10102",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-10102",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10102",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b1-case-legacy-01",
+      "jobId": "job-101-01-b1",
+      "seed": 101,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-10101",
+        "opId": "OP-10101",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-10101",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10101",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-10101",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b1-case-retry-03",
+      "jobId": "job-101-03-b1",
+      "seed": 101,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-10103",
+        "opId": "OP-10103",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-10103",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10103",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b10-case-conflict-04",
+      "jobId": "job-110-04-b10",
+      "seed": 110,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-11004",
+        "opId": "OP-11004",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-11004",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11004",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-11004",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b10-case-current-02",
+      "jobId": "job-110-02-b10",
+      "seed": 110,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-11002",
+        "opId": "OP-11002",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-11002",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11002",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b10-case-legacy-01",
+      "jobId": "job-110-01-b10",
+      "seed": 110,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-11001",
+        "opId": "OP-11001",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-11001",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11001",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-11001",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b10-case-retry-03",
+      "jobId": "job-110-03-b10",
+      "seed": 110,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-11003",
+        "opId": "OP-11003",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-11003",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11003",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b11-case-conflict-04",
+      "jobId": "job-111-04-b11",
+      "seed": 111,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-11104",
+        "opId": "OP-11104",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-11104",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11104",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-11104",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b11-case-current-02",
+      "jobId": "job-111-02-b11",
+      "seed": 111,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-11102",
+        "opId": "OP-11102",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-11102",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11102",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b11-case-legacy-01",
+      "jobId": "job-111-01-b11",
+      "seed": 111,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-11101",
+        "opId": "OP-11101",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-11101",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11101",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-11101",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b11-case-retry-03",
+      "jobId": "job-111-03-b11",
+      "seed": 111,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-11103",
+        "opId": "OP-11103",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-11103",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11103",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b12-case-conflict-04",
+      "jobId": "job-112-04-b12",
+      "seed": 112,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-11204",
+        "opId": "OP-11204",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-11204",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11204",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-11204",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b12-case-current-02",
+      "jobId": "job-112-02-b12",
+      "seed": 112,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-11202",
+        "opId": "OP-11202",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-11202",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11202",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b12-case-legacy-01",
+      "jobId": "job-112-01-b12",
+      "seed": 112,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-11201",
+        "opId": "OP-11201",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-11201",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11201",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-11201",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b12-case-retry-03",
+      "jobId": "job-112-03-b12",
+      "seed": 112,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-11203",
+        "opId": "OP-11203",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-11203",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11203",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b13-case-conflict-04",
+      "jobId": "job-113-04-b13",
+      "seed": 113,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-11304",
+        "opId": "OP-11304",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-11304",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11304",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-11304",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b13-case-current-02",
+      "jobId": "job-113-02-b13",
+      "seed": 113,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-11302",
+        "opId": "OP-11302",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-11302",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11302",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b13-case-legacy-01",
+      "jobId": "job-113-01-b13",
+      "seed": 113,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-11301",
+        "opId": "OP-11301",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-11301",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11301",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-11301",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b13-case-retry-03",
+      "jobId": "job-113-03-b13",
+      "seed": 113,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-11303",
+        "opId": "OP-11303",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-11303",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11303",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b14-case-conflict-04",
+      "jobId": "job-114-04-b14",
+      "seed": 114,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-11404",
+        "opId": "OP-11404",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-11404",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11404",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-11404",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b14-case-current-02",
+      "jobId": "job-114-02-b14",
+      "seed": 114,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-11402",
+        "opId": "OP-11402",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-11402",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11402",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b14-case-legacy-01",
+      "jobId": "job-114-01-b14",
+      "seed": 114,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-11401",
+        "opId": "OP-11401",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-11401",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11401",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-11401",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b14-case-retry-03",
+      "jobId": "job-114-03-b14",
+      "seed": 114,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-11403",
+        "opId": "OP-11403",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-11403",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11403",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b15-case-conflict-04",
+      "jobId": "job-115-04-b15",
+      "seed": 115,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-11504",
+        "opId": "OP-11504",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-11504",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11504",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-11504",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b15-case-current-02",
+      "jobId": "job-115-02-b15",
+      "seed": 115,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-11502",
+        "opId": "OP-11502",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-11502",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11502",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b15-case-legacy-01",
+      "jobId": "job-115-01-b15",
+      "seed": 115,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-11501",
+        "opId": "OP-11501",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-11501",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11501",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-11501",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b15-case-retry-03",
+      "jobId": "job-115-03-b15",
+      "seed": 115,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-11503",
+        "opId": "OP-11503",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-11503",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11503",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b16-case-conflict-04",
+      "jobId": "job-116-04-b16",
+      "seed": 116,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-11604",
+        "opId": "OP-11604",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-11604",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11604",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-11604",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b16-case-current-02",
+      "jobId": "job-116-02-b16",
+      "seed": 116,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-11602",
+        "opId": "OP-11602",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-11602",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11602",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b16-case-legacy-01",
+      "jobId": "job-116-01-b16",
+      "seed": 116,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-11601",
+        "opId": "OP-11601",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-11601",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11601",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-11601",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b16-case-retry-03",
+      "jobId": "job-116-03-b16",
+      "seed": 116,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-11603",
+        "opId": "OP-11603",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-11603",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11603",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b17-case-conflict-04",
+      "jobId": "job-117-04-b17",
+      "seed": 117,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-11704",
+        "opId": "OP-11704",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-11704",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11704",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-11704",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b17-case-current-02",
+      "jobId": "job-117-02-b17",
+      "seed": 117,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-11702",
+        "opId": "OP-11702",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-11702",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11702",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b17-case-legacy-01",
+      "jobId": "job-117-01-b17",
+      "seed": 117,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-11701",
+        "opId": "OP-11701",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-11701",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11701",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-11701",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b17-case-retry-03",
+      "jobId": "job-117-03-b17",
+      "seed": 117,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-11703",
+        "opId": "OP-11703",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-11703",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11703",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b18-case-conflict-04",
+      "jobId": "job-118-04-b18",
+      "seed": 118,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-11804",
+        "opId": "OP-11804",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-11804",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11804",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-11804",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b18-case-current-02",
+      "jobId": "job-118-02-b18",
+      "seed": 118,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-11802",
+        "opId": "OP-11802",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-11802",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11802",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b18-case-legacy-01",
+      "jobId": "job-118-01-b18",
+      "seed": 118,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-11801",
+        "opId": "OP-11801",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-11801",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11801",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-11801",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b18-case-retry-03",
+      "jobId": "job-118-03-b18",
+      "seed": 118,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-11803",
+        "opId": "OP-11803",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-11803",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11803",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b19-case-conflict-04",
+      "jobId": "job-119-04-b19",
+      "seed": 119,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-11904",
+        "opId": "OP-11904",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-11904",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11904",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-11904",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b19-case-current-02",
+      "jobId": "job-119-02-b19",
+      "seed": 119,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-11902",
+        "opId": "OP-11902",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-11902",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11902",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b19-case-legacy-01",
+      "jobId": "job-119-01-b19",
+      "seed": 119,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-11901",
+        "opId": "OP-11901",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-11901",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11901",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-11901",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b19-case-retry-03",
+      "jobId": "job-119-03-b19",
+      "seed": 119,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-11903",
+        "opId": "OP-11903",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-11903",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-11903",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b2-case-conflict-04",
+      "jobId": "job-102-04-b2",
+      "seed": 102,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-10204",
+        "opId": "OP-10204",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-10204",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10204",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-10204",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b2-case-current-02",
+      "jobId": "job-102-02-b2",
+      "seed": 102,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-10202",
+        "opId": "OP-10202",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-10202",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10202",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b2-case-legacy-01",
+      "jobId": "job-102-01-b2",
+      "seed": 102,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-10201",
+        "opId": "OP-10201",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-10201",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10201",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-10201",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b2-case-retry-03",
+      "jobId": "job-102-03-b2",
+      "seed": 102,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-10203",
+        "opId": "OP-10203",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-10203",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10203",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b20-case-conflict-04",
+      "jobId": "job-120-04-b20",
+      "seed": 120,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-12004",
+        "opId": "OP-12004",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-12004",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12004",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-12004",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b20-case-current-02",
+      "jobId": "job-120-02-b20",
+      "seed": 120,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-12002",
+        "opId": "OP-12002",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-12002",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12002",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b20-case-legacy-01",
+      "jobId": "job-120-01-b20",
+      "seed": 120,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-12001",
+        "opId": "OP-12001",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-12001",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12001",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-12001",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b20-case-retry-03",
+      "jobId": "job-120-03-b20",
+      "seed": 120,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-12003",
+        "opId": "OP-12003",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-12003",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12003",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b21-case-conflict-04",
+      "jobId": "job-121-04-b21",
+      "seed": 121,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-12104",
+        "opId": "OP-12104",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-12104",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12104",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-12104",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b21-case-current-02",
+      "jobId": "job-121-02-b21",
+      "seed": 121,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-12102",
+        "opId": "OP-12102",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-12102",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12102",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b21-case-legacy-01",
+      "jobId": "job-121-01-b21",
+      "seed": 121,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-12101",
+        "opId": "OP-12101",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-12101",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12101",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-12101",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b21-case-retry-03",
+      "jobId": "job-121-03-b21",
+      "seed": 121,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-12103",
+        "opId": "OP-12103",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-12103",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12103",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b22-case-conflict-04",
+      "jobId": "job-122-04-b22",
+      "seed": 122,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-12204",
+        "opId": "OP-12204",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-12204",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12204",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-12204",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b22-case-current-02",
+      "jobId": "job-122-02-b22",
+      "seed": 122,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-12202",
+        "opId": "OP-12202",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-12202",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12202",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b22-case-legacy-01",
+      "jobId": "job-122-01-b22",
+      "seed": 122,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-12201",
+        "opId": "OP-12201",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-12201",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12201",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-12201",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b22-case-retry-03",
+      "jobId": "job-122-03-b22",
+      "seed": 122,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-12203",
+        "opId": "OP-12203",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-12203",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12203",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b23-case-conflict-04",
+      "jobId": "job-123-04-b23",
+      "seed": 123,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-12304",
+        "opId": "OP-12304",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-12304",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12304",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-12304",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b23-case-current-02",
+      "jobId": "job-123-02-b23",
+      "seed": 123,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-12302",
+        "opId": "OP-12302",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-12302",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12302",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b23-case-legacy-01",
+      "jobId": "job-123-01-b23",
+      "seed": 123,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-12301",
+        "opId": "OP-12301",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-12301",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12301",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-12301",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b23-case-retry-03",
+      "jobId": "job-123-03-b23",
+      "seed": 123,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-12303",
+        "opId": "OP-12303",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-12303",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12303",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b24-case-conflict-04",
+      "jobId": "job-124-04-b24",
+      "seed": 124,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-12404",
+        "opId": "OP-12404",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-12404",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12404",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-12404",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b24-case-current-02",
+      "jobId": "job-124-02-b24",
+      "seed": 124,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-12402",
+        "opId": "OP-12402",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-12402",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12402",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b24-case-legacy-01",
+      "jobId": "job-124-01-b24",
+      "seed": 124,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-12401",
+        "opId": "OP-12401",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-12401",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12401",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-12401",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b24-case-retry-03",
+      "jobId": "job-124-03-b24",
+      "seed": 124,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-12403",
+        "opId": "OP-12403",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-12403",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12403",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b25-case-conflict-04",
+      "jobId": "job-125-04-b25",
+      "seed": 125,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-12504",
+        "opId": "OP-12504",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-12504",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12504",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-12504",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b25-case-current-02",
+      "jobId": "job-125-02-b25",
+      "seed": 125,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-12502",
+        "opId": "OP-12502",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-12502",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12502",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b25-case-legacy-01",
+      "jobId": "job-125-01-b25",
+      "seed": 125,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-12501",
+        "opId": "OP-12501",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-12501",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12501",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-12501",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b25-case-retry-03",
+      "jobId": "job-125-03-b25",
+      "seed": 125,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-12503",
+        "opId": "OP-12503",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-12503",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12503",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b26-case-conflict-04",
+      "jobId": "job-126-04-b26",
+      "seed": 126,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-12604",
+        "opId": "OP-12604",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-12604",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12604",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-12604",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b26-case-current-02",
+      "jobId": "job-126-02-b26",
+      "seed": 126,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-12602",
+        "opId": "OP-12602",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-12602",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12602",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b26-case-legacy-01",
+      "jobId": "job-126-01-b26",
+      "seed": 126,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-12601",
+        "opId": "OP-12601",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-12601",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12601",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-12601",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b26-case-retry-03",
+      "jobId": "job-126-03-b26",
+      "seed": 126,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-12603",
+        "opId": "OP-12603",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-12603",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12603",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b27-case-conflict-04",
+      "jobId": "job-127-04-b27",
+      "seed": 127,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-12704",
+        "opId": "OP-12704",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-12704",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12704",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-12704",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b27-case-current-02",
+      "jobId": "job-127-02-b27",
+      "seed": 127,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-12702",
+        "opId": "OP-12702",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-12702",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12702",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b27-case-legacy-01",
+      "jobId": "job-127-01-b27",
+      "seed": 127,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-12701",
+        "opId": "OP-12701",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-12701",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12701",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-12701",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b27-case-retry-03",
+      "jobId": "job-127-03-b27",
+      "seed": 127,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-12703",
+        "opId": "OP-12703",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-12703",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12703",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b28-case-conflict-04",
+      "jobId": "job-128-04-b28",
+      "seed": 128,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-12804",
+        "opId": "OP-12804",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-12804",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12804",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-12804",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b28-case-current-02",
+      "jobId": "job-128-02-b28",
+      "seed": 128,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-12802",
+        "opId": "OP-12802",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-12802",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12802",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b28-case-legacy-01",
+      "jobId": "job-128-01-b28",
+      "seed": 128,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-12801",
+        "opId": "OP-12801",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-12801",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12801",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-12801",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b28-case-retry-03",
+      "jobId": "job-128-03-b28",
+      "seed": 128,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-12803",
+        "opId": "OP-12803",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-12803",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12803",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b29-case-conflict-04",
+      "jobId": "job-129-04-b29",
+      "seed": 129,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-12904",
+        "opId": "OP-12904",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-12904",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12904",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-12904",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b29-case-current-02",
+      "jobId": "job-129-02-b29",
+      "seed": 129,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-12902",
+        "opId": "OP-12902",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-12902",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12902",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b29-case-legacy-01",
+      "jobId": "job-129-01-b29",
+      "seed": 129,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-12901",
+        "opId": "OP-12901",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-12901",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12901",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-12901",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b29-case-retry-03",
+      "jobId": "job-129-03-b29",
+      "seed": 129,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-12903",
+        "opId": "OP-12903",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-12903",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-12903",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b3-case-conflict-04",
+      "jobId": "job-103-04-b3",
+      "seed": 103,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-10304",
+        "opId": "OP-10304",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-10304",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10304",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-10304",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b3-case-current-02",
+      "jobId": "job-103-02-b3",
+      "seed": 103,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-10302",
+        "opId": "OP-10302",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-10302",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10302",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b3-case-legacy-01",
+      "jobId": "job-103-01-b3",
+      "seed": 103,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-10301",
+        "opId": "OP-10301",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-10301",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10301",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-10301",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b3-case-retry-03",
+      "jobId": "job-103-03-b3",
+      "seed": 103,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-10303",
+        "opId": "OP-10303",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-10303",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10303",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b30-case-conflict-04",
+      "jobId": "job-130-04-b30",
+      "seed": 130,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-13004",
+        "opId": "OP-13004",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-13004",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13004",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-13004",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b30-case-current-02",
+      "jobId": "job-130-02-b30",
+      "seed": 130,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-13002",
+        "opId": "OP-13002",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-13002",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13002",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b30-case-legacy-01",
+      "jobId": "job-130-01-b30",
+      "seed": 130,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-13001",
+        "opId": "OP-13001",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-13001",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13001",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-13001",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b30-case-retry-03",
+      "jobId": "job-130-03-b30",
+      "seed": 130,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-13003",
+        "opId": "OP-13003",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-13003",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13003",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b31-case-conflict-04",
+      "jobId": "job-131-04-b31",
+      "seed": 131,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-13104",
+        "opId": "OP-13104",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-13104",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13104",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-13104",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b31-case-current-02",
+      "jobId": "job-131-02-b31",
+      "seed": 131,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-13102",
+        "opId": "OP-13102",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-13102",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13102",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b31-case-legacy-01",
+      "jobId": "job-131-01-b31",
+      "seed": 131,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-13101",
+        "opId": "OP-13101",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-13101",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13101",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-13101",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b31-case-retry-03",
+      "jobId": "job-131-03-b31",
+      "seed": 131,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-13103",
+        "opId": "OP-13103",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-13103",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13103",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b32-case-conflict-04",
+      "jobId": "job-132-04-b32",
+      "seed": 132,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-13204",
+        "opId": "OP-13204",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-13204",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13204",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-13204",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b32-case-current-02",
+      "jobId": "job-132-02-b32",
+      "seed": 132,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-13202",
+        "opId": "OP-13202",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-13202",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13202",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b32-case-legacy-01",
+      "jobId": "job-132-01-b32",
+      "seed": 132,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-13201",
+        "opId": "OP-13201",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-13201",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13201",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-13201",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b32-case-retry-03",
+      "jobId": "job-132-03-b32",
+      "seed": 132,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-13203",
+        "opId": "OP-13203",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-13203",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13203",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b33-case-conflict-04",
+      "jobId": "job-133-04-b33",
+      "seed": 133,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-13304",
+        "opId": "OP-13304",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-13304",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13304",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-13304",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b33-case-current-02",
+      "jobId": "job-133-02-b33",
+      "seed": 133,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-13302",
+        "opId": "OP-13302",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-13302",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13302",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b33-case-legacy-01",
+      "jobId": "job-133-01-b33",
+      "seed": 133,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-13301",
+        "opId": "OP-13301",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-13301",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13301",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-13301",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b33-case-retry-03",
+      "jobId": "job-133-03-b33",
+      "seed": 133,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-13303",
+        "opId": "OP-13303",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-13303",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13303",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b34-case-conflict-04",
+      "jobId": "job-134-04-b34",
+      "seed": 134,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-13404",
+        "opId": "OP-13404",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-13404",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13404",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-13404",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b34-case-current-02",
+      "jobId": "job-134-02-b34",
+      "seed": 134,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-13402",
+        "opId": "OP-13402",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-13402",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13402",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b34-case-legacy-01",
+      "jobId": "job-134-01-b34",
+      "seed": 134,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-13401",
+        "opId": "OP-13401",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-13401",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13401",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-13401",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b34-case-retry-03",
+      "jobId": "job-134-03-b34",
+      "seed": 134,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-13403",
+        "opId": "OP-13403",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-13403",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13403",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b35-case-conflict-04",
+      "jobId": "job-135-04-b35",
+      "seed": 135,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-13504",
+        "opId": "OP-13504",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-13504",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13504",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-13504",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b35-case-current-02",
+      "jobId": "job-135-02-b35",
+      "seed": 135,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-13502",
+        "opId": "OP-13502",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-13502",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13502",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b35-case-legacy-01",
+      "jobId": "job-135-01-b35",
+      "seed": 135,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-13501",
+        "opId": "OP-13501",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-13501",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13501",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-13501",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b35-case-retry-03",
+      "jobId": "job-135-03-b35",
+      "seed": 135,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-13503",
+        "opId": "OP-13503",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-13503",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13503",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b36-case-conflict-04",
+      "jobId": "job-136-04-b36",
+      "seed": 136,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-13604",
+        "opId": "OP-13604",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-13604",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13604",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-13604",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b36-case-current-02",
+      "jobId": "job-136-02-b36",
+      "seed": 136,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-13602",
+        "opId": "OP-13602",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-13602",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13602",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b36-case-legacy-01",
+      "jobId": "job-136-01-b36",
+      "seed": 136,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-13601",
+        "opId": "OP-13601",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-13601",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13601",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-13601",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b36-case-retry-03",
+      "jobId": "job-136-03-b36",
+      "seed": 136,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-13603",
+        "opId": "OP-13603",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-13603",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13603",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b37-case-conflict-04",
+      "jobId": "job-137-04-b37",
+      "seed": 137,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-13704",
+        "opId": "OP-13704",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-13704",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13704",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-13704",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b37-case-current-02",
+      "jobId": "job-137-02-b37",
+      "seed": 137,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-13702",
+        "opId": "OP-13702",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-13702",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13702",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b37-case-legacy-01",
+      "jobId": "job-137-01-b37",
+      "seed": 137,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-13701",
+        "opId": "OP-13701",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-13701",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13701",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-13701",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b37-case-retry-03",
+      "jobId": "job-137-03-b37",
+      "seed": 137,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-13703",
+        "opId": "OP-13703",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-13703",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13703",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b38-case-conflict-04",
+      "jobId": "job-138-04-b38",
+      "seed": 138,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-13804",
+        "opId": "OP-13804",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-13804",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13804",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-13804",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b38-case-current-02",
+      "jobId": "job-138-02-b38",
+      "seed": 138,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-13802",
+        "opId": "OP-13802",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-13802",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13802",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b38-case-legacy-01",
+      "jobId": "job-138-01-b38",
+      "seed": 138,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-13801",
+        "opId": "OP-13801",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-13801",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13801",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-13801",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b38-case-retry-03",
+      "jobId": "job-138-03-b38",
+      "seed": 138,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-13803",
+        "opId": "OP-13803",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-13803",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13803",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b39-case-conflict-04",
+      "jobId": "job-139-04-b39",
+      "seed": 139,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-13904",
+        "opId": "OP-13904",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-13904",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13904",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-13904",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b39-case-current-02",
+      "jobId": "job-139-02-b39",
+      "seed": 139,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-13902",
+        "opId": "OP-13902",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-13902",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13902",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b39-case-legacy-01",
+      "jobId": "job-139-01-b39",
+      "seed": 139,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-13901",
+        "opId": "OP-13901",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-13901",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13901",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-13901",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b39-case-retry-03",
+      "jobId": "job-139-03-b39",
+      "seed": 139,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-13903",
+        "opId": "OP-13903",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-13903",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-13903",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b4-case-conflict-04",
+      "jobId": "job-104-04-b4",
+      "seed": 104,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-10404",
+        "opId": "OP-10404",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-10404",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10404",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-10404",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b4-case-current-02",
+      "jobId": "job-104-02-b4",
+      "seed": 104,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-10402",
+        "opId": "OP-10402",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-10402",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10402",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b4-case-legacy-01",
+      "jobId": "job-104-01-b4",
+      "seed": 104,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-10401",
+        "opId": "OP-10401",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-10401",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10401",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-10401",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b4-case-retry-03",
+      "jobId": "job-104-03-b4",
+      "seed": 104,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-10403",
+        "opId": "OP-10403",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-10403",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10403",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b40-case-conflict-04",
+      "jobId": "job-140-04-b40",
+      "seed": 140,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-14004",
+        "opId": "OP-14004",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-14004",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-14004",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-14004",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b40-case-current-02",
+      "jobId": "job-140-02-b40",
+      "seed": 140,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-14002",
+        "opId": "OP-14002",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-14002",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-14002",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b40-case-legacy-01",
+      "jobId": "job-140-01-b40",
+      "seed": 140,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-14001",
+        "opId": "OP-14001",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-14001",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-14001",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-14001",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b40-case-retry-03",
+      "jobId": "job-140-03-b40",
+      "seed": 140,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-14003",
+        "opId": "OP-14003",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-14003",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-14003",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b5-case-conflict-04",
+      "jobId": "job-105-04-b5",
+      "seed": 105,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-10504",
+        "opId": "OP-10504",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-10504",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10504",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-10504",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b5-case-current-02",
+      "jobId": "job-105-02-b5",
+      "seed": 105,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-10502",
+        "opId": "OP-10502",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-10502",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10502",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b5-case-legacy-01",
+      "jobId": "job-105-01-b5",
+      "seed": 105,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-10501",
+        "opId": "OP-10501",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-10501",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10501",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-10501",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b5-case-retry-03",
+      "jobId": "job-105-03-b5",
+      "seed": 105,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-10503",
+        "opId": "OP-10503",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-10503",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10503",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b6-case-conflict-04",
+      "jobId": "job-106-04-b6",
+      "seed": 106,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-10604",
+        "opId": "OP-10604",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-10604",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10604",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-10604",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b6-case-current-02",
+      "jobId": "job-106-02-b6",
+      "seed": 106,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-10602",
+        "opId": "OP-10602",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-10602",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10602",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b6-case-legacy-01",
+      "jobId": "job-106-01-b6",
+      "seed": 106,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-10601",
+        "opId": "OP-10601",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-10601",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10601",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-10601",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b6-case-retry-03",
+      "jobId": "job-106-03-b6",
+      "seed": 106,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-10603",
+        "opId": "OP-10603",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-10603",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10603",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b7-case-conflict-04",
+      "jobId": "job-107-04-b7",
+      "seed": 107,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-10704",
+        "opId": "OP-10704",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-10704",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10704",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-10704",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b7-case-current-02",
+      "jobId": "job-107-02-b7",
+      "seed": 107,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-10702",
+        "opId": "OP-10702",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-10702",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10702",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b7-case-legacy-01",
+      "jobId": "job-107-01-b7",
+      "seed": 107,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-10701",
+        "opId": "OP-10701",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-10701",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10701",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-10701",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b7-case-retry-03",
+      "jobId": "job-107-03-b7",
+      "seed": 107,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-10703",
+        "opId": "OP-10703",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-10703",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10703",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b8-case-conflict-04",
+      "jobId": "job-108-04-b8",
+      "seed": 108,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-10804",
+        "opId": "OP-10804",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-10804",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10804",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-10804",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b8-case-current-02",
+      "jobId": "job-108-02-b8",
+      "seed": 108,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-10802",
+        "opId": "OP-10802",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-10802",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10802",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b8-case-legacy-01",
+      "jobId": "job-108-01-b8",
+      "seed": 108,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-10801",
+        "opId": "OP-10801",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-10801",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10801",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-10801",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b8-case-retry-03",
+      "jobId": "job-108-03-b8",
+      "seed": 108,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-10803",
+        "opId": "OP-10803",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-10803",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10803",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b9-case-conflict-04",
+      "jobId": "job-109-04-b9",
+      "seed": 109,
+      "scan": "conflict",
+      "intent": {
+        "orderId": "ORD-10904",
+        "opId": "OP-10904",
+        "units": 0,
+        "effects": 0,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 422,
+        "orderId": "ORD-10904",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10904",
+        "units": 5,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 422,
+        "orderId": "ORD-10904",
+        "units": 0,
+        "effects": 0,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Send conflicting quantity and unitsDelivered",
+        "Expect explicit 422 rejection",
+        "Assert zero effects"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b9-case-current-02",
+      "jobId": "job-109-02-b9",
+      "seed": 109,
+      "scan": "current",
+      "intent": {
+        "orderId": "ORD-10902",
+        "opId": "OP-10902",
+        "units": 37,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-10902",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10902",
+        "units": 37,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Send current V2 payload (unitsDelivered=37)",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b9-case-legacy-01",
+      "jobId": "job-109-01-b9",
+      "seed": 109,
+      "scan": "legacy",
+      "intent": {
+        "orderId": "ORD-10901",
+        "opId": "OP-10901",
+        "units": 12,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-10901",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10901",
+        "units": 1,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "fail"
+      },
+      "patch": {
+        "http": 200,
+        "orderId": "ORD-10901",
+        "units": 12,
+        "effects": 1,
+        "attempts": 1,
+        "outcome": "pass"
+      },
+      "finding": "regression",
+      "decision": "hold",
+      "reason": "Regression confirmed; built-in reference fixture passed (not a generated repair). Awaiting authorized Tirion patch and exact-SHA CI/Sonar checks.",
+      "replay": [
+        "Queue legacy V1 delivery (quantity=12)",
+        "Reconnect to candidate",
+        "Read committed row from fresh connection"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "b9-case-retry-03",
+      "jobId": "job-109-03-b9",
+      "seed": 109,
+      "scan": "retry",
+      "intent": {
+        "orderId": "ORD-10903",
+        "opId": "OP-10903",
+        "units": 15,
+        "effects": 1,
+        "action": "deliver"
+      },
+      "baseline": {
+        "http": 200,
+        "orderId": "ORD-10903",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "candidate": {
+        "http": 200,
+        "orderId": "ORD-10903",
+        "units": 15,
+        "effects": 1,
+        "attempts": 2,
+        "outcome": "pass"
+      },
+      "patch": null,
+      "finding": "clean",
+      "decision": "clear",
+      "reason": "Candidate preserved all checked invariants with fresh read verification.",
+      "replay": [
+        "Commit delivery",
+        "Simulate lost acknowledgement",
+        "Retry same opId",
+        "Assert single effect"
+      ],
+      "evidence": []
+    }
+  ],
+  "checks": {
+    "main": {
+      "state": "pass",
+      "sha": "5a82640657551c0cc9596eeed4b57f55e2c8fe88",
+      "url": "https://sonarcloud.io/project/overview?id=yashhh-23_Night-Ship"
+    },
+    "sonar": {
+      "state": "unknown",
+      "sha": null,
+      "url": "https://sonarcloud.io/project/overview?id=yashhh-23_Night-Ship"
+    },
+    "ci": {
+      "state": "pass",
+      "sha": "5a82640657551c0cc9596eeed4b57f55e2c8fe88",
+      "url": "https://github.com/yashhh-23/Night-Ship/runs/157932036532"
+    },
+    "preview": {
+      "state": "unavailable",
+      "sha": null,
+      "url": null
+    }
+  },
+  "previewRequired": false,
+  "links": {
+    "pr": null,
+    "log": "https://github.com/yashhh-23/Night-Ship/blob/main/runs/night-02/events.jsonl",
+    "sonarProject": "https://sonarcloud.io/project/overview?id=yashhh-23_Night-Ship"
+  },
+  "events": [
+    {
+      "seq": 873,
+      "at": "2026-12-23T01:17:22.184Z",
+      "jobId": "job-138-04-b38",
+      "actor": "verifier",
+      "kind": "agent.handoff",
+      "detail": "engine=omega-core workflowRunId=workflow_run_8e230882-7e98-4ed2-8c80-bdf05dc3f0f9 traceId=trace_4f6007cc-9644-412b-bff6-5b7ee13b0c9f runtimeRunId=run_29814501-a759-4007-bdc1-dacd13843ab3 decision=hold"
+    },
+    {
+      "seq": 874,
+      "at": "2026-12-23T01:17:22.187Z",
+      "jobId": "job-138-04-b38",
+      "actor": "verifier",
+      "kind": "case.decided",
+      "detail": "decision=hold missing=sonar_patch_gate|ci_patch_check"
+    },
+    {
+      "seq": 875,
+      "at": "2026-12-23T01:17:23.530Z",
+      "jobId": "batch-38",
+      "actor": "verifier",
+      "kind": "gate.observed",
+      "detail": "sonar_main=pass sha=5a82640657551c0cc9596eeed4b57f55e2c8fe88"
+    },
+    {
+      "seq": 876,
+      "at": "2026-12-23T01:27:23.594Z",
+      "jobId": "batch-39",
+      "actor": "planner",
+      "kind": "agent.handoff",
+      "detail": "Starting batch 39 with seed=139"
+    },
+    {
+      "seq": 877,
+      "at": "2026-12-23T01:27:24.558Z",
+      "jobId": "job-139-b39-plan",
+      "actor": "planner",
+      "kind": "agent.handoff",
+      "detail": "engine=omega-core workflowRunId=workflow_run_3cb72038-d992-4c82-8849-f591635c14c9 traceId=trace_aeb75214-9fac-490e-82e0-a3e579cde0ae runtimeRunId=run_cc57b7b3-0898-4eaf-9a97-3a4ce26405d3 checkpoints=5 batch=39 seed=139 planned=4"
+    },
+    {
+      "seq": 878,
+      "at": "2026-12-23T01:27:24.561Z",
+      "jobId": "job-139-01-b39",
+      "actor": "worker",
+      "kind": "case.started",
+      "detail": "batch=39 case=b39-case-legacy-01 scan=legacy"
+    },
+    {
+      "seq": 879,
+      "at": "2026-12-23T01:27:25.435Z",
+      "jobId": "job-139-01-b39",
+      "actor": "verifier",
+      "kind": "case.compared",
+      "detail": "scan=legacy finding=regression units=1"
+    },
+    {
+      "seq": 880,
+      "at": "2026-12-23T01:27:25.436Z",
+      "jobId": "job-139-01-b39",
+      "actor": "investigator",
+      "kind": "agent.handoff",
+      "detail": "engine=omega-core workflowRunId=workflow_run_db8c18cb-c193-475d-b6fe-3da4b13ba8d6 traceId=trace_f88615cd-d525-4e49-ba21-746e23bb331b runtimeRunId=run_21781c01-f8e7-4e97-896c-aa0ee4800454 causeKey=v1-quantity-default-mismatch action=repair state=planned"
+    },
+    {
+      "seq": 881,
+      "at": "2026-12-23T01:27:25.437Z",
+      "jobId": "job-139-01-b39",
+      "actor": "verifier",
+      "kind": "agent.handoff",
+      "detail": "engine=omega-core workflowRunId=workflow_run_db8c18cb-c193-475d-b6fe-3da4b13ba8d6 traceId=trace_f88615cd-d525-4e49-ba21-746e23bb331b runtimeRunId=run_a04b040c-2a78-438d-b66c-41042ff2231b decision=hold"
+    },
+    {
+      "seq": 882,
+      "at": "2026-12-23T01:27:25.439Z",
+      "jobId": "job-139-01-b39",
+      "actor": "verifier",
+      "kind": "case.decided",
+      "detail": "decision=hold missing=sonar_patch_gate|ci_patch_check"
+    },
+    {
+      "seq": 883,
+      "at": "2026-12-23T01:27:25.440Z",
+      "jobId": "job-139-02-b39",
+      "actor": "worker",
+      "kind": "case.started",
+      "detail": "batch=39 case=b39-case-current-02 scan=current"
+    },
+    {
+      "seq": 884,
+      "at": "2026-12-23T01:27:26.525Z",
+      "jobId": "job-139-02-b39",
+      "actor": "verifier",
+      "kind": "case.compared",
+      "detail": "scan=current finding=clean units=37"
+    },
+    {
+      "seq": 885,
+      "at": "2026-12-23T01:27:26.526Z",
+      "jobId": "job-139-02-b39",
+      "actor": "investigator",
+      "kind": "agent.handoff",
+      "detail": "engine=omega-core workflowRunId=workflow_run_64e04db3-0597-41e3-ae65-641ec79fdbe4 traceId=trace_75477274-4a48-401a-bd27-9ac175330dca runtimeRunId=run_6514a740-775d-4642-b5b2-50f70965577f action=none"
+    },
+    {
+      "seq": 886,
+      "at": "2026-12-23T01:27:26.528Z",
+      "jobId": "job-139-02-b39",
+      "actor": "verifier",
+      "kind": "agent.handoff",
+      "detail": "engine=omega-core workflowRunId=workflow_run_64e04db3-0597-41e3-ae65-641ec79fdbe4 traceId=trace_75477274-4a48-401a-bd27-9ac175330dca runtimeRunId=run_a70cfb73-3db4-488c-8589-3c31936f58f7 decision=clear"
+    },
+    {
+      "seq": 887,
+      "at": "2026-12-23T01:27:26.530Z",
+      "jobId": "job-139-02-b39",
+      "actor": "verifier",
+      "kind": "case.decided",
+      "detail": "decision=clear missing=none"
+    },
+    {
+      "seq": 888,
+      "at": "2026-12-23T01:27:26.531Z",
+      "jobId": "job-139-03-b39",
+      "actor": "worker",
+      "kind": "case.started",
+      "detail": "batch=39 case=b39-case-retry-03 scan=retry"
+    },
+    {
+      "seq": 889,
+      "at": "2026-12-23T01:27:27.438Z",
+      "jobId": "job-139-03-b39",
+      "actor": "verifier",
+      "kind": "case.compared",
+      "detail": "scan=retry finding=clean units=15"
+    },
+    {
+      "seq": 890,
+      "at": "2026-12-23T01:27:27.439Z",
+      "jobId": "job-139-03-b39",
+      "actor": "investigator",
+      "kind": "agent.handoff",
+      "detail": "engine=omega-core workflowRunId=workflow_run_6d9caec1-68e0-4b28-aad1-4b9ff2bd857a traceId=trace_244b0f03-98c6-48a5-ab9b-dd622aea6f27 runtimeRunId=run_02e958ca-ca33-4f9e-8837-40c2bee95972 action=none"
+    },
+    {
+      "seq": 891,
+      "at": "2026-12-23T01:27:27.440Z",
+      "jobId": "job-139-03-b39",
+      "actor": "verifier",
+      "kind": "agent.handoff",
+      "detail": "engine=omega-core workflowRunId=workflow_run_6d9caec1-68e0-4b28-aad1-4b9ff2bd857a traceId=trace_244b0f03-98c6-48a5-ab9b-dd622aea6f27 runtimeRunId=run_d2b94023-c94c-4569-af3c-f1df3d1ab336 decision=clear"
+    },
+    {
+      "seq": 892,
+      "at": "2026-12-23T01:27:27.443Z",
+      "jobId": "job-139-03-b39",
+      "actor": "verifier",
+      "kind": "case.decided",
+      "detail": "decision=clear missing=none"
+    },
+    {
+      "seq": 893,
+      "at": "2026-12-23T01:27:27.444Z",
+      "jobId": "job-139-04-b39",
+      "actor": "worker",
+      "kind": "case.started",
+      "detail": "batch=39 case=b39-case-conflict-04 scan=conflict"
+    },
+    {
+      "seq": 894,
+      "at": "2026-12-23T01:27:28.489Z",
+      "jobId": "job-139-04-b39",
+      "actor": "verifier",
+      "kind": "case.compared",
+      "detail": "scan=conflict finding=regression units=5"
+    },
+    {
+      "seq": 895,
+      "at": "2026-12-23T01:27:28.490Z",
+      "jobId": "job-139-04-b39",
+      "actor": "investigator",
+      "kind": "agent.handoff",
+      "detail": "engine=omega-core workflowRunId=workflow_run_621cd2d9-77b2-412b-9883-59b6e80c8099 traceId=trace_6ed3764e-7296-4b30-b574-a16bb3c88e64 runtimeRunId=run_4aadf75d-ebc2-40d0-81cc-6a30bdd03468 causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"
+    },
+    {
+      "seq": 896,
+      "at": "2026-12-23T01:27:28.491Z",
+      "jobId": "job-139-04-b39",
+      "actor": "verifier",
+      "kind": "agent.handoff",
+      "detail": "engine=omega-core workflowRunId=workflow_run_621cd2d9-77b2-412b-9883-59b6e80c8099 traceId=trace_6ed3764e-7296-4b30-b574-a16bb3c88e64 runtimeRunId=run_4c9b05c2-4b90-42c8-bbc8-eede9923b69d decision=hold"
+    },
+    {
+      "seq": 897,
+      "at": "2026-12-23T01:27:28.493Z",
+      "jobId": "job-139-04-b39",
+      "actor": "verifier",
+      "kind": "case.decided",
+      "detail": "decision=hold missing=sonar_patch_gate|ci_patch_check"
+    },
+    {
+      "seq": 898,
+      "at": "2026-12-23T01:27:29.797Z",
+      "jobId": "batch-39",
+      "actor": "verifier",
+      "kind": "gate.observed",
+      "detail": "sonar_main=pass sha=5a82640657551c0cc9596eeed4b57f55e2c8fe88"
+    },
+    {
+      "seq": 899,
+      "at": "2026-12-23T01:35:29.065Z",
+      "jobId": "batch-40",
+      "actor": "planner",
+      "kind": "agent.handoff",
+      "detail": "Starting batch 40 with seed=140"
+    },
+    {
+      "seq": 900,
+      "at": "2026-12-23T01:35:29.919Z",
+      "jobId": "job-140-b40-plan",
+      "actor": "planner",
+      "kind": "agent.handoff",
+      "detail": "engine=omega-core workflowRunId=workflow_run_85fd679b-81ee-4e25-8fc0-84325ca1ad19 traceId=trace_d750c8ed-c514-4ef4-bc14-08f6a1ac129a runtimeRunId=run_f5cd4e6d-b574-47f5-9746-5f5114efaa82 checkpoints=5 batch=40 seed=140 planned=4"
+    },
+    {
+      "seq": 901,
+      "at": "2026-12-23T01:35:29.920Z",
+      "jobId": "job-140-01-b40",
+      "actor": "worker",
+      "kind": "case.started",
+      "detail": "batch=40 case=b40-case-legacy-01 scan=legacy"
+    },
+    {
+      "seq": 902,
+      "at": "2026-12-23T01:35:30.792Z",
+      "jobId": "job-140-01-b40",
+      "actor": "verifier",
+      "kind": "case.compared",
+      "detail": "scan=legacy finding=regression units=1"
+    },
+    {
+      "seq": 903,
+      "at": "2026-12-23T01:35:30.793Z",
+      "jobId": "job-140-01-b40",
+      "actor": "investigator",
+      "kind": "agent.handoff",
+      "detail": "engine=omega-core workflowRunId=workflow_run_1045bd77-973d-49e0-b029-32ca28586d1b traceId=trace_8f6c21fd-7a96-4909-a697-251017297bf5 runtimeRunId=run_16f3e82d-4b98-4974-ace2-570a2b1837c3 causeKey=v1-quantity-default-mismatch action=repair state=planned"
+    },
+    {
+      "seq": 904,
+      "at": "2026-12-23T01:35:30.795Z",
+      "jobId": "job-140-01-b40",
+      "actor": "verifier",
+      "kind": "agent.handoff",
+      "detail": "engine=omega-core workflowRunId=workflow_run_1045bd77-973d-49e0-b029-32ca28586d1b traceId=trace_8f6c21fd-7a96-4909-a697-251017297bf5 runtimeRunId=run_34ddbbb5-5f0f-4c0f-a910-9c12f9646710 decision=hold"
+    },
+    {
+      "seq": 905,
+      "at": "2026-12-23T01:35:30.796Z",
+      "jobId": "job-140-01-b40",
+      "actor": "verifier",
+      "kind": "case.decided",
+      "detail": "decision=hold missing=sonar_patch_gate|ci_patch_check"
+    },
+    {
+      "seq": 906,
+      "at": "2026-12-23T01:35:30.797Z",
+      "jobId": "job-140-02-b40",
+      "actor": "worker",
+      "kind": "case.started",
+      "detail": "batch=40 case=b40-case-current-02 scan=current"
+    },
+    {
+      "seq": 907,
+      "at": "2026-12-23T01:35:31.505Z",
+      "jobId": "job-140-02-b40",
+      "actor": "verifier",
+      "kind": "case.compared",
+      "detail": "scan=current finding=clean units=37"
+    },
+    {
+      "seq": 908,
+      "at": "2026-12-23T01:35:31.506Z",
+      "jobId": "job-140-02-b40",
+      "actor": "investigator",
+      "kind": "agent.handoff",
+      "detail": "engine=omega-core workflowRunId=workflow_run_e1b5bdc9-7708-46da-b889-c725aa275740 traceId=trace_61fd5ecd-8509-4f8f-b367-2e28bc5e65db runtimeRunId=run_89708f59-c858-4ba3-a281-d8955c35b335 action=none"
+    },
+    {
+      "seq": 909,
+      "at": "2026-12-23T01:35:31.507Z",
+      "jobId": "job-140-02-b40",
+      "actor": "verifier",
+      "kind": "agent.handoff",
+      "detail": "engine=omega-core workflowRunId=workflow_run_e1b5bdc9-7708-46da-b889-c725aa275740 traceId=trace_61fd5ecd-8509-4f8f-b367-2e28bc5e65db runtimeRunId=run_59476ab0-5424-4aa0-8f83-89e176ecd7aa decision=clear"
+    },
+    {
+      "seq": 910,
+      "at": "2026-12-23T01:35:31.510Z",
+      "jobId": "job-140-02-b40",
+      "actor": "verifier",
+      "kind": "case.decided",
+      "detail": "decision=clear missing=none"
+    },
+    {
+      "seq": 911,
+      "at": "2026-12-23T01:35:31.511Z",
+      "jobId": "job-140-03-b40",
+      "actor": "worker",
+      "kind": "case.started",
+      "detail": "batch=40 case=b40-case-retry-03 scan=retry"
+    },
+    {
+      "seq": 912,
+      "at": "2026-12-23T01:35:32.325Z",
+      "jobId": "job-140-03-b40",
+      "actor": "verifier",
+      "kind": "case.compared",
+      "detail": "scan=retry finding=clean units=15"
+    },
+    {
+      "seq": 913,
+      "at": "2026-12-23T01:35:32.326Z",
+      "jobId": "job-140-03-b40",
+      "actor": "investigator",
+      "kind": "agent.handoff",
+      "detail": "engine=omega-core workflowRunId=workflow_run_b7927b2c-a5b3-4380-ab9d-e3eb2085141f traceId=trace_694345d8-4e1f-4519-80d9-9dbe7ac1a1c7 runtimeRunId=run_7487ea3a-059c-4256-a794-d30df8555b13 action=none"
+    },
+    {
+      "seq": 914,
+      "at": "2026-12-23T01:35:32.327Z",
+      "jobId": "job-140-03-b40",
+      "actor": "verifier",
+      "kind": "agent.handoff",
+      "detail": "engine=omega-core workflowRunId=workflow_run_b7927b2c-a5b3-4380-ab9d-e3eb2085141f traceId=trace_694345d8-4e1f-4519-80d9-9dbe7ac1a1c7 runtimeRunId=run_8fad1b80-97cc-4c50-835c-eeb1feed72b7 decision=clear"
+    },
+    {
+      "seq": 915,
+      "at": "2026-12-23T01:35:32.328Z",
+      "jobId": "job-140-03-b40",
+      "actor": "verifier",
+      "kind": "case.decided",
+      "detail": "decision=clear missing=none"
+    },
+    {
+      "seq": 916,
+      "at": "2026-12-23T01:35:32.329Z",
+      "jobId": "job-140-04-b40",
+      "actor": "worker",
+      "kind": "case.started",
+      "detail": "batch=40 case=b40-case-conflict-04 scan=conflict"
+    },
+    {
+      "seq": 917,
+      "at": "2026-12-23T01:35:33.268Z",
+      "jobId": "job-140-04-b40",
+      "actor": "verifier",
+      "kind": "case.compared",
+      "detail": "scan=conflict finding=regression units=5"
+    },
+    {
+      "seq": 918,
+      "at": "2026-12-23T01:35:33.269Z",
+      "jobId": "job-140-04-b40",
+      "actor": "investigator",
+      "kind": "agent.handoff",
+      "detail": "engine=omega-core workflowRunId=workflow_run_f0f954c7-c8fa-48bb-9ab3-ec78751fc50c traceId=trace_6d1e01f6-d20d-4ad0-8338-19f59384cac8 runtimeRunId=run_70b5dbfc-1ac0-4c21-bf68-e02cd48daecd causeKey=ambiguous-dual-field-accepted action=defer (no automated edit permitted)"
+    },
+    {
+      "seq": 919,
+      "at": "2026-12-23T01:35:33.270Z",
+      "jobId": "job-140-04-b40",
+      "actor": "verifier",
+      "kind": "agent.handoff",
+      "detail": "engine=omega-core workflowRunId=workflow_run_f0f954c7-c8fa-48bb-9ab3-ec78751fc50c traceId=trace_6d1e01f6-d20d-4ad0-8338-19f59384cac8 runtimeRunId=run_33b7a7bb-3723-408b-b14f-2c53f659d053 decision=hold"
+    },
+    {
+      "seq": 920,
+      "at": "2026-12-23T01:35:33.272Z",
+      "jobId": "job-140-04-b40",
+      "actor": "verifier",
+      "kind": "case.decided",
+      "detail": "decision=hold missing=sonar_patch_gate|ci_patch_check"
+    },
+    {
+      "seq": 921,
+      "at": "2026-12-23T01:35:34.595Z",
+      "jobId": "batch-40",
+      "actor": "verifier",
+      "kind": "gate.observed",
+      "detail": "sonar_main=pass sha=5a82640657551c0cc9596eeed4b57f55e2c8fe88"
+    },
+    {
+      "seq": 922,
+      "at": "2026-12-23T01:35:34.597Z",
+      "jobId": "shift",
+      "actor": "worker",
+      "kind": "shift.ended",
+      "detail": "Completed 40 batches"
+    }
+  ],
+  "eventsTruncated": true,
+  "totalEventCount": 922
+}
